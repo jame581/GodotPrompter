@@ -75,6 +75,22 @@ Cross-Origin-Embedder-Policy: require-corp
 
 Godot's own **Remote Debug → Run in Browser** server sends the headers, so a threaded build can work locally and fail once uploaded. Test on the real host.
 
+### Check the Host's Headers Before Choosing
+
+Do not guess what a host sends. When you have a shell and the game's URL, run the check yourself; otherwise give the user the command. Use a GET (`-D -` prints the response headers), since some hosts answer `HEAD` differently:
+
+```bash
+curl -s -D - -o /dev/null https://example.com/game/index.html | grep -i '^cross-origin-'
+curl -s -D - -o /dev/null https://example.com/game/index.js | grep -i '^cross-origin-'
+```
+
+On itch.io, check the game iframe's `itch.zone` URL (find it in DevTools), not the game page. In the browser, `self.crossOriginIsolated` in the DevTools console must be `true`.
+
+| Result | Ship |
+|---|---|
+| Both headers on every file, exactly `same-origin` and `require-corp` (`credentialless` also works, but not in Safari) | Threads are possible |
+| Either header missing or different, or on only some files | **No-threads export.** Or, if the user cannot change the host, PWA with `ensure_cross_origin_isolation_headers` |
+
 ---
 
 ## 4. Hosting
@@ -203,6 +219,7 @@ Load-size checklist (export filters, texture formats, custom template builds wit
 - [ ] Project designed and lit for the Compatibility renderer
 - [ ] No C# in the project; GDExtension only with `variant/extensions_support` and web binaries
 - [ ] Thread support off unless needed and the host sends COOP/COEP (or the PWA service worker handles it)
+- [ ] Host headers checked with `curl` (or `self.crossOriginIsolated`) before shipping a threaded build
 - [ ] `vram_texture_compression/for_mobile` enabled if phone browsers are a target
 - [ ] Tested on the actual host, not only the editor's Run in Browser server
 - [ ] Click-to-play screen before audio starts; game pauses when the tab loses focus

@@ -4,6 +4,8 @@
 [![Godot 4.x](https://img.shields.io/badge/Godot-4.3+-blue.svg)](https://godotengine.org)
 [![Skills: 59](https://img.shields.io/badge/Skills-59-green.svg)](#available-skills)
 
+<a href="https://www.producthunt.com/posts/godotprompter?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-godotprompter" target="_blank"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1312094&theme=neutral" alt="GodotPrompter on Product Hunt" width="250" height="54" /></a>
+
 Agentic skills framework for Godot 4.x game development. Gives AI coding agents domain-specific expertise for GDScript and C# projects.
 
 Inspired by and built on top of the [Superpowers](https://github.com/obra/superpowers) plugin for Claude Code — which provides the underlying skill loading, brainstorming, and workflow infrastructure that GodotPrompter extends with Godot-specific domain knowledge.
@@ -12,9 +14,9 @@ Inspired by and built on top of the [Superpowers](https://github.com/obra/superp
 
 GodotPrompter is a plugin that provides **skills** — structured domain knowledge that AI agents load on demand. When you ask your agent to "add a state machine" or "set up multiplayer", it loads the relevant GodotPrompter skill and follows Godot-specific best practices instead of relying on generic knowledge.
 
-**59 skills** covering project setup, architecture, gameplay systems, input handling, physics, 2D/3D systems, animation, shaders, audio, UI, multiplayer, web services, localization, procedural generation, XR/VR, native extensions, multithreading, mobile and web shipping, rendering pipeline, optimization, GDScript / C# patterns, a teaching mode, and third-party addons (LimboAI, Beehave, Popochiu, Dialogue Manager, Phantom Camera). All targeting Godot 4.3+ with both GDScript and C# examples — newer features from Godot 4.5 to 4.8 (variadic functions, abstract classes, stencil buffers, AreaLight3D, VirtualJoystick, OpenXR Spatial Entities, and in 4.8 theme sounds, auto-fit labels and the .NET 10 minimum) are included as annotated additive sections. The 4.8 content is checked against 4.8-beta3 and re-checked at 4.8-stable in v1.17.1.
+**59 skills** covering project setup, architecture, gameplay systems, input handling, physics, 2D/3D systems, animation, shaders, audio, UI, multiplayer, web services, localization, procedural generation, XR/VR, native extensions, multithreading, mobile and web shipping, rendering pipeline, optimization, GDScript / C# patterns, a teaching mode, and third-party addons (LimboAI, Beehave, Popochiu, Dialogue Manager, Phantom Camera). All targeting Godot 4.3+ with both GDScript and C# examples — newer features from Godot 4.5 to 4.8 (variadic functions, abstract classes, stencil buffers, AreaLight3D, VirtualJoystick, OpenXR Spatial Entities, and in 4.8 theme sounds, auto-fit labels and the .NET 10 minimum) are included as annotated additive sections. The 4.8 content is checked against 4.8-beta3, re-checked against 4.8-rc1 in v1.18.0, and will be re-checked at 4.8-stable in v1.18.1.
 
-**v1.17.0** refreshes the Dialogue Manager addon skill to 4.x, adds Godot 4.8 callouts (checked against 4.8-beta3, re-verified at stable in v1.17.1), loads skills only when you build a new system rather than extend an existing one, and lets `godot-grill` ask its questions interactively. See the [CHANGELOG](https://github.com/jame581/GodotPrompter/blob/v1.17.0/CHANGELOG.md).
+**v1.18.0** teaches agents to stop writing Godot 3 multiplayer code: `multiplayer-basics` maps every Godot 3 RPC keyword and networking call to its Godot 4 replacement and spells out the full `@rpc` form, `multiplayer-sync` adds the authority pattern and Synchronizer pitfalls, and the validator now fails any skill example that uses Godot 3 RPC syntax. `web-export` checks the host's COOP/COEP headers before choosing a threaded build, and the skill index no longer drops related skills. See the [CHANGELOG](https://github.com/jame581/GodotPrompter/blob/v1.18.0/CHANGELOG.md).
 
 ## Quick Start
 
@@ -54,7 +56,7 @@ grok plugin enable godot-prompter
 Pin to a release:
 
 ```bash
-grok plugin install jame581/GodotPrompter@v1.17.0 --trust
+grok plugin install jame581/GodotPrompter@v1.18.0 --trust
 grok plugin enable godot-prompter
 ```
 
@@ -71,7 +73,7 @@ copilot plugin marketplace add jame581/skillsmith
 copilot plugin install godot-prompter@skillsmith
 ```
 
-Detailed guide: [`docs/platforms/copilot-cli.md`](https://github.com/jame581/GodotPrompter/blob/v1.17.0/docs/platforms/copilot-cli.md)
+Detailed guide: [`docs/platforms/copilot-cli.md`](https://github.com/jame581/GodotPrompter/blob/v1.18.0/docs/platforms/copilot-cli.md)
 
 ### Cursor
 
@@ -81,7 +83,7 @@ Detailed guide: [`docs/platforms/copilot-cli.md`](https://github.com/jame581/God
 
 Or clone and place in your project — Cursor reads `.cursor-plugin/plugin.json`.
 
-Detailed guide: [`docs/platforms/cursor.md`](https://github.com/jame581/GodotPrompter/blob/v1.17.0/docs/platforms/cursor.md)
+Detailed guide: [`docs/platforms/cursor.md`](https://github.com/jame581/GodotPrompter/blob/v1.18.0/docs/platforms/cursor.md)
 
 ### Codex
 
@@ -212,14 +214,14 @@ GodotPrompter includes 9 specialized agents:
 | Platform | Install | SessionStart hook | Fresh-context path | Status | Docs |
 |----------|---------|-------------------|--------------------|--------|------|
 | Claude Code | `claude plugins marketplace add jame581/skillsmith` | Yes | `CLAUDE.md` / `.claude/CLAUDE.md` | Primary, verified | This README + `tests/agent-integration/TEST_PLAN.md` |
-| GitHub Copilot CLI | `copilot plugin marketplace add jame581/skillsmith` | Yes | `.github/copilot-instructions.md` or `AGENTS.md` | Verified | [`docs/platforms/copilot-cli.md`](https://github.com/jame581/GodotPrompter/blob/v1.17.0/docs/platforms/copilot-cli.md) |
-| Cursor | `/add-plugin godot-prompter` or clone with `.cursor-plugin/` | Registration ships | `.cursor/rules/` or `AGENTS.md` | End-to-end install still pending confirmation | [`docs/platforms/cursor.md`](https://github.com/jame581/GodotPrompter/blob/v1.17.0/docs/platforms/cursor.md) |
-| Codex | Clone + symlink | No | `AGENTS.md` | Documented | [`.codex/INSTALL.md`](https://github.com/jame581/GodotPrompter/blob/v1.17.0/.codex/INSTALL.md) |
+| GitHub Copilot CLI | `copilot plugin marketplace add jame581/skillsmith` | Yes | `.github/copilot-instructions.md` or `AGENTS.md` | Verified | [`docs/platforms/copilot-cli.md`](https://github.com/jame581/GodotPrompter/blob/v1.18.0/docs/platforms/copilot-cli.md) |
+| Cursor | `/add-plugin godot-prompter` or clone with `.cursor-plugin/` | Registration ships | `.cursor/rules/` or `AGENTS.md` | End-to-end install still pending confirmation | [`docs/platforms/cursor.md`](https://github.com/jame581/GodotPrompter/blob/v1.18.0/docs/platforms/cursor.md) |
+| Codex | Clone + symlink | No | `AGENTS.md` | Documented | [`.codex/INSTALL.md`](https://github.com/jame581/GodotPrompter/blob/v1.18.0/.codex/INSTALL.md) |
 | Antigravity | `agy plugin install https://github.com/jame581/GodotPrompter` | No | `GEMINI.md` | Documented | This README |
-| OpenCode | Add to `opencode.json` | No | `AGENTS.md` | Documented | [`.opencode/INSTALL.md`](https://github.com/jame581/GodotPrompter/blob/v1.17.0/.opencode/INSTALL.md) |
+| OpenCode | Add to `opencode.json` | No | `AGENTS.md` | Documented | [`.opencode/INSTALL.md`](https://github.com/jame581/GodotPrompter/blob/v1.18.0/.opencode/INSTALL.md) |
 | Grok Build | `grok plugin install jame581/GodotPrompter --trust` | Not documented | Not documented | Install path documented; smoke coverage still needed | This README |
 
-Machine-readable release smoke coverage lives in [`tests/agent-integration/host-smoke-matrix.json`](https://github.com/jame581/GodotPrompter/blob/v1.17.0/tests/agent-integration/host-smoke-matrix.json).
+Machine-readable release smoke coverage lives in [`tests/agent-integration/host-smoke-matrix.json`](https://github.com/jame581/GodotPrompter/blob/v1.18.0/tests/agent-integration/host-smoke-matrix.json).
 The generated machine-readable skill catalog lives in [`skills/index.json`](skills/index.json).
 
 > **Legacy marketplace:** The [`godot-prompter-marketplace`](https://github.com/jame581/godot-prompter-marketplace) repo remains online so existing installs keep receiving updates, but new users should install from [`skillsmith`](https://github.com/jame581/skillsmith).
@@ -289,8 +291,8 @@ The generated machine-readable skill catalog lives in [`skills/index.json`](skil
 
 | Skill | Description |
 |-------|-------------|
-| `multiplayer-basics` | MultiplayerAPI, ENet/WebSocket, RPCs, authority model |
-| `multiplayer-sync` | MultiplayerSynchronizer, interpolation, prediction, lag compensation |
+| `multiplayer-basics` | MultiplayerAPI, ENet/WebSocket, `@rpc` annotations, authority model, Godot 3 → 4 networking translation |
+| `multiplayer-sync` | MultiplayerSynchronizer (authority, pitfalls), interpolation, prediction, lag compensation |
 | `dedicated-server` | Headless export, server architecture, lobby management |
 | `web-services` | HTTPRequest, REST/JSON API clients, downloads, TLS, WebSocket clients |
 
@@ -311,7 +313,7 @@ The generated machine-readable skill catalog lives in [`skills/index.json`](skil
 | `addon-development` | EditorPlugin, @tool scripts, custom inspectors, dock panels |
 | `assets-pipeline` | Image compression, 3D scene import, audio formats, resource management |
 | `mobile-development` | Android/iOS export, signing, lifecycle, permissions, plugins, IAP, device features |
-| `web-export` | Browser builds, threads vs COOP/COEP headers, itch.io/self-hosting, PWA, JavaScriptBridge |
+| `web-export` | Browser builds, threads vs COOP/COEP headers (checked with `curl`), itch.io/self-hosting, PWA, JavaScriptBridge |
 
 ### Scripting (4 skills)
 
@@ -365,6 +367,7 @@ The validator (`scripts/validate-skills.mjs`) checks every `skills/*/SKILL.md` a
 | `agent-frontmatter-{missing,name-missing,description-missing}` | An `agents/*.md` file has YAML frontmatter with `name` and `description` | error |
 | `agent-skill-path-broken` | Every `skills/<name>/SKILL.md` path inside an agent definition exists | error |
 | `related-skills-line-missing` | Skill has a `**Related skills:**` line between H1 and first section | warning |
+| `related-skills-line-format` | That line is a `> ` blockquote, the form the cross-reference check and `skills/index.json` read | error |
 | `csharp-parity-missing` / `csharp-parity-accepted` | Every section with a GDScript code block also has a C# block (skills allowlisted as GDScript-only-by-design emit `accepted` instead of `missing`) | warning |
 | `csharp-parity-exempt-no-reason` | A `csharp-parity: n/a` marker in a section states a reason. Checked for every marker, not only where C# is missing, so a reasonless marker cannot hide until the section is edited | error |
 | `csharp-parity-{missing,accepted}-reference` | The same parity check for `skills/<name>/references/*.md`, section by section (or the whole file when it has no headings); allowlisted GDScript-only skills and `n/a` sections emit `accepted` | warning |
@@ -376,10 +379,10 @@ The validator (`scripts/validate-skills.mjs`) checks every `skills/*/SKILL.md` a
 | `card-empty` | The card region is non-empty — otherwise the hook would inject nothing while CI stayed green | error |
 | `card-oversized` | The card region is ≤ 3 KB — it is injected on every session start *and* every compaction | error |
 | `card-skill-missing` | Every skill named in `CARD_SPECS` exists, so deleting one fails CI instead of silently skipping its check | error |
-| `gdscript-nonexistent-api` | No GDScript code block in a `SKILL.md` or `references/*.md` uses an API already caught being invented: `Signal.any()` / `Signal.all()`, or the C#-only `ToSignal()`. Prose is not scanned. It is a denylist, so it cannot prove an API exists | error |
+| `gdscript-nonexistent-api` | No GDScript code block in a `SKILL.md` or `references/*.md` uses an API already caught being invented: `Signal.any()` / `Signal.all()`, the C#-only `ToSignal()`, or Godot 3 networking (`remote`/`master`/`puppet` functions and variables, `rset()`, `rpc_unreliable()`, `is_network_master()`, `get_network_unique_id()`, `NetworkedMultiplayerENet`, `network_peer`). Prose is not scanned. It is a denylist, so it cannot prove an API exists | error |
 | `scanner-risky-approval` | No `.md`, `.json`, `.toml`, `.yml` or `.yaml` file writes out a setting the plugin scanner in `plugin-scan.yml` flags: a full-access sandbox mode, a never-ask approval policy, or a bypass approval mode. Comments and prose count, as they do for the scanner. In a git work tree it checks the files a clone would hold (tracked, or untracked and not ignored) | error |
 
-Hook behaviour is covered separately by `npm run test:hooks` (51 cases), which also runs on release tags. Metadata coverage now also includes `node scripts/sync-codex-agents.mjs --check`, `node scripts/generate-skill-index.mjs --check`, and `node scripts/validate-platform-metadata.mjs`.
+Hook behaviour is covered separately by `npm run test:hooks` (55 cases), which also runs on release tags. Metadata coverage now also includes `node scripts/sync-codex-agents.mjs --check`, `node scripts/generate-skill-index.mjs --check`, and `node scripts/validate-platform-metadata.mjs`.
 
 Token cost reporting:
 
@@ -388,19 +391,19 @@ npm ci --prefix scripts   # once: the tokenizers live in scripts/, not the plugi
 node scripts/count-tokens.mjs --tokenizer --markdown
 ```
 
-Produces a per-skill / per-agent table (bytes, KB, estimated tokens, Claude / GPT tokenizer counts, status) that lives between `<!-- BEGIN-TOKEN-TABLE -->` markers in [`docs/token-budget.md`](https://github.com/jame581/GodotPrompter/blob/v1.17.0/docs/token-budget.md).
+Produces a per-skill / per-agent table (bytes, KB, estimated tokens, Claude / GPT tokenizer counts, status) that lives between `<!-- BEGIN-TOKEN-TABLE -->` markers in [`docs/token-budget.md`](https://github.com/jame581/GodotPrompter/blob/v1.18.0/docs/token-budget.md).
 
 CI gate: `.github/workflows/release.yml` runs the version-consistency check, `node scripts/validate-skills.mjs`, the hook tests, the validator tests, the metadata tests, and the broken-fixture self-test on every `v*.*.*` push. The release is blocked if any of those fail or any of `package.json` / `.claude-plugin/plugin.json` / `.claude-plugin/marketplace.json` / `.cursor-plugin/plugin.json` / `plugin.json` drifts from the tag.
 
 **Current baseline:** 0 errors, 57 warnings on `node scripts/validate-skills.mjs` in this repository state. All 57 are intentional `csharp-parity-accepted` warnings for GDScript-only content. Every `SKILL.md` is **under** the 16 KB budget — since v1.12.0 that is a validator **error**, not a warning, so an over-budget skill fails the release.
 
-Behaviour is measured with `claude plugin eval` suites in [`evals/`](https://github.com/jame581/GodotPrompter/tree/v1.17.0/evals/) — mentor mode, `godot-grill`, the session card, and a set of domain skills — each run with and without the plugin; results are recorded in `evals/FOLLOWUPS.md`, `evals/GRILL.md` and `evals/SKILLS.md`, and skill routing (when a skill should and should not load) in `evals/TRIGGERS.md`. Since v1.15.1 every code example has also been parsed (GDScript) or compiled (C#) against Godot 4.7.2; the 4.8 examples added in v1.17.0 against 4.8-beta3 and `Godot.NET.Sdk` 4.8.0-beta.3 (.NET 10).
+Behaviour is measured with `claude plugin eval` suites in [`evals/`](https://github.com/jame581/GodotPrompter/tree/v1.18.0/evals/) — mentor mode, `godot-grill`, the session card, and a set of domain skills — each run with and without the plugin; results are recorded in `evals/FOLLOWUPS.md`, `evals/GRILL.md` and `evals/SKILLS.md`, and skill routing (when a skill should and should not load) in `evals/TRIGGERS.md`. Since v1.15.1 every code example has also been parsed (GDScript) or compiled (C#) against Godot 4.7.2; the 4.8 examples added in v1.17.0 against 4.8-beta3 and `Godot.NET.Sdk` 4.8.0-beta.3 (.NET 10). The C# changed in v1.18.0 is compiled against `Godot.NET.Sdk` 4.3.0; its GDScript changes are not yet parsed in an engine build.
 
-A manual agent-integration test plan covering full workflows (skill discovery, cross-reference navigation, end-to-end feature implementation) lives in [`tests/agent-integration/TEST_PLAN.md`](https://github.com/jame581/GodotPrompter/blob/v1.17.0/tests/agent-integration/TEST_PLAN.md) for spot-checks against new agent versions or platforms. Cross-host release smoke coverage is tracked in [`tests/agent-integration/host-smoke-matrix.json`](https://github.com/jame581/GodotPrompter/blob/v1.17.0/tests/agent-integration/host-smoke-matrix.json).
+A manual agent-integration test plan covering full workflows (skill discovery, cross-reference navigation, end-to-end feature implementation) lives in [`tests/agent-integration/TEST_PLAN.md`](https://github.com/jame581/GodotPrompter/blob/v1.18.0/tests/agent-integration/TEST_PLAN.md) for spot-checks against new agent versions or platforms. Cross-host release smoke coverage is tracked in [`tests/agent-integration/host-smoke-matrix.json`](https://github.com/jame581/GodotPrompter/blob/v1.18.0/tests/agent-integration/host-smoke-matrix.json).
 
 ## Contributing
 
-See [CONTRIBUTING.md](https://github.com/jame581/GodotPrompter/blob/v1.17.0/CONTRIBUTING.md) for how to add new skills, conventions, and testing requirements.
+See [CONTRIBUTING.md](https://github.com/jame581/GodotPrompter/blob/v1.18.0/CONTRIBUTING.md) for how to add new skills, conventions, and testing requirements.
 
 ## Acknowledgements
 

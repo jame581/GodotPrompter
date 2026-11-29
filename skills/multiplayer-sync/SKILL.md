@@ -26,7 +26,7 @@ All examples target Godot 4.3+ with no deprecated APIs. GDScript is shown first,
 1. Select the `MultiplayerSynchronizer` node in the scene tree.
 2. In the Inspector, open **Replication** and click **Add Property**.
 3. Pick the parent node path and property name (e.g. `position`, `velocity`).
-4. Set **Sync** (send every interval) or **Spawn** (send only on spawn) per property.
+4. Per property, tick **Spawn** to send the value once when the node spawns, and set **Replicate** to **Always** (full sync), **On Change** (delta sync) or **Never**. A property with only Spawn ticked never updates afterwards.
 5. Set the **Replication Interval** (seconds). `0` means every network process frame (the multiplayer API polls once per process frame, not per physics tick).
 
 ### Key Properties
@@ -79,6 +79,34 @@ private bool IsPeerInRange(int peerId)
     return GlobalPosition.DistanceTo(peerPlayer.GlobalPosition) <= 500.0f;
 }
 ```
+
+### Setting Authority Before Sync Starts
+
+The synchronizer sends from whichever peer is its authority, so every peer must agree on that authority before the node is ready. Name each player node after its peer ID and set the authority in `_enter_tree()`, which runs on every peer before `_ready()`; `set_multiplayer_authority()` is recursive by default, so the child synchronizer follows.
+
+```gdscript
+# player.gd: the server spawns it with name = str(peer_id)
+func _enter_tree() -> void:
+	set_multiplayer_authority(name.to_int())
+```
+
+```csharp
+// Player.cs: the server spawns it with Name = peerId.ToString()
+public override void _EnterTree()
+{
+    SetMultiplayerAuthority(Name.ToString().ToInt());
+}
+```
+
+### Common Pitfalls
+
+| Pitfall | Symptom | Fix |
+|---|---|---|
+| Authority set in `_ready()` or only on the server | Clients log errors about the synchronizer's authority, or the server overwrites the owner's values | Set it in `_enter_tree()` on every peer (above), or in the `MultiplayerSpawner` `spawn_function` |
+| Synced node added with `add_child()` outside a spawner | `Node not found` errors on clients | Spawn it through a `MultiplayerSpawner` so the node exists at the same path on every peer |
+| A non-authority peer writes a synced property | The value snaps back every interval | Send input to the authority with an RPC, or give the client its own input synchronizer and keep state on a server-owned one |
+| Syncing a `Node` or `Object` reference | The property arrives as `null` or is refused | Sync an ID, `NodePath` or plain value, then look the node up on the receiver |
+| Copying `rset()` or `puppet var` from Godot 3 | Parse errors | Both are gone in Godot 4: list the property in the replication config (see **multiplayer-basics** skill for the full Godot 3 → 4 table) |
 
 ---
 

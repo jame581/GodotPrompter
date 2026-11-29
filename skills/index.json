@@ -125,6 +125,8 @@
         "state-machine",
         "player-controller",
         "component-system",
+        "2d-essentials",
+        "3d-essentials",
         "shader-basics",
         "tween-animation"
       ],
@@ -150,6 +152,8 @@
       "description": "Use when importing and managing assets — image compression, 3D scene import, audio formats, resource formats, and import configuration",
       "relatedSkills": [
         "audio-system",
+        "3d-essentials",
+        "2d-essentials",
         "animation-system",
         "godot-optimization",
         "multithreading"
@@ -204,6 +208,7 @@
         "state-machine",
         "godot-optimization",
         "physics-system",
+        "2d-essentials",
         "math-essentials",
         "tween-animation",
         "phantom-camera"
@@ -271,7 +276,10 @@
       "name": "dedicated-server",
       "title": "Dedicated Server in Godot 4.3+",
       "description": "Use when building dedicated servers — headless export, server architecture, lobby management, and deployment",
-      "relatedSkills": [],
+      "relatedSkills": [
+        "multiplayer-basics",
+        "multiplayer-sync"
+      ],
       "addon": null,
       "references": [
         "skills/dedicated-server/references/deployment.md",
@@ -521,6 +529,7 @@
         "godot-code-review",
         "export-pipeline",
         "physics-system",
+        "2d-essentials",
         "multithreading",
         "mobile-development"
       ],
@@ -593,6 +602,7 @@
         "component-system",
         "event-bus",
         "inventory-system",
+        "2d-essentials",
         "ability-system"
       ],
       "addon": null,
@@ -721,8 +731,11 @@
     {
       "name": "multiplayer-basics",
       "title": "Multiplayer Basics in Godot 4.3+",
-      "description": "Use when implementing multiplayer — MultiplayerAPI, ENet/WebSocket peers, RPCs, and authority model",
-      "relatedSkills": [],
+      "description": "Use when implementing multiplayer — MultiplayerAPI, ENet/WebSocket peers, @rpc annotations, authority model, and replacing Godot 3 networking syntax (remote, master, puppet, rset)",
+      "relatedSkills": [
+        "multiplayer-sync",
+        "dedicated-server"
+      ],
       "addon": null,
       "references": [
         "skills/multiplayer-basics/references/disconnect-handling.md",
@@ -772,6 +785,8 @@
       "description": "Use when implementing particle effects — GPUParticles2D/3D, ParticleProcessMaterial, emission shapes, subemitters, trails, attractors, collision, and common VFX recipes",
       "relatedSkills": [
         "shader-basics",
+        "3d-essentials",
+        "2d-essentials",
         "tween-animation",
         "godot-optimization"
       ],
@@ -810,7 +825,8 @@
         "component-system",
         "godot-optimization",
         "camera-system",
-        "multiplayer-sync"
+        "multiplayer-sync",
+        "2d-essentials"
       ],
       "addon": null,
       "references": [
@@ -835,6 +851,8 @@
       "description": "Use when building player movement — CharacterBody2D/3D patterns, movement physics, and common movement recipes",
       "relatedSkills": [
         "physics-system",
+        "2d-essentials",
+        "3d-essentials",
         "state-machine",
         "camera-system",
         "component-system",
@@ -871,6 +889,8 @@
       "title": "Procedural Generation in Godot 4.3+",
       "description": "Use when implementing procedural generation — noise-based terrain, BSP dungeons, cellular automata caves, wave function collapse, and seeded randomness in Godot 4.3+",
       "relatedSkills": [
+        "2d-essentials",
+        "3d-essentials",
         "math-essentials",
         "godot-optimization"
       ],
@@ -888,6 +908,8 @@
       "title": "Rendering Pipeline in Godot 4.3+",
       "description": "Use when choosing a renderer or planning a project's look and frame budget — renderer per platform, lighting strategy and light limits, anti-aliasing, 3D resolution scaling (FSR, MetalFX), SubViewports and render targets, shader stutter, graphics settings menus, and rendering stats",
       "relatedSkills": [
+        "3d-essentials",
+        "2d-essentials",
         "shader-basics",
         "godot-optimization",
         "web-export"
@@ -966,7 +988,8 @@
       "relatedSkills": [
         "component-system",
         "event-bus",
-        "godot-brainstorming"
+        "godot-brainstorming",
+        "2d-essentials"
       ],
       "addon": null,
       "references": [],
@@ -980,6 +1003,8 @@
         "animation-system",
         "godot-optimization",
         "camera-system",
+        "2d-essentials",
+        "3d-essentials",
         "particles-vfx",
         "tween-animation"
       ],
@@ -1101,6 +1126,7 @@
       "title": "XR Development in Godot 4.3+",
       "description": "Use when building VR/AR/XR applications — OpenXR setup, XROrigin3D, hand tracking, controllers, passthrough, and Meta Quest deployment in Godot 4.3+",
       "relatedSkills": [
+        "3d-essentials",
         "physics-system",
         "input-handling",
         "export-pipeline"
