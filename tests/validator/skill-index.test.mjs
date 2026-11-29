@@ -18,8 +18,10 @@ test('skill index keeps digit-led related skills and every skill has a related l
   const { readFileSync } = await import('node:fs');
   const index = JSON.parse(readFileSync(resolve(ROOT, 'skills', 'index.json'), 'utf8'));
   const byName = new Map(index.skills.map(skill => [skill.name, skill]));
-  assert.ok(byName.get('rendering-pipeline').relatedSkills.includes('3d-essentials'));
-  assert.ok(byName.get('rendering-pipeline').relatedSkills.includes('2d-essentials'));
+  const rendering = byName.get('rendering-pipeline');
+  assert.ok(rendering, 'rendering-pipeline is missing from skills/index.json');
+  assert.ok(rendering.relatedSkills.includes('3d-essentials'));
+  assert.ok(rendering.relatedSkills.includes('2d-essentials'));
   const empty = index.skills.filter(skill => skill.relatedSkills.length === 0).map(skill => skill.name);
   assert.deepEqual(empty, []);
 });
