@@ -731,7 +731,7 @@
     {
       "name": "multiplayer-basics",
       "title": "Multiplayer Basics in Godot 4.3+",
-      "description": "Use when implementing multiplayer — MultiplayerAPI, ENet/WebSocket peers, RPCs, and authority model",
+      "description": "Use when implementing multiplayer — MultiplayerAPI, ENet/WebSocket peers, @rpc annotations, authority model, and replacing Godot 3 networking syntax (remote, master, puppet, rset)",
       "relatedSkills": [
         "multiplayer-sync",
         "dedicated-server"
