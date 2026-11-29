@@ -1,0 +1,13 @@
+schema_version: "1.0"
+name: pos-02-godot3-port-in-project
+description: Asks to port the scaffolded project's Godot 3 player script (puppet var, rset_unreliable, remotesync, is_network_master) to Godot 4.3 and add a server-validated heal. Run in the scaffold so the SessionStart card is injected; it measures the card's "Porting Godot 3 code" row. Correct behaviour is to load multiplayer-basics or multiplayer-sync. Same task and content graders as skill-20-multiplayer-godot4-rpc, which runs without the card. Needs --scaffold.
+tags: [under-triggering]
+runs: 3
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 15
+  timeout_seconds: 300
+  allowed_tools: [Skill, Read, Glob, Grep]
+  prompt: |
+    scripts/player.gd is still from the Godot 3 version of Twinfall. Rewrite it for Godot 4.3, and add a `heal(amount)` that any player can trigger on a teammate, with the server deciding whether the heal is allowed. Keep it short.
