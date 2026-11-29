@@ -13,3 +13,13 @@ test('skill index is current', () => {
   });
   assert.match(out, /up to date/);
 });
+
+test('skill index keeps digit-led related skills and every skill has a related list', async () => {
+  const { readFileSync } = await import('node:fs');
+  const index = JSON.parse(readFileSync(resolve(ROOT, 'skills', 'index.json'), 'utf8'));
+  const byName = new Map(index.skills.map(skill => [skill.name, skill]));
+  assert.ok(byName.get('rendering-pipeline').relatedSkills.includes('3d-essentials'));
+  assert.ok(byName.get('rendering-pipeline').relatedSkills.includes('2d-essentials'));
+  const empty = index.skills.filter(skill => skill.relatedSkills.length === 0).map(skill => skill.name);
+  assert.deepEqual(empty, []);
+});

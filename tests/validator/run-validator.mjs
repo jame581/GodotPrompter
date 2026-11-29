@@ -23,7 +23,7 @@ function writeCardStub(dir, name, marker) {
   mkdirSync(d, { recursive: true });
   writeFileSync(join(d, 'SKILL.md'), [
     '---', `name: ${name}`, `description: Use when stubbing ${name} for validator tests.`, '---',
-    '', `# ${name}`, '', '**Related skills:** none.', '',
+    '', `# ${name}`, '', '> **Related skills:** none.', '',
     '## Card', '', `<!-- ${marker}-START -->`, `Stub ${marker} region.`, `<!-- ${marker}-END -->`,
     '', '## Checklist', '', '- [ ] done', '',
   ].join('\n'));
@@ -48,7 +48,7 @@ export function runValidator({ skillBody = '', referenceBody = null, crlf = fals
 
   write(join(skillDir, 'SKILL.md'), [
     '---', 'name: fixture-skill', 'description: Use when testing the validator — fixture.', '---',
-    '', '# Fixture Skill', '', '**Related skills:** none.', '',
+    '', '# Fixture Skill', '', '> **Related skills:** none.', '',
     skillBody, '', '## Checklist', '', '- [ ] done', '',
   ].join('\n'));
 
@@ -58,7 +58,7 @@ export function runValidator({ skillBody = '', referenceBody = null, crlf = fals
     // Linked from SKILL.md, or orphan-reference fires and muddies the output.
     write(join(skillDir, 'SKILL.md'), [
       '---', 'name: fixture-skill', 'description: Use when testing the validator — fixture.', '---',
-      '', '# Fixture Skill', '', '**Related skills:** none.', '',
+      '', '# Fixture Skill', '', '> **Related skills:** none.', '',
       'See [Topic](references/topic.md).', '', skillBody, '', '## Checklist', '', '- [ ] done', '',
     ].join('\n'));
   }

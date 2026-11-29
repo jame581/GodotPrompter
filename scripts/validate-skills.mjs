@@ -87,11 +87,12 @@ function extractCrossRefs(body) {
   const refs = [];
   const relatedLine = body.match(/^\s*>\s*\*\*Related skills:\*\*([^\n]+)/m);
   if (relatedLine) {
-    for (const m of relatedLine[1].matchAll(/\*\*([a-z][a-z0-9-]+)\*\*/g)) {
+    // Skill names may start with a digit (2d-essentials, 3d-essentials).
+    for (const m of relatedLine[1].matchAll(/\*\*([a-z0-9][a-z0-9-]+)\*\*/g)) {
       refs.push({ name: m[1], context: 'related-skills-line' });
     }
   }
-  for (const m of body.matchAll(/\(?\s*see\s+\*\*([a-z][a-z0-9-]+)\*\*\s+skill\s*\)?/gi)) {
+  for (const m of body.matchAll(/\(?\s*see\s+\*\*([a-z0-9][a-z0-9-]+)\*\*\s+skill\s*\)?/gi)) {
     refs.push({ name: m[1], context: 'see-X-skill' });
   }
   return refs;
@@ -259,6 +260,11 @@ function validateSkill({ name, path }) {
   const headerMatch = body.match(/^#\s+[^\n]+\n([\s\S]*?)^##\s+/m);
   if (headerMatch && !headerMatch[1].includes('**Related skills:**')) {
     record(warnings, path, 'related-skills-line-missing', 'No "**Related skills:**" line found between H1 and first numbered section');
+  }
+  // Error: a Related line that is not a `> ` blockquote is invisible to the cross-ref check above
+  // and to generate-skill-index.mjs, so its skills silently get no related list.
+  if (headerMatch && /^(?!\s*>)[^\n]*\*\*Related skills:\*\*/m.test(headerMatch[1])) {
+    record(errors, path, 'related-skills-line-format', 'The "**Related skills:**" line must be a blockquote: "> **Related skills:** **skill-a** for X, ..."');
   }
 
   // Warning: GDScript blocks without paired C# blocks in the same numbered section.
