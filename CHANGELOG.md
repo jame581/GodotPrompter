@@ -6,6 +6,35 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- **Godot 3 → 4 multiplayer translation.** `multiplayer-basics` has a table of the Godot 3 RPC
+  keywords and networking calls (`remote`, `master`, `puppet`, `*sync`, `rset`, `rpc_unreliable`,
+  `is_network_master`, `NetworkedMultiplayerENet`, the C# attributes) with their Godot 4
+  replacements, the full `@rpc` argument order and the C# `[Rpc]` form. Its description names the old
+  keywords so porting requests load it.
+- **`multiplayer-sync` authority and pitfalls.** The `_enter_tree()` authority pattern and a pitfalls
+  table for `MultiplayerSynchronizer` (late authority, spawning outside a spawner, non-authority
+  writes, syncing node references).
+- **`web-export` checks the host's headers.** The agent runs `curl` against the page and its script
+  (or reads `self.crossOriginIsolated`) and ships the no-threads export when COOP/COEP are missing.
+- **Validator:** the nonexistent-API denylist errors on Godot 3 RPC keywords and networking calls
+  in GDScript examples; a new `related-skills-line-format` error catches a Related line that is not
+  a blockquote.
+- **Eval `skill-20-multiplayer-godot4-rpc`:** a port of Godot 3 networking code plus a
+  server-validated heal.
+
+### Fixed
+
+- `skills/index.json` dropped related skills whose names start with a digit (`2d-essentials`,
+  `3d-essentials`) and gave `multiplayer-basics` and `dedicated-server` no related skills at all;
+  the validator's cross-reference check had the same blind spot.
+- The `multiplayer-basics` spawn example no longer loads a scene path sent by a client, and spawns
+  under a `MultiplayerSpawner`.
+- `multiplayer-sync`: the replication editor columns are Spawn and Replicate (Never / Always / On
+  Change); `references/client-prediction.md` drops input RPCs that reach a non-server peer.
+- Godot 4.8 rows re-checked against 4.8-rc1 (`7c97c297`): all still hold.
+
 ## [1.17.0] - 2026-11-12
 
 Refreshes the Dialogue Manager addon skill to 4.x and adds Godot 4.8 coverage, checked against
