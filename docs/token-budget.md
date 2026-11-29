@@ -25,13 +25,13 @@ Columns:
 - **Claude / GPT** — real tokens via `@anthropic-ai/tokenizer` (Claude) and `js-tiktoken` (GPT cl100k_base, also a reasonable Antigravity proxy)
 
 <!-- BEGIN-TOKEN-TABLE -->
-
 | Kind | Name | Bytes | KB | Est. tokens | Claude | GPT | Status |
 |---|---|---:|---:|---:|---:|---:|---|
 | reference | godot-mentor/editor-recipes.md | 29312 | 28.6 | 7328 | 7457 | 7213 | — |
 | reference | godot-mentor/editor-navigation.md | 20113 | 19.6 | 5028 | 5456 | 5314 | — |
 | reference | ability-system/tags-and-conditions.md | 18248 | 17.8 | 4562 | 5019 | 4416 | — |
 | reference | ability-system/stat-modifiers.md | 15572 | 15.2 | 3893 | 4268 | 3759 | — |
+| skill | multiplayer-basics | 15536 | 15.2 | 3884 | 4350 | 3798 | ✓ under budget |
 | skill | audio-system | 15166 | 14.8 | 3792 | 4102 | 3692 | ✓ under budget |
 | skill | csharp-godot | 15143 | 14.8 | 3786 | 4303 | 3910 | ✓ under budget |
 | skill | dialogue-manager | 15048 | 14.7 | 3762 | 4509 | 3953 | ✓ under budget |
@@ -40,6 +40,7 @@ Columns:
 | skill | addon-development | 14861 | 14.5 | 3715 | 3955 | 3533 | ✓ under budget |
 | skill | export-pipeline | 14763 | 14.4 | 3691 | 4039 | 3539 | ✓ under budget |
 | skill | assets-pipeline | 14749 | 14.4 | 3687 | 4051 | 3649 | ✓ under budget |
+| skill | web-export | 14701 | 14.4 | 3675 | 3923 | 3556 | ✓ under budget |
 | skill | 3d-essentials | 14648 | 14.3 | 3662 | 4012 | 3611 | ✓ under budget |
 | skill | animation-system | 14608 | 14.3 | 3652 | 3956 | 3543 | ✓ under budget |
 | skill | input-handling | 14587 | 14.2 | 3647 | 3952 | 3459 | ✓ under budget |
@@ -58,13 +59,12 @@ Columns:
 | skill | localization | 13955 | 13.6 | 3489 | 3895 | 3457 | ✓ under budget |
 | skill | player-controller | 13953 | 13.6 | 3488 | 3759 | 3445 | ✓ under budget |
 | skill | shader-basics | 13765 | 13.4 | 3441 | 3828 | 3423 | ✓ under budget |
-| skill | web-export | 13606 | 13.3 | 3402 | 3613 | 3276 | ✓ under budget |
 | skill | web-services | 13519 | 13.2 | 3380 | 3720 | 3358 | ✓ under budget |
 | skill | math-essentials | 13517 | 13.2 | 3379 | 3800 | 3355 | ✓ under budget |
 | skill | phantom-camera | 13433 | 13.1 | 3358 | 4018 | 3657 | ✓ under budget |
 | skill | godot-mentor | 13280 | 13.0 | 3320 | 3551 | 3351 | ✓ under budget |
+| skill | multiplayer-sync | 13253 | 12.9 | 3313 | 3381 | 3139 | ✓ under budget |
 | skill | godot-brainstorming | 13042 | 12.7 | 3261 | 3331 | 3110 | ✓ under budget |
-| skill | multiplayer-basics | 13033 | 12.7 | 3258 | 3536 | 3074 | ✓ under budget |
 | skill | particles-vfx | 12885 | 12.6 | 3221 | 3703 | 3371 | ✓ under budget |
 | reference | save-load/json-saves.md | 12807 | 12.5 | 3202 | 3194 | 2713 | — |
 | skill | resource-pattern | 12771 | 12.5 | 3193 | 3428 | 3095 | ✓ under budget |
@@ -72,7 +72,7 @@ Columns:
 | skill | godot-debugging | 12572 | 12.3 | 3143 | 3219 | 2907 | ✓ under budget |
 | skill | godot-optimization | 12317 | 12.0 | 3079 | 3192 | 2897 | ✓ under budget |
 | skill | ability-system | 12174 | 11.9 | 3044 | 3113 | 2795 | ✓ under budget |
-| skill | dedicated-server | 12085 | 11.8 | 3021 | 3073 | 2749 | ✓ under budget |
+| skill | dedicated-server | 12079 | 11.8 | 3020 | 3072 | 2748 | ✓ under budget |
 | skill | xr-development | 12008 | 11.7 | 3002 | 3306 | 3026 | ✓ under budget |
 | skill | event-bus | 11813 | 11.5 | 2953 | 2953 | 2586 | ✓ under budget |
 | skill | hud-system | 11798 | 11.5 | 2950 | 3245 | 2841 | ✓ under budget |
@@ -80,7 +80,6 @@ Columns:
 | skill | popochiu | 11648 | 11.4 | 2912 | 3427 | 3043 | ✓ under budget |
 | skill | dependency-injection | 11577 | 11.3 | 2894 | 2922 | 2578 | ✓ under budget |
 | skill | camera-system | 11444 | 11.2 | 2861 | 3280 | 3007 | ✓ under budget |
-| skill | multiplayer-sync | 11311 | 11.0 | 2828 | 2873 | 2671 | ✓ under budget |
 | skill | dialogue-system | 11158 | 10.9 | 2790 | 2625 | 2296 | ✓ under budget |
 | skill | gdextension | 11122 | 10.9 | 2781 | 3201 | 2736 | ✓ under budget |
 | skill | multithreading | 11103 | 10.8 | 2776 | 3038 | 2615 | ✓ under budget |
@@ -105,7 +104,7 @@ Columns:
 | reference | inventory-system/core-classes.md | 8365 | 8.2 | 2091 | 2171 | 1952 | — |
 | reference | dialogue-system/dialogue-manager.md | 8194 | 8.0 | 2049 | 2116 | 1809 | — |
 | reference | 3d-essentials/environment-and-post.md | 8051 | 7.9 | 2013 | 2206 | 2024 | — |
-| reference | multiplayer-sync/client-prediction.md | 7697 | 7.5 | 1924 | 1945 | 1791 | — |
+| reference | multiplayer-sync/client-prediction.md | 7932 | 7.7 | 1983 | 1996 | 1840 | — |
 | reference | addon-development/gizmos-deep-dive.md | 7673 | 7.5 | 1918 | 2420 | 2144 | — |
 | reference | godot-optimization/draw-calls.md | 7585 | 7.4 | 1896 | 2062 | 1820 | — |
 | reference | procedural-generation/wave-function-collapse.md | 7506 | 7.3 | 1877 | 1992 | 1818 | — |
@@ -315,7 +314,6 @@ Columns:
 | reference | using-godot-prompter/codex-tools.md | 805 | 0.8 | 201 | 233 | 209 | — |
 | reference | 3d-essentials/renderer-comparison.md | 752 | 0.7 | 188 | 232 | 214 | — |
 | reference | physics-system/jolt-differences.md | 606 | 0.6 | 152 | 170 | 150 | — |
-
 <!-- END-TOKEN-TABLE -->
 
 ## How to read this
