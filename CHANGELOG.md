@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.18.0] - 2026-11-29
+
+Stops agents writing Godot 3 multiplayer code, from user feedback: the multiplayer skills map the old
+RPC keywords and networking calls to Godot 4 and the validator rejects them in examples. Also checks
+the web host's COOP/COEP headers, fixes the skill index's related-skill lists, and re-checks the 4.8
+content against 4.8-rc1. The 4.8-stable re-check moves to v1.18.1.
+
 ### Added
 
 - **Godot 3 → 4 multiplayer translation.** `multiplayer-basics` has a table of the Godot 3 RPC
@@ -22,7 +29,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   in GDScript examples; a new `related-skills-line-format` error catches a Related line that is not
   a blockquote.
 - **Eval `skill-20-multiplayer-godot4-rpc`:** a port of Godot 3 networking code plus a
-  server-validated heal.
+  server-validated heal. First run: with 1.00, without 0.71, but the skill fired 0/3 (no card
+  outside a project), so the delta is not the skill's (`evals/SKILLS.md`).
+- **Eval `pos-02-godot3-port-in-project`:** the same port in a scaffolded project. The multiplayer
+  skill fires 3/3 with the unchanged card; a proposed "Porting Godot 3 code" card row added nothing
+  and was dropped (`evals/TRIGGERS.md`).
 
 ### Fixed
 
@@ -34,6 +45,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `multiplayer-sync`: the replication editor columns are Spawn and Replicate (Never / Always / On
   Change); `references/client-prediction.md` drops input RPCs that reach a non-server peer.
 - Godot 4.8 rows re-checked against 4.8-rc1 (`7c97c297`): all still hold.
+- README: validator rule table, `multiplayer-*` and `web-export` rows, hook test count (55).
+
+### Not verified
+
+- The GDScript changed in this release was not parsed in a Godot build; the changed C# compiles
+  against `Godot.NET.Sdk` 4.3.0.
+- `skill-18-web-export` re-run: with 0.83, without 1.00 (one run did not name COOP/COEP).
 
 ## [1.17.0] - 2026-11-12
 
