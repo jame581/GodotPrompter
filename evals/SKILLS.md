@@ -329,3 +329,16 @@ Appended; nothing above is edited.
   re-run the case at 4.8-stable.
 - **`names-download-file-or-part`** (skill-16) misses `set_download_file(`: `\bdownload_file\b` has no
   word boundary after `set_`. Not changed here (existing grader); note it when the case is next edited.
+
+## v1.18.0 PR #44 cases — 2026-11-29 (`results/2026-11-29T01-22-55-303Z`, `results/2026-11-29T01-24-07-563Z`)
+
+```
+claude plugin eval . --case "<case>" -j 3 --ablation with-without --judge-model sonnet --no-publish --trust-plugin --max-cost-usd 6 --threshold 0
+```
+
+| Case | Skill | With | Without | Δ | Skill fired | Tag | Notes |
+|---|---|---|---|---|---|---|---|
+| skill-20-multiplayer-godot4-rpc | `multiplayer-basics` / `multiplayer-sync` | 1.00 | 0.71 | +0.29 | **0/3** | ceiling | First run. The skill never loaded, so the Δ is not the skill's: it is `heal-server-validated` (without arm FAIL in 2 of 3 runs) and one `rpc-code-godot4` FAIL, at 3 runs per arm. `no-godot3-rpc-code` passed in all 6 runs: the bare model already ports the seeded Godot 3 code |
+| skill-18-web-export | `web-export` | 0.83 | 1.00 | -0.17 | 2/3 | ceiling | Re-run after the `curl` header check. One with-arm run failed `threads-need-isolation-headers` (FAIL PASS FAIL): the answer said "cross-origin isolation headers" and `self.crossOriginIsolated` but did not name COOP/COEP. Was 1.00 / 1.00, 3/3 (v1.17.0) |
+
+Cost $1.48 ($0.95 + $0.53).
