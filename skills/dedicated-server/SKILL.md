@@ -7,7 +7,7 @@ description: Use when building dedicated servers — headless export, server arc
 
 All examples target Godot 4.3+ with no deprecated APIs. GDScript is shown first, C# follows.
 
-**Related skills:** See **multiplayer-basics** for ENet setup, RPCs, and authority model. See **multiplayer-sync** for state synchronization and interpolation.
+> **Related skills:** **multiplayer-basics** for ENet setup, RPCs, and authority model, **multiplayer-sync** for state synchronization and interpolation.
 
 ---
 

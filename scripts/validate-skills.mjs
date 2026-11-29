@@ -87,11 +87,12 @@ function extractCrossRefs(body) {
   const refs = [];
   const relatedLine = body.match(/^\s*>\s*\*\*Related skills:\*\*([^\n]+)/m);
   if (relatedLine) {
-    for (const m of relatedLine[1].matchAll(/\*\*([a-z][a-z0-9-]+)\*\*/g)) {
+    // Skill names may start with a digit (2d-essentials, 3d-essentials).
+    for (const m of relatedLine[1].matchAll(/\*\*([a-z0-9][a-z0-9-]+)\*\*/g)) {
       refs.push({ name: m[1], context: 'related-skills-line' });
     }
   }
-  for (const m of body.matchAll(/\(?\s*see\s+\*\*([a-z][a-z0-9-]+)\*\*\s+skill\s*\)?/gi)) {
+  for (const m of body.matchAll(/\(?\s*see\s+\*\*([a-z0-9][a-z0-9-]+)\*\*\s+skill\s*\)?/gi)) {
     refs.push({ name: m[1], context: 'see-X-skill' });
   }
   return refs;
@@ -210,6 +211,11 @@ function isLanguagePartitioned(sections) {
 const NONEXISTENT_GDSCRIPT_APIS = [
   { re: /\bSignal\.(?:any|all)\s*\(/, hint: 'no released Godot 4.x can await several signals at once (godotengine/godot-proposals#13597 proposes global any()/all()) — race the signals with lambdas and a timer instead' },
   { re: /\bToSignal\s*\(/, hint: 'C#-only — GDScript awaits the signal directly: `await obj.signal_name`' },
+  // Godot 3 high-level multiplayer, removed in 4.0. Agents still write it; see multiplayer-basics §3.
+  { re: /^\s*(?:remote|master|puppet|remotesync|mastersync|puppetsync)\s+(?:func|var)\b/, hint: 'Godot 3 RPC keyword — Godot 4 uses the @rpc annotation: @rpc("any_peer"), @rpc("authority"), add "call_local" for the *sync variants' },
+  { re: /\b(?:rset|rset_id|rset_unreliable|rset_unreliable_id|rpc_unreliable|rpc_unreliable_id)\s*\(/, hint: 'Godot 3 only — set the transfer mode in @rpc(...) and call method.rpc(); replicate properties with MultiplayerSynchronizer' },
+  { re: /\b(?:is_network_master|set_network_master|get_network_master|get_network_unique_id|get_rpc_sender_id|is_network_server)\s*\(/, hint: 'Godot 3 only — use is_multiplayer_authority(), set_multiplayer_authority(), multiplayer.get_unique_id(), multiplayer.get_remote_sender_id(), multiplayer.is_server()' },
+  { re: /\bNetworkedMultiplayerENet\b|\bnetwork_peer\b/, hint: 'Godot 3 only — use ENetMultiplayerPeer and multiplayer.multiplayer_peer' },
 ];
 
 // Line-based, like maskFencedBlocks: a fence is a line that STARTS with ``` (indentation allowed).
@@ -259,6 +265,11 @@ function validateSkill({ name, path }) {
   const headerMatch = body.match(/^#\s+[^\n]+\n([\s\S]*?)^##\s+/m);
   if (headerMatch && !headerMatch[1].includes('**Related skills:**')) {
     record(warnings, path, 'related-skills-line-missing', 'No "**Related skills:**" line found between H1 and first numbered section');
+  }
+  // Error: a Related line that is not a `> ` blockquote is invisible to the cross-ref check above
+  // and to generate-skill-index.mjs, so its skills silently get no related list.
+  if (headerMatch && /^(?!\s*>)[^\n]*\*\*Related skills:\*\*/m.test(headerMatch[1])) {
+    record(errors, path, 'related-skills-line-format', 'The "**Related skills:**" line must be a blockquote: "> **Related skills:** **skill-a** for X, ..."');
   }
 
   // Warning: GDScript blocks without paired C# blocks in the same numbered section.

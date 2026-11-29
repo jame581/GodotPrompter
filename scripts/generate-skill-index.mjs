@@ -24,7 +24,7 @@ function extractTitle(body) {
 
 function extractRelatedSkills(body) {
   const line = body.match(/^\s*>\s*\*\*Related skills:\*\*([^\n]+)/m)?.[1] ?? '';
-  return [...line.matchAll(/\*\*([a-z][a-z0-9-]+)\*\*/g)].map(match => match[1]);
+  return [...line.matchAll(/\*\*([a-z0-9][a-z0-9-]+)\*\*/g)].map(match => match[1]);
 }
 
 function extractAddonLine(body) {

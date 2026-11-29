@@ -340,3 +340,18 @@ Appended; the sections above are unchanged.
   After the release-fix wave (skill-index location note, +22 B), `using-godot-prompter/SKILL.md` is
   9,083 B: Codex **9,083 B (−40.5%** against 15,272; target ≤ 9,163) and Antigravity
   **10,690 B (−43.9%** against 19,064; target ≤ 11,438). Criterion 3 still **PASS**.
+
+## pos-02-godot3-port-in-project — 2026-11-29 (PR #44)
+
+Question: does porting Godot 3 code load the domain skill when the SessionStart card is injected, and
+does a card row "Porting Godot 3 code → the domain skill" change that? Out of project
+(`skill-20-multiplayer-godot4-rpc`, no card) the multiplayer skill fired **0/3**.
+
+| Card | Run | `fires-multiplayer-skill` | Score (with) | Without arm |
+|---|---|---|---|---|
+| v1.17.0 card (no porting row) | `oldcard/.../results/2026-11-29T01-28-59-861Z` (`--ablation none`) | **3/3** | 1.00 | not run |
+| with the porting row (uncommitted candidate) | `results/2026-11-29T01-27-46-018Z` | **3/3** | 1.00 | 0.89 (`heal-server-validated` FAIL in 1 of 3) |
+
+The old card already routes this prompt in a project, so the row made no measurable difference. The
+scaffold's `CLAUDE.md` carries a `## GodotPrompter` section, which also tells the agent to invoke a
+skill; neither run separates the card from that section. Cost $1.82 ($1.19 + $0.63).

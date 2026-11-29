@@ -79,6 +79,8 @@ func _receive_server_correction(corrected_pos: Vector2, ack_tick: int) -> void:
 @rpc("any_peer", "call_remote", "unreliable")
 func _send_input_to_server(dir: Vector2, tick: int) -> void:
     # Server receives client input, simulates, then confirms.
+    if not multiplayer.is_server():
+        return  # any_peer: a client could target another client with this RPC
     var sender: int = multiplayer.get_remote_sender_id()
     if sender != owner_peer_id:
         return  # ignore input from a peer that does not control this player
@@ -166,6 +168,8 @@ public partial class PredictedPlayer : CharacterBody2D
     private void SendInputToServer(Vector2 dir, int tick)
     {
         // Server receives client input, simulates, then confirms.
+        if (!Multiplayer.IsServer())
+            return; // AnyPeer: a client could target another client with this RPC
         int sender = Multiplayer.GetRemoteSenderId();
         if (sender != OwnerPeerId)
             return; // ignore input from a peer that does not control this player
