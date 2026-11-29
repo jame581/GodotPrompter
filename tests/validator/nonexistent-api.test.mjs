@@ -101,3 +101,35 @@ test('naming a denylisted API in prose is allowed', () => {
   assert.doesNotMatch(stdout, /gdscript-nonexistent-api/);
   assert.equal(code, 0);
 });
+
+// Agents still emit Godot 3 multiplayer code (user feedback, 2026-11); a skill example must never.
+test('Godot 3 RPC keywords and networking APIs in a GDScript block are errors', () => {
+  for (const line of [
+    'remote func hit(damage: int) -> void:',
+    'puppetsync func set_pos(p: Vector2) -> void:',
+    'puppet var position := Vector2.ZERO',
+    'rset("health", 10)',
+    'rpc_unreliable("sync_pos", position)',
+    'if is_network_master():',
+    'var id := get_tree().get_network_unique_id()',
+    'var peer := NetworkedMultiplayerENet.new()',
+    'get_tree().network_peer = peer',
+  ]) {
+    const { stdout, code } = runValidator({ skillBody: `## Net\n\n${gd(line)}` });
+    assert.match(stdout, /gdscript-nonexistent-api/, line);
+    assert.equal(code, 1, line);
+  }
+});
+
+test('Godot 4 RPC code is not flagged', () => {
+  const body = gd([
+    '@rpc("any_peer", "call_local", "reliable")',
+    'func hit(damage: int) -> void:',
+    '\tif is_multiplayer_authority():',
+    '\t\tpass',
+    'hit.rpc_id(1, 10)',
+    'multiplayer.multiplayer_peer = ENetMultiplayerPeer.new()',
+  ].join('\n'));
+  const { stdout } = runValidator({ skillBody: `## Net\n\n${body}\n\n${cs('int x = 1;')}` });
+  assert.doesNotMatch(stdout, /gdscript-nonexistent-api/);
+});

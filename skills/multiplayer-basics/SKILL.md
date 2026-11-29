@@ -1,6 +1,6 @@
 ---
 name: multiplayer-basics
-description: Use when implementing multiplayer — MultiplayerAPI, ENet/WebSocket peers, RPCs, and authority model
+description: Use when implementing multiplayer — MultiplayerAPI, ENet/WebSocket peers, @rpc annotations, authority model, and replacing Godot 3 networking syntax (remote, master, puppet, rset)
 ---
 
 # Multiplayer Basics in Godot 4.3+
@@ -48,6 +48,25 @@ Full server and client implementations with every signal handler, in GDScript an
 
 `@rpc` (GDScript) / `[Rpc]` (C#) marks a method as callable across the network. Choose the mode and transfer settings carefully — they affect both security and performance.
 
+### Godot 3 syntax: never write it
+
+Godot 4 removed the Godot 3 keywords and tree-level networking calls. Old tutorials still teach them, so translate on sight:
+
+| Godot 3 (do not write) | Godot 4 |
+|------|------|
+| `remote func f()` | `@rpc("any_peer") func f()` |
+| `master func f()` | `@rpc("any_peer")`, sent with `f.rpc_id(get_multiplayer_authority())`; check `multiplayer.get_remote_sender_id()` |
+| `puppet func f()` | `@rpc("authority")` (the default), sent by the authority |
+| `remotesync` / `mastersync` / `puppetsync` | the same, plus `"call_local"` |
+| `rpc_unreliable("f", x)`, `rpc_unreliable_id()` | `"unreliable"` or `"unreliable_ordered"` in `@rpc`, then `f.rpc(x)` |
+| `rpc("f", x)`, `rpc_id(id, "f", x)` | `f.rpc(x)`, `f.rpc_id(id, x)` (the string form still runs, but a typo only fails at runtime) |
+| `rset()`, `remote var`, `puppet var` | removed: a `MultiplayerSynchronizer` (**multiplayer-sync**) or an RPC setter |
+| `is_network_master()`, `set_network_master(id)` | `is_multiplayer_authority()`, `set_multiplayer_authority(id)` |
+| `get_tree().get_network_unique_id()`, `get_rpc_sender_id()` | `multiplayer.get_unique_id()`, `multiplayer.get_remote_sender_id()` |
+| `NetworkedMultiplayerENet`, `get_tree().network_peer` | `ENetMultiplayerPeer`, `multiplayer.multiplayer_peer` |
+| `get_tree().is_network_server()`, `network_peer_connected` | `multiplayer.is_server()`, `multiplayer.peer_connected` |
+| C# `[Remote]`, `[Master]`, `[Puppet]`, `[RemoteSync]`, `Rpc("F")` | `[Rpc(MultiplayerApi.RpcMode.AnyPeer)]` and friends, `Rpc(MethodName.F)` |
+
 ### RPC Modes
 
 | Mode | Who may call it | Executes on |
@@ -62,6 +81,8 @@ Full server and client implementations with every signal handler, in GDScript an
 | `"reliable"` | Guaranteed | In-order | Chat, spawn events, important state |
 | `"unreliable"` | Best-effort | Unordered | High-frequency position updates |
 | `"unreliable_ordered"` | Best-effort | In-order per channel | Smooth movement streams |
+
+**Arguments:** `@rpc(mode, sync, transfer_mode, transfer_channel)`, defaulting to `"authority"`, `"call_remote"`, `"reliable"`, `0`. The three strings may come in any order, but a channel must be the fourth argument, so give all three before it. C# uses named properties: `[Rpc(MultiplayerApi.RpcMode.AnyPeer, CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.UnreliableOrdered, TransferChannel = 1)]`. Declare each RPC identically on every peer, on a node at the same path, or the call is rejected.
 
 ### GDScript
 
@@ -84,18 +105,17 @@ func _broadcast_chat(sender_id: int, text: String) -> void:
 	print("[%d]: %s" % [sender_id, text])
 
 
-# Client → server: request to spawn an object.
+# Client → server: request to spawn an object. Never load() a path a client sent.
+const SPAWNABLE := {"crate": "res://props/crate.tscn"}
+
 @rpc("any_peer", "reliable")
-func request_spawn(scene_path: String, spawn_position: Vector2) -> void:
-	if not multiplayer.is_server():
+func request_spawn(kind: String, spawn_position: Vector2) -> void:
+	if not multiplayer.is_server() or not SPAWNABLE.has(kind):
 		return
-	# Server validates and performs the actual spawn.
-	var scene: PackedScene = load(scene_path)
-	if scene == null:
-		return
-	var instance := scene.instantiate()
+	var instance: Node2D = load(SPAWNABLE[kind]).instantiate()
 	instance.global_position = spawn_position
-	get_tree().root.add_child(instance)
+	# Under a MultiplayerSpawner's spawn_path, so every client gets it (§5).
+	$Spawned.add_child(instance, true)
 
 
 # High-frequency sync; unreliable_ordered + a channel keeps this off other RPC traffic.
@@ -118,6 +138,7 @@ send_chat_message.rpc_id(target_peer_id, "Hello!")
 
 ```csharp
 // Chat.cs
+using System.Collections.Generic;
 using Godot;
 
 public partial class Chat : Node2D
@@ -138,16 +159,17 @@ public partial class Chat : Node2D
     private void BroadcastChat(int senderId, string text)
         => GD.Print($"[{senderId}]: {text}");
 
-    // Client → server: request a spawn.
+    // Client → server: request a spawn. Never load a path a client sent.
+    private static readonly Dictionary<string, string> Spawnable = new() { ["crate"] = "res://props/crate.tscn" };
+
     [Rpc(MultiplayerApi.RpcMode.AnyPeer, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
-    public void RequestSpawn(string scenePath, Vector2 spawnPosition)
+    public void RequestSpawn(string kind, Vector2 spawnPosition)
     {
-        if (!Multiplayer.IsServer()) return;
-        var scene = GD.Load<PackedScene>(scenePath);
-        if (scene == null) return;
-        var instance = scene.Instantiate<Node2D>();
+        if (!Multiplayer.IsServer() || !Spawnable.TryGetValue(kind, out string path)) return;
+        var instance = GD.Load<PackedScene>(path).Instantiate<Node2D>();
         instance.GlobalPosition = spawnPosition;
-        GetTree().Root.AddChild(instance);
+        // Under a MultiplayerSpawner's SpawnPath, so every client gets it (§5).
+        GetNode("Spawned").AddChild(instance, true);
     }
 
     // High-frequency position sync.
