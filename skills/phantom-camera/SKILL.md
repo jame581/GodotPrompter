@@ -7,9 +7,11 @@ description: Use when using the Phantom Camera addon — PhantomCamera2D/3D with
 
 > **Related skills:** **camera-system** for hand-rolled camera patterns, **tween-animation** for the easing concepts the transitions build on.
 
-> **Addon:** Phantom Camera · version `v0.11.0.4` · Godot 4.4+ · MIT · source: https://github.com/ramokz/phantom-camera · nodes are GDScript, plus an official C# wrapper API (`namespace PhantomCamera`) shipped as source `.cs` files in the addon. **Pre-1.0:** minor versions may break API.
+> **Addon:** Phantom Camera · version `v0.12.1.1` · Godot 4.4+ · MIT · source: https://github.com/ramokz/phantom-camera · nodes are GDScript, plus an official C# wrapper API (`namespace PhantomCamera`) shipped as source `.cs` files in the addon. **Pre-1.0:** minor versions may break API.
 
-> **Godot 4.8:** not yet confirmed by the addon. Issue [#694](https://github.com/ramokz/phantom-camera/issues/694) (open) reports the plugin not loading on 4.8-beta1; v0.11.0.4 shipped a fix for it, after which the maintainer could not reproduce the failure (checked 2026-11-12).
+> **Godot 4.8:** issue [#694](https://github.com/ramokz/phantom-camera/issues/694) (the plugin not loading on 4.8-beta1) was closed on 2026-11-21 as fixed in v0.12; the README still lists Godot 4.4+ with no 4.8 statement (checked 2026-12-10).
+>
+> **Breaking in v0.12:** `dead_zone_width`/`dead_zone_height` are now `Vector2` (left/right and top/bottom, each `0`–`1`) instead of `float`; `THIRD_PERSON` uses a `ShapeCast3D` instead of a `SpringArm3D` child; `append_look_at_target()` became `append_look_at_targets()`.
 
 ---
 
@@ -38,7 +40,7 @@ way.
 
 Enabling the plugin auto-registers a `PhantomCameraManager` autoload singleton; since v0.11.0.4 it no
 longer restarts the editor (older versions did). No manual autoload setup is needed. If an older
-version reports a missing `PhantomCameraManager` after enabling, update to v0.11.0.4 (the #694 fix).
+version reports a missing `PhantomCameraManager` after enabling, update to v0.11.0.4 or later (the #694 fix).
 Six custom node types become available in the "Create New Node" dialog: `PhantomCamera2D`, `PhantomCamera3D`, `PhantomCameraHost`, `PhantomCameraNoiseEmitter2D`,
 `PhantomCameraNoiseEmitter3D`, and `PhantomCameraTweenDirector`.
 
@@ -165,7 +167,7 @@ touching `priority`; it's disabled automatically in exported builds — don't us
 
 ## 5. Follow modes
 
-`PhantomCamera2D`/`PhantomCamera3D` follow a target through the `FollowMode` enum: `GLUED`, `SIMPLE`, `GROUP`, `PATH`, `FRAMED`, and `THIRD_PERSON` (3D only). The reference covers each mode's properties, GDScript and C# setup, `GROUP` auto-reframe, and the follow options `follow_axis_lock`, `rotate_with_target` and `lookahead` (both 2D only), plus `is_following()` and `teleport_position()`.
+`PhantomCamera2D`/`PhantomCamera3D` follow a target through the `FollowMode` enum: `GLUED`, `SIMPLE`, `GROUP`, `PATH`, `FRAMED`, and `THIRD_PERSON` (3D only). The reference covers each mode's properties, GDScript and C# setup, `GROUP` auto-reframe, and the follow options `follow_axis_lock`, `rotate_with_target` (2D only) and lookahead (2D `lookahead`; 3D `follow_lookahead`/`look_at_lookahead` since v0.12), plus `is_following()` and `teleport_position()`.
 
 > See [references/follow-modes.md](references/follow-modes.md) for the mode table, setup examples, and the follow options.
 
