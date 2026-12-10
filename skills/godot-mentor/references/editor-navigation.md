@@ -8,8 +8,9 @@ and Project Settings tabs, with the versions each location applies to.
 Unflagged entries are the same in every version from 4.3 to 4.8. Verified against the
 godot-docs branches and the engine source for each version; see
 `docs/superpowers/notes/2026-10-05-godot-editor-research.md` in the GodotPrompter repository.
-Godot 4.8 was checked against the engine source of 4.8-beta3 only
-(`docs/superpowers/notes/2026-11-11-godot-4.8-editor-check.md`); the 4.8 docs were not.
+Godot 4.8 was checked against the engine source of 4.8-beta3
+(`docs/superpowers/notes/2026-11-11-godot-4.8-editor-check.md`) and re-checked at 4.8-stable;
+where the 4.8 docs still show an older step, the entries follow the editor.
 
 ---
 
@@ -229,13 +230,14 @@ version; these notes give the change, and say where the Godot docs lag the edito
 
 - 4.7 added the **GDExtension** tab, which pushes **Import Defaults** from sixth to seventh.
 - 4.8 moved **Plugins** and **GDExtension** under a new **Addons** tab, so **Import Defaults** is
-  sixth again. A learner on 4.8 following "Project Settings > Plugins" finds no such tab.
+  sixth again. A learner on 4.8 following "Project Settings > Plugins" finds no such tab, and
+  the 4.8 docs still say it in *Installing plugins* (*Making plugins* says **Addons**).
 - 4.6 renamed the third **Localization** sub-tab from **POT Generation** to
   **Template Generation**.
 - **Localization > Translations** has not moved. Only the docs changed: they wrote
   "Project Settings > Localization" until 4.5 and name the **Translations** sub-tab from 4.6.
 - **Globals > Autoload** has not moved either; the docs and the editor agree on every version
-  up to 4.7 (the 4.8 docs were not checked).
+  up to 4.8.
 
 **Top menus**
 

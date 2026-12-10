@@ -238,7 +238,7 @@ jump still counts as grounded.
 
 Beat 2 may give click-paths, but only ones copied from these two files. Both are checked
 against the Godot docs and the engine source for every version from 4.3 to 4.8 (4.8 against the
-4.8-beta3 source) and flag every step that differs.
+4.8-stable source) and flag every step that differs.
 
 - [references/editor-recipes.md](references/editor-recipes.md) — numbered steps for the
   workflows a learner meets first: adding nodes and scripts, autoloads, Input Map, signals,

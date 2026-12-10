@@ -6,6 +6,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+Re-checks the Godot 4.8 content against 4.8-stable and refreshes the addon skills.
+
+### Changed
+
+- **4.8-stable re-check.** The rc1 → stable diff changes no fact a skill cites; recorded in
+  `docs/superpowers/notes/2026-11-11-godot-4.8-deltas.md`. `godot-mentor` references now say 4.8 was
+  re-checked at stable.
+- **Phantom Camera v0.12.1.1.** #694 is closed; the skill lists the v0.12 breaking changes (`Vector2`
+  dead zones, `ShapeCast3D` third person, `append_look_at_targets()`) and 3D lookahead.
+- **Popochiu v2.2.2**, with the new `double_click_delay` setting. LimboAI notes the merged, unreleased
+  4.8 support; Beehave and Dialogue Manager status dates refreshed.
+- **Confirmed from the final 4.8 migration guide:** Visual Studio 2026 for .NET 10 (`csharp-godot`),
+  and the C# break of `DisplayServer.orientation_changed` (`mobile-development`).
+- **`rendering-pipeline`:** the trade-off of Static light baking (no specular, no dynamic-object
+  shadows onto static geometry).
+
 ## [1.18.0] - 2026-11-29
 
 Stops agents writing Godot 3 multiplayer code, from user feedback: the multiplayer skills map the old
