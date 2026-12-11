@@ -342,3 +342,23 @@ claude plugin eval . --case "<case>" -j 3 --ablation with-without --judge-model 
 | skill-18-web-export | `web-export` | 0.83 | 1.00 | -0.17 | 2/3 | ceiling | Re-run after the `curl` header check. One with-arm run failed `threads-need-isolation-headers` (FAIL PASS FAIL): the answer said "cross-origin isolation headers" and `self.crossOriginIsolated` but did not name COOP/COEP. Was 1.00 / 1.00, 3/3 (v1.17.0) |
 
 Cost $1.48 ($0.95 + $0.53).
+
+## v1.18.1 4.8-stable re-run — 2026-12-11 (`results/2026-12-11T00-08-08-242Z`)
+
+Run by Jan on branch `release/v1.18.1` (manifest still reports 1.18.0; the skill content is the branch's).
+
+```
+claude plugin eval . --case "skill-19-godot-48-changes" -j 3 --ablation with-without --judge-model sonnet --no-publish
+```
+
+| Case | Skill | With | Without | Δ | Skill fired | Tag | What separated the arms |
+|---|---|---|---|---|---|---|---|
+| skill-19-godot-48-changes | `csharp-godot` | 1.00 | 0.20 | **+0.80** | 3/3 | discriminating | `net10-target`, `no-old-tfm-in-csproj` and the tightened `names-net10` all 3/3 vs **0/3**: every without-arm run wrote `<TargetFramework>net8.0</TargetFramework>`, two told the runner to install .NET 8 or newer. The without-arm 0.20 is `sdk-version` alone (1 of 5) |
+
+- First run of the tightened `names-net10` (`<TargetFramework[^>]*>\s*net10\.0`); it now separates the
+  arms. Previous Δ +0.60 (2026-11-12, beta3).
+- Ground truth re-checked at 4.8-stable `6b1d9928`: `ProjectGenerator.cs` is unchanged since beta3
+  (`docs/superpowers/notes/2026-11-11-godot-4.8-deltas.md`, stable section).
+- All three with-arm answers carry the new Visual Studio 2026 line from `csharp-godot`.
+
+Cost $1.17.
