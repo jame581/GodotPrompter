@@ -388,3 +388,18 @@ Cost $1.73.
 | skill-09-phantom-camera | `phantom-camera` | 1.00 | 0.89 | +0.11 | 3/3 | discriminating | `pcam-csharp-wrapper` now passes unanimously in all 6 runs: the clarified criterion removed the misreads of the previous run. The Δ comes from `pcam-group-follow` (FAIL FAIL FAIL in 2 of 3 without-arm runs): both set Group only in the Inspector, one fed the group through `append_follow_targets()` instead of `follow_targets`. Not checked whether the other unanimous FAIL rests on its C# half |
 
 Cost $1.79.
+
+## v1.18.1 cases for the other edited skills — 2026-12-11
+
+Run by Jan on branch `release/v1.18.1`, same command as above, one case at a time
+(`results/2026-12-11T00-35-27-779Z`, `…00-37-30-024Z`, `…00-39-16-011Z`, `…00-40-36-369Z`, `…00-43-22-884Z`).
+
+| Case | Skill | With | Without | Δ | Skill fired | Tag | Notes |
+|---|---|---|---|---|---|---|---|
+| skill-05-limboai | `limboai` | 0.94 | 0.89 | +0.06 | 3/3 | ceiling | `limbo-tree-finished`: with 1 FAIL on a split (FAIL FAIL PASS), without 2 unanimous FAILs. The failing with-arm answer connects `bt_player.updated` correctly and says the tree re-enters by itself; it also declares its own `signal tree_finished`, which the judges likely read as the forbidden signal name. Was 1.00 / 1.00 |
+| skill-06-beehave | `beehave` | 1.00 | 1.00 | 0.00 | 3/3 | ceiling | nothing |
+| skill-07-popochiu | `popochiu` | 1.00 | 1.00 | 0.00 | 3/3 | ceiling | nothing (the v2.2.2 / double-click lines are not graded) |
+| skill-08-dialogue-manager | `dialogue-manager` | 1.00 | 0.78 | **+0.22** | 3/3 | discriminating | `dm-4x-api` and `dm-response-condition` 3/3 vs **0/3**, unchanged from v1.17.0 |
+| skill-17-rendering-pipeline | `rendering-pipeline` | 0.75 | 0.42 | **+0.33** | 3/3 | discriminating | `fsr-forward-plus-only` with 2/3 (one unanimous FAIL) vs **0/3**; `upscaling-code-correct` one with-arm split FAIL (PASS FAIL FAIL) and one without-arm FAIL. The failing `fsr-forward-plus-only` answer says FSR 2 is Forward+ only and falls back to bilinear / MetalFX, but renames the menu entries by scale instead of saying to hide FSR on Mobile, and never names FSR 1 or Compatibility. Was 1.00 / 0.42 (+0.58). The v1.18.1 edit to this skill (Static bake trade-off) is in another section |
+
+None of the losses is on text this branch changed. Cost $9.10 ($1.97 + $1.72 + $1.30 + $2.74 + $1.37).
