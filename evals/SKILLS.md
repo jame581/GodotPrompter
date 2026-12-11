@@ -363,6 +363,9 @@ claude plugin eval . --case "skill-19-godot-48-changes" -j 3 --ablation with-wit
 
 Cost $1.17.
 
+Second run 2026-12-11 (`results/2026-12-11T00-14-39-609Z`, same command): with 1.00, without 0.20, Δ **+0.80**,
+skill fired 3/3; every without-arm run again wrote `net8.0`. Cost $1.20.
+
 ## v1.18.1 Phantom Camera v0.12 re-run — 2026-12-11 (`results/2026-12-11T00-09-34-996Z`)
 
 Run by Jan on branch `release/v1.18.1`, same command as skill-19 above with `--case "skill-09-phantom-camera"`.
