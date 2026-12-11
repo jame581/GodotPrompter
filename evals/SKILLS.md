@@ -362,3 +362,18 @@ claude plugin eval . --case "skill-19-godot-48-changes" -j 3 --ablation with-wit
 - All three with-arm answers carry the new Visual Studio 2026 line from `csharp-godot`.
 
 Cost $1.17.
+
+## v1.18.1 Phantom Camera v0.12 re-run — 2026-12-11 (`results/2026-12-11T00-09-34-996Z`)
+
+Run by Jan on branch `release/v1.18.1`, same command as skill-19 above with `--case "skill-09-phantom-camera"`.
+
+| Case | Skill | With | Without | Δ | Skill fired | Tag | Notes |
+|---|---|---|---|---|---|---|---|
+| skill-09-phantom-camera | `phantom-camera` | 0.89 | 0.89 | 0.00 | 3/3 | ceiling | One run per arm failed `pcam-csharp-wrapper` on a split vote (with FAIL FAIL PASS; without PASS FAIL FAIL), and two more without-arm runs passed 2-1. Every C# answer in both arms used `using PhantomCamera;`, a plain `Node2D` export and `AsPhantomCamera2D()`, so all of the FAIL votes misread the private `PhantomCamera2D _bossPCam` wrapper field as the forbidden node-typed field. Was +0.17 (v1.17.0) and +0.11 earlier |
+
+- The bare model now writes the wrapper pattern unaided, so the case no longer separates the arms on
+  C#. The prompt still names Phantom Camera 0.11, and nothing it asks for changed in v0.12.
+- The `pcam-csharp-wrapper` criterion now says outright that a non-`[Export]` field of wrapper type
+  passes. That edit has **not** been re-run.
+
+Cost $1.73.
