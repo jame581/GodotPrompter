@@ -21,7 +21,7 @@ enum FollowMode {
 | `SIMPLE` | Follows `follow_target` with an offset and optional damping. | `follow_offset`, `follow_damping`, `follow_damping_value` |
 | `GROUP` | Follows the centroid of `follow_targets`, can auto-reframe. | `follow_targets: Array[Node2D/3D]` |
 | `PATH` | Follows `follow_target` while confined to the closest point on `follow_path`. | `follow_path` (`Path2D`/`Path3D`) |
-| `FRAMED` | Dead-zone follow — only moves once the target nears the frame edge. | `dead_zone_width`, `dead_zone_height` (`Vector2` since v0.12: x = left/top, y = right/bottom, each `0`–`1`), 3D also `dead_zone_depth`, `center_on_active`; emits `dead_zone_reached(side)` |
+| `FRAMED` | Dead-zone follow — only moves once the target nears the frame edge. | `dead_zone_width`, `dead_zone_height` (`Vector2` since v0.12, each component `0`–`1`: width x = left, y = right; height x = top, y = bottom), 3D also `dead_zone_depth`, `center_on_active`; emits `dead_zone_reached(side)` |
 | `THIRD_PERSON` (3D) | Orbits the target; a `ShapeCast3D` keeps it out of walls (a `SpringArm3D` before v0.12). | `spring_length`, `collision_mask`, `shape`, `margin`, `vertical_rotation_offset`, `horizontal_rotation_offset` |
 
 ```gdscript
