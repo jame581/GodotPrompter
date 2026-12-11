@@ -9,7 +9,8 @@ Steps with no version flag are the same in every version from 4.3 to 4.8. Where 
 changed, the step lists each version range. Verified against the godot-docs branches and the
 engine source for each version; see `docs/superpowers/notes/2026-10-05-godot-editor-research.md`
 in the GodotPrompter repository. Godot 4.8 was checked against the engine source of 4.8-beta3
-only (`docs/superpowers/notes/2026-11-11-godot-4.8-editor-check.md`); the 4.8 docs were not.
+(`docs/superpowers/notes/2026-11-11-godot-4.8-editor-check.md`) and re-checked at 4.8-stable;
+where the 4.8 docs still show an older step, the steps follow the editor.
 For where a dock or panel is, see [editor-navigation.md](editor-navigation.md).
 
 ---

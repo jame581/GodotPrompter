@@ -69,7 +69,7 @@ Decide where light comes from before placing lights. Baked light is nearly free 
 Rules that hold everywhere:
 
 - **Shadows are the expensive part, not lights.** Keep one shadowed `DirectionalLight3D`; turn `shadow_enabled` off on fill lights and small props.
-- **Bake what doesn't move.** Set static lights' `light_bake_mode` to Static so the lightmap carries them and they cost nothing at runtime. Baking needs a Forward+ or Mobile capable editor; the baked result plays on all three renderers.
+- **Bake what doesn't move.** Set static lights' `light_bake_mode` to Static so the lightmap carries them and they cost nothing at runtime. The trade-off: a Static light has no specular highlight on lightmapped meshes (Godot 4.8+: `LightmapGI.specular_intensity`, with `directional` on, approximates one), and dynamic objects cast no shadow from it onto static ones, though they still receive real-time shadows; use Dynamic for a light whose moving-object shadows matter. Baking needs a Forward+ or Mobile capable editor; the baked result plays on all three renderers.
 - **Fade distant lights** with `distance_fade_enabled` instead of leaving dozens active.
 
 Light and GI node setup: **3d-essentials** (Sections 3 and 5).

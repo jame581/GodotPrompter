@@ -9,7 +9,7 @@ description: Use when using the Beehave addon — pure-GDScript behavior trees w
 
 > **Addon:** Beehave · version `v2.9.3` · Godot 4.1+ (README: 2.9.x is the 4.1.x line; CI runs 4.5.1, 4.6.3 and 4.7; 4.1–4.4 untested by CI) · MIT · source: https://github.com/bitbrain/beehave · written in GDScript (no official C# API — this skill is GDScript-only by design).
 
-> **Godot 4.8:** not yet confirmed by the addon. Its CI stops at 4.7, and no open issue mentions 4.8 (checked 2026-11-12).
+> **Godot 4.8:** not yet confirmed by the addon. Its CI stops at 4.7, and no open issue mentions 4.8 (checked 2026-11-12; no 4.8 change in its CI, README or commits as of 2026-12-10).
 
 ---
 
