@@ -27,14 +27,14 @@ Columns:
 <!-- BEGIN-TOKEN-TABLE -->
 | Kind | Name | Bytes | KB | Est. tokens | Claude | GPT | Status |
 |---|---|---:|---:|---:|---:|---:|---|
-| reference | godot-mentor/editor-recipes.md | 29312 | 28.6 | 7328 | 7457 | 7213 | — |
-| reference | godot-mentor/editor-navigation.md | 20113 | 19.6 | 5028 | 5456 | 5314 | — |
+| reference | godot-mentor/editor-recipes.md | 29387 | 28.7 | 7347 | 7477 | 7232 | — |
+| reference | godot-mentor/editor-navigation.md | 20250 | 19.8 | 5063 | 5492 | 5350 | — |
 | reference | ability-system/tags-and-conditions.md | 18248 | 17.8 | 4562 | 5019 | 4416 | — |
 | reference | ability-system/stat-modifiers.md | 15572 | 15.2 | 3893 | 4268 | 3759 | — |
 | skill | multiplayer-basics | 15536 | 15.2 | 3884 | 4350 | 3798 | ✓ under budget |
+| skill | csharp-godot | 15249 | 14.9 | 3812 | 4349 | 3950 | ✓ under budget |
 | skill | audio-system | 15166 | 14.8 | 3792 | 4102 | 3692 | ✓ under budget |
-| skill | csharp-godot | 15143 | 14.8 | 3786 | 4303 | 3910 | ✓ under budget |
-| skill | dialogue-manager | 15048 | 14.7 | 3762 | 4509 | 3953 | ✓ under budget |
+| skill | dialogue-manager | 15091 | 14.7 | 3773 | 4527 | 3973 | ✓ under budget |
 | skill | godot-code-review | 14981 | 14.6 | 3745 | 4125 | 3656 | ✓ under budget |
 | skill | state-machine | 14920 | 14.6 | 3730 | 4011 | 3474 | ✓ under budget |
 | skill | addon-development | 14861 | 14.5 | 3715 | 3955 | 3533 | ✓ under budget |
@@ -45,24 +45,24 @@ Columns:
 | skill | animation-system | 14608 | 14.3 | 3652 | 3956 | 3543 | ✓ under budget |
 | skill | input-handling | 14587 | 14.2 | 3647 | 3952 | 3459 | ✓ under budget |
 | skill | physics-system | 14572 | 14.2 | 3643 | 4034 | 3681 | ✓ under budget |
+| skill | mobile-development | 14510 | 14.2 | 3628 | 3996 | 3563 | ✓ under budget |
 | skill | gdscript-patterns | 14506 | 14.2 | 3627 | 4018 | 3643 | ✓ under budget |
 | skill | godot-ui | 14429 | 14.1 | 3607 | 4057 | 3637 | ✓ under budget |
+| skill | rendering-pipeline | 14429 | 14.1 | 3607 | 4038 | 3707 | ✓ under budget |
 | skill | godot-project-setup | 14409 | 14.1 | 3602 | 4208 | 3666 | ✓ under budget |
 | skill | ai-navigation | 14399 | 14.1 | 3600 | 3793 | 3451 | ✓ under budget |
-| skill | mobile-development | 14237 | 13.9 | 3559 | 3907 | 3486 | ✓ under budget |
 | reference | addon-development/inspector-plugins.md | 14224 | 13.9 | 3556 | 3817 | 3354 | — |
 | skill | tween-animation | 14201 | 13.9 | 3550 | 4167 | 3571 | ✓ under budget |
 | skill | gdscript-advanced | 14142 | 13.8 | 3536 | 3806 | 3442 | ✓ under budget |
-| skill | rendering-pipeline | 14097 | 13.8 | 3524 | 3959 | 3634 | ✓ under budget |
-| skill | limboai | 14041 | 13.7 | 3510 | 4196 | 3747 | ✓ under budget |
+| skill | limboai | 14128 | 13.8 | 3532 | 4231 | 3784 | ✓ under budget |
 | skill | component-system | 14006 | 13.7 | 3502 | 3553 | 3125 | ✓ under budget |
 | skill | localization | 13955 | 13.6 | 3489 | 3895 | 3457 | ✓ under budget |
 | skill | player-controller | 13953 | 13.6 | 3488 | 3759 | 3445 | ✓ under budget |
 | skill | shader-basics | 13765 | 13.4 | 3441 | 3828 | 3423 | ✓ under budget |
+| skill | phantom-camera | 13747 | 13.4 | 3437 | 4146 | 3770 | ✓ under budget |
 | skill | web-services | 13519 | 13.2 | 3380 | 3720 | 3358 | ✓ under budget |
 | skill | math-essentials | 13517 | 13.2 | 3379 | 3800 | 3355 | ✓ under budget |
-| skill | phantom-camera | 13433 | 13.1 | 3358 | 4018 | 3657 | ✓ under budget |
-| skill | godot-mentor | 13280 | 13.0 | 3320 | 3551 | 3351 | ✓ under budget |
+| skill | godot-mentor | 13281 | 13.0 | 3320 | 3550 | 3351 | ✓ under budget |
 | skill | multiplayer-sync | 13253 | 12.9 | 3313 | 3381 | 3139 | ✓ under budget |
 | skill | godot-brainstorming | 13042 | 12.7 | 3261 | 3331 | 3110 | ✓ under budget |
 | skill | particles-vfx | 12885 | 12.6 | 3221 | 3703 | 3371 | ✓ under budget |
@@ -74,10 +74,10 @@ Columns:
 | skill | ability-system | 12174 | 11.9 | 3044 | 3113 | 2795 | ✓ under budget |
 | skill | dedicated-server | 12079 | 11.8 | 3020 | 3072 | 2748 | ✓ under budget |
 | skill | xr-development | 12008 | 11.7 | 3002 | 3306 | 3026 | ✓ under budget |
+| skill | popochiu | 11888 | 11.6 | 2972 | 3507 | 3122 | ✓ under budget |
 | skill | event-bus | 11813 | 11.5 | 2953 | 2953 | 2586 | ✓ under budget |
 | skill | hud-system | 11798 | 11.5 | 2950 | 3245 | 2841 | ✓ under budget |
-| skill | beehave | 11668 | 11.4 | 2917 | 3162 | 2911 | ✓ under budget |
-| skill | popochiu | 11648 | 11.4 | 2912 | 3427 | 3043 | ✓ under budget |
+| skill | beehave | 11729 | 11.5 | 2932 | 3183 | 2934 | ✓ under budget |
 | skill | dependency-injection | 11577 | 11.3 | 2894 | 2922 | 2578 | ✓ under budget |
 | skill | camera-system | 11444 | 11.2 | 2861 | 3280 | 3007 | ✓ under budget |
 | skill | dialogue-system | 11158 | 10.9 | 2790 | 2625 | 2296 | ✓ under budget |
@@ -197,6 +197,7 @@ Columns:
 | reference | procedural-generation/noise-generation.md | 3958 | 3.9 | 990 | 1250 | 1161 | — |
 | reference | localization/rtl-support.md | 3916 | 3.8 | 979 | 1052 | 928 | — |
 | reference | hud-system/minimap.md | 3882 | 3.8 | 971 | 1131 | 1016 | — |
+| reference | phantom-camera/follow-modes.md | 3838 | 3.7 | 960 | 1260 | 1146 | — |
 | reference | godot-brainstorming/node-selection.md | 3776 | 3.7 | 944 | 1102 | 1061 | — |
 | reference | animation-system/bone-constraints.md | 3717 | 3.6 | 929 | 1103 | 992 | — |
 | reference | particles-vfx/process-material-basics.md | 3708 | 3.6 | 927 | 1256 | 1135 | — |
@@ -207,7 +208,6 @@ Columns:
 | reference | audio-system/audio-settings.md | 3635 | 3.5 | 909 | 1054 | 919 | — |
 | reference | multiplayer-basics/disconnect-handling.md | 3626 | 3.5 | 907 | 1000 | 839 | — |
 | reference | input-handling/touch.md | 3625 | 3.5 | 906 | 1015 | 896 | — |
-| reference | phantom-camera/follow-modes.md | 3558 | 3.5 | 890 | 1159 | 1046 | — |
 | reference | save-load/configfile.md | 3554 | 3.5 | 889 | 1053 | 872 | — |
 | reference | camera-system/camera-zones.md | 3506 | 3.4 | 877 | 1062 | 919 | — |
 | reference | shader-basics/stencil-buffer.md | 3496 | 3.4 | 874 | 987 | 877 | — |

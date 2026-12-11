@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.18.1] - 2026-12-11
+
 Re-checks the Godot 4.8 content against 4.8-stable and refreshes the addon skills.
 
 ### Changed
