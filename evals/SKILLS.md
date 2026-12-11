@@ -342,3 +342,64 @@ claude plugin eval . --case "<case>" -j 3 --ablation with-without --judge-model 
 | skill-18-web-export | `web-export` | 0.83 | 1.00 | -0.17 | 2/3 | ceiling | Re-run after the `curl` header check. One with-arm run failed `threads-need-isolation-headers` (FAIL PASS FAIL): the answer said "cross-origin isolation headers" and `self.crossOriginIsolated` but did not name COOP/COEP. Was 1.00 / 1.00, 3/3 (v1.17.0) |
 
 Cost $1.48 ($0.95 + $0.53).
+
+## v1.18.1 4.8-stable re-run — 2026-12-11 (`results/2026-12-11T00-08-08-242Z`)
+
+Run by Jan on branch `release/v1.18.1` (manifest still reports 1.18.0; the skill content is the branch's).
+
+```
+claude plugin eval . --case "skill-19-godot-48-changes" -j 3 --ablation with-without --judge-model sonnet --no-publish
+```
+
+| Case | Skill | With | Without | Δ | Skill fired | Tag | What separated the arms |
+|---|---|---|---|---|---|---|---|
+| skill-19-godot-48-changes | `csharp-godot` | 1.00 | 0.20 | **+0.80** | 3/3 | discriminating | `net10-target`, `no-old-tfm-in-csproj` and the tightened `names-net10` all 3/3 vs **0/3**: every without-arm run wrote `<TargetFramework>net8.0</TargetFramework>`, two told the runner to install .NET 8 or newer. The without-arm 0.20 is `sdk-version` alone (1 of 5) |
+
+- First run of the tightened `names-net10` (`<TargetFramework[^>]*>\s*net10\.0`); it now separates the
+  arms. Previous Δ +0.60 (2026-11-12, beta3).
+- Ground truth re-checked at 4.8-stable `6b1d9928`: `ProjectGenerator.cs` is unchanged since beta3
+  (`docs/superpowers/notes/2026-11-11-godot-4.8-deltas.md`, stable section).
+- All three with-arm answers carry the new Visual Studio 2026 line from `csharp-godot`.
+
+Cost $1.17.
+
+Second run 2026-12-11 (`results/2026-12-11T00-14-39-609Z`, same command): with 1.00, without 0.20, Δ **+0.80**,
+skill fired 3/3; every without-arm run again wrote `net8.0`. Cost $1.20.
+
+## v1.18.1 Phantom Camera v0.12 re-run — 2026-12-11 (`results/2026-12-11T00-09-34-996Z`)
+
+Run by Jan on branch `release/v1.18.1`, same command as skill-19 above with `--case "skill-09-phantom-camera"`.
+
+| Case | Skill | With | Without | Δ | Skill fired | Tag | Notes |
+|---|---|---|---|---|---|---|---|
+| skill-09-phantom-camera | `phantom-camera` | 0.89 | 0.89 | 0.00 | 3/3 | ceiling | One run per arm failed `pcam-csharp-wrapper` on a split vote (with FAIL FAIL PASS; without PASS FAIL FAIL), and two more without-arm runs passed 2-1. Every C# answer in both arms used `using PhantomCamera;`, a plain `Node2D` export and `AsPhantomCamera2D()`, so all of the FAIL votes misread the private `PhantomCamera2D _bossPCam` wrapper field as the forbidden node-typed field. Was +0.17 (v1.17.0) and +0.11 earlier |
+
+- The bare model now writes the wrapper pattern unaided, so the case no longer separates the arms on
+  C#. The prompt still names Phantom Camera 0.11, and nothing it asks for changed in v0.12.
+- The `pcam-csharp-wrapper` criterion now says outright that a non-`[Export]` field of wrapper type
+  passes. That edit has **not** been re-run.
+
+Cost $1.73.
+
+## v1.18.1 skill-09 re-run with the clarified grader — 2026-12-11 (`results/2026-12-11T00-17-05-594Z`)
+
+| Case | Skill | With | Without | Δ | Skill fired | Tag | Notes |
+|---|---|---|---|---|---|---|---|
+| skill-09-phantom-camera | `phantom-camera` | 1.00 | 0.89 | +0.11 | 3/3 | discriminating | `pcam-csharp-wrapper` now passes unanimously in all 6 runs: the clarified criterion removed the misreads of the previous run. The Δ comes from `pcam-group-follow` (FAIL FAIL FAIL in 2 of 3 without-arm runs): both set Group only in the Inspector, one fed the group through `append_follow_targets()` instead of `follow_targets`. Not checked whether the other unanimous FAIL rests on its C# half |
+
+Cost $1.79.
+
+## v1.18.1 cases for the other edited skills — 2026-12-11
+
+Run by Jan on branch `release/v1.18.1`, same command as above, one case at a time
+(`results/2026-12-11T00-35-27-779Z`, `…00-37-30-024Z`, `…00-39-16-011Z`, `…00-40-36-369Z`, `…00-43-22-884Z`).
+
+| Case | Skill | With | Without | Δ | Skill fired | Tag | Notes |
+|---|---|---|---|---|---|---|---|
+| skill-05-limboai | `limboai` | 0.94 | 0.89 | +0.06 | 3/3 | ceiling | `limbo-tree-finished`: with 1 FAIL on a split (FAIL FAIL PASS), without 2 unanimous FAILs. The failing with-arm answer connects `bt_player.updated` correctly and says the tree re-enters by itself; it also declares its own `signal tree_finished`, which the judges likely read as the forbidden signal name. Was 1.00 / 1.00 |
+| skill-06-beehave | `beehave` | 1.00 | 1.00 | 0.00 | 3/3 | ceiling | nothing |
+| skill-07-popochiu | `popochiu` | 1.00 | 1.00 | 0.00 | 3/3 | ceiling | nothing (the v2.2.2 / double-click lines are not graded) |
+| skill-08-dialogue-manager | `dialogue-manager` | 1.00 | 0.78 | **+0.22** | 3/3 | discriminating | `dm-4x-api` and `dm-response-condition` 3/3 vs **0/3**, unchanged from v1.17.0 |
+| skill-17-rendering-pipeline | `rendering-pipeline` | 0.75 | 0.42 | **+0.33** | 3/3 | discriminating | `fsr-forward-plus-only` with 2/3 (one unanimous FAIL) vs **0/3**; `upscaling-code-correct` one with-arm split FAIL (PASS FAIL FAIL) and one without-arm FAIL. The failing `fsr-forward-plus-only` answer says FSR 2 is Forward+ only and falls back to bilinear / MetalFX, but renames the menu entries by scale instead of saying to hide FSR on Mobile, and never names FSR 1 or Compatibility. Was 1.00 / 0.42 (+0.58). The v1.18.1 edit to this skill (Static bake trade-off) is in another section |
+
+None of the losses is on text this branch changed. Cost $9.10 ($1.97 + $1.72 + $1.30 + $2.74 + $1.37).

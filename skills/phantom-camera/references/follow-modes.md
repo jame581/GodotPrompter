@@ -21,8 +21,8 @@ enum FollowMode {
 | `SIMPLE` | Follows `follow_target` with an offset and optional damping. | `follow_offset`, `follow_damping`, `follow_damping_value` |
 | `GROUP` | Follows the centroid of `follow_targets`, can auto-reframe. | `follow_targets: Array[Node2D/3D]` |
 | `PATH` | Follows `follow_target` while confined to the closest point on `follow_path`. | `follow_path` (`Path2D`/`Path3D`) |
-| `FRAMED` | Dead-zone follow — only moves once the target nears the frame edge. | `dead_zone_width`, `dead_zone_height`; emits `dead_zone_reached(side)` |
-| `THIRD_PERSON` (3D) | Drives a `SpringArm3D` at the target, allowing orbit. | `spring_length`, `collision_mask`, `shape`, `margin`, `vertical_rotation_offset`, `horizontal_rotation_offset` |
+| `FRAMED` | Dead-zone follow — only moves once the target nears the frame edge. | `dead_zone_width`, `dead_zone_height` (`Vector2` since v0.12, each component `0`–`1`: width x = left, y = right; height x = top, y = bottom), 3D also `dead_zone_depth`, `center_on_active`; emits `dead_zone_reached(side)` |
+| `THIRD_PERSON` (3D) | Orbits the target; a `ShapeCast3D` keeps it out of walls (a `SpringArm3D` before v0.12). | `spring_length`, `collision_mask`, `shape`, `margin`, `vertical_rotation_offset`, `horizontal_rotation_offset` |
 
 ```gdscript
 # Player-follow with damping — PhantomCamera2D inspector or code
@@ -78,7 +78,7 @@ public partial class PlayerFollowSetup : Node
 Follow options: `follow_axis_lock` (`FollowLockAxis` — 2D: `NONE, X, Y, XY`; 3D adds `Z, XZ, YZ,
 XYZ`), `rotate_with_target: bool` (2D-only; requires `Camera2D.ignore_rotation = false`), `lookahead:
 bool` + `lookahead_time`/`lookahead_acceleration`/`lookahead_deceleration` and a `lookahead_max`/`lookahead_max_value`
-velocity clamp (velocity-based look-ahead; 2D-only — `PhantomCamera3D` has no lookahead).
+velocity clamp (velocity-based look-ahead). `PhantomCamera3D` gained lookahead in v0.12 under other names: `follow_lookahead` (+ `_time`/`_acceleration`/`_deceleration`/`_max`) and `look_at_lookahead` (same suffixes).
 
 Query state with `is_following() -> bool`; snap instantly (bypassing damping) with
 `teleport_position()`.
