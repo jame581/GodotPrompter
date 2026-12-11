@@ -380,3 +380,11 @@ Run by Jan on branch `release/v1.18.1`, same command as skill-19 above with `--c
   passes. That edit has **not** been re-run.
 
 Cost $1.73.
+
+## v1.18.1 skill-09 re-run with the clarified grader — 2026-12-11 (`results/2026-12-11T00-17-05-594Z`)
+
+| Case | Skill | With | Without | Δ | Skill fired | Tag | Notes |
+|---|---|---|---|---|---|---|---|
+| skill-09-phantom-camera | `phantom-camera` | 1.00 | 0.89 | +0.11 | 3/3 | discriminating | `pcam-csharp-wrapper` now passes unanimously in all 6 runs: the clarified criterion removed the misreads of the previous run. The Δ comes from `pcam-group-follow` (FAIL FAIL FAIL in 2 of 3 without-arm runs): both set Group only in the Inspector, one fed the group through `append_follow_targets()` instead of `follow_targets`. Not checked whether the other unanimous FAIL rests on its C# half |
+
+Cost $1.79.
