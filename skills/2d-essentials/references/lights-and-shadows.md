@@ -57,6 +57,8 @@ Both lights and occluders have cull masks:
 - **From Sprite2D:** Select Sprite2D → Sprite2D menu → **Create LightOccluder2D Sibling**
 - **Manual:** Add `LightOccluder2D` node → click "+" to create polygon → draw points
 
+An occluder follows visibility, not color: a sprite faded out with `modulate.a = 0` still casts its occluder's shadow. Hide the `LightOccluder2D` itself (`visible = false`) when the object disappears.
+
 ### Normal Maps for 2D
 
 Apply per-pixel lighting with normal maps using `CanvasTexture`:

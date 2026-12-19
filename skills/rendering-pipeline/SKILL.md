@@ -242,7 +242,7 @@ Full preset table, apply code, and persistence in GDScript and C#: [references/g
 | Minimap halves the frame rate | SubViewport renders full quality every frame | Lower its size, disable its shadows/effects, update every few frames |
 | SubViewport looks aliased while the game doesn't | SubViewports don't inherit root AA/scaling | Set `msaa_3d` / `scaling_3d_*` on the SubViewport |
 | Pixel-art 3D looks smeared | Bilinear upscaling | `SubViewportContainer.stretch_shrink` with nearest texture filter, or Nearest scaling (4.7+) |
-| Hitch the first time an effect plays | Pipeline compilation | Upgrade to 4.4+, pre-warm behind a loading screen |
+| Hitch the first time an effect plays | Pipeline/shader compilation | Forward+/Mobile: upgrade to 4.4+. Compatibility (no background compilation): pre-warm each material behind a loading screen |
 
 ---
 
