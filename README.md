@@ -339,7 +339,7 @@ The generated machine-readable skill catalog lives in [`skills/index.json`](skil
 
 ### Third-Party Addons (5 skills)
 
-These skills cover community addons with pinned versions — LimboAI v1.8.1, Beehave v2.9.3, Popochiu v2.2.1, Dialogue Manager v4.2.0, and Phantom Camera v0.11.0.4. They require the corresponding addon to be installed in your project.
+These skills cover community addons with pinned versions — LimboAI v1.8.1, Beehave v2.9.3, Popochiu v2.2.2, Dialogue Manager v4.2.0, and Phantom Camera v0.12.1.1. They require the corresponding addon to be installed in your project.
 
 | Skill | Description |
 |-------|-------------|

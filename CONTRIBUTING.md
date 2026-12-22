@@ -80,7 +80,7 @@ Skills that document a community addon (`limboai`, `beehave`, `popochiu`, `dialo
    version — which may be higher than the repo's 4.3+ baseline:
 
    ```markdown
-   > **Addon:** Popochiu · version `v2.2.1` · Godot 4.7 · MIT · source: https://github.com/carenalgas/popochiu · pure GDScript.
+   > **Addon:** Popochiu · version `v2.2.2` · Godot 4.7 · MIT · source: https://github.com/carenalgas/popochiu · pure GDScript.
    ```
 
 2. **Research against the pinned tag, never the live docs site.** Addon docs sites track `main`/`develop`
@@ -197,7 +197,8 @@ When publishing a new version (e.g., v1.8.1):
    `godot-prompter-skills` / `godot-prompter-agents` comment markers) via
    `scripts/sync-marketplace-readme.mjs`.
 4. **Update `CHANGELOG.md`** by adding a `## [1.8.1]` section, and set the Grok "pin to a release"
-   example in `README.md` to the new tag — the bump script does not touch it.
+   example in `README.md` and the OpenCode pin example in `.opencode/INSTALL.md` to the new tag — the
+   bump script does not touch them.
 5. **Validate skills and hooks** — both run in CI on the release tag, so failing here fails the release:
    ```bash
    node scripts/validate-skills.mjs   # must report 0 errors

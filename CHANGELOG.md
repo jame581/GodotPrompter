@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- **`using-godot-prompter` implementation phase** now says to load a domain skill for plan tasks that
+  build a new system, matching the skill's own "When Not to Load a Skill" rules.
+
+### Fixed
+
+- **OpenCode pin example** in `.opencode/INSTALL.md` pointed at v1.16.0, which does not load on OpenCode
+  2.x (#38); it now names v1.18.1.
+- **Addon versions** in `README.md` match the skills again: Popochiu v2.2.2, Phantom Camera v0.12.1.1.
+
 ## [1.18.1] - 2026-12-11
 
 Re-checks the Godot 4.8 content against 4.8-stable and refreshes the addon skills.

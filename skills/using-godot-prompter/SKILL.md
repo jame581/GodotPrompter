@@ -98,7 +98,7 @@ Load `godot-prompter:godot-grill` first when design decisions are open — it se
 - Creating an implementation plan with ordered tasks
 
 ### 2. Implementation Phase
-For each task in the plan, load the relevant domain skill:
+For each task in the plan that builds a new system, load the relevant domain skill:
 - Building a player? Load `godot-prompter:player-controller` and `godot-prompter:state-machine`
 - Adding an inventory the project does not have yet? Load `godot-prompter:inventory-system`
 - Need save/load? Load `godot-prompter:save-load`

@@ -96,7 +96,7 @@ Columns:
 | reference | dedicated-server/lobby-management.md | 9462 | 9.2 | 2366 | 2477 | 2143 | — |
 | reference | godot-optimization/cpu-bottlenecks.md | 9335 | 9.1 | 2334 | 2594 | 2283 | — |
 | reference | web-services/downloads-and-uploads.md | 9301 | 9.1 | 2325 | 2653 | 2246 | — |
-| skill | using-godot-prompter | 9083 | 8.9 | 2271 | 2502 | 2235 | ✓ under budget |
+| skill | using-godot-prompter | 9108 | 8.9 | 2277 | 2507 | 2240 | ✓ under budget |
 | reference | rendering-pipeline/graphics-settings.md | 8945 | 8.7 | 2236 | 2720 | 2539 | — |
 | skill | inventory-system | 8837 | 8.6 | 2209 | 2037 | 1830 | ✓ under budget |
 | reference | dialogue-system/ui-presentation.md | 8585 | 8.4 | 2146 | 1968 | 1725 | — |
@@ -197,7 +197,7 @@ Columns:
 | reference | procedural-generation/noise-generation.md | 3958 | 3.9 | 990 | 1250 | 1161 | — |
 | reference | localization/rtl-support.md | 3916 | 3.8 | 979 | 1052 | 928 | — |
 | reference | hud-system/minimap.md | 3882 | 3.8 | 971 | 1131 | 1016 | — |
-| reference | phantom-camera/follow-modes.md | 3838 | 3.7 | 960 | 1260 | 1146 | — |
+| reference | phantom-camera/follow-modes.md | 3871 | 3.8 | 968 | 1266 | 1153 | — |
 | reference | godot-brainstorming/node-selection.md | 3776 | 3.7 | 944 | 1102 | 1061 | — |
 | reference | animation-system/bone-constraints.md | 3717 | 3.6 | 929 | 1103 | 992 | — |
 | reference | particles-vfx/process-material-basics.md | 3708 | 3.6 | 927 | 1256 | 1135 | — |
