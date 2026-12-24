@@ -94,7 +94,7 @@ Configure these on the Environment resource — no shader code needed:
 
 | Effect    | Description                              | Renderer Support         |
 |-----------|------------------------------------------|--------------------------|
-| Glow      | Bloom/glow on bright surfaces            | All                      |
+| Glow      | Bloom/glow on bright surfaces            | All; simplified on Compatibility |
 | SSAO      | Screen-space ambient occlusion           | Forward+; Compatibility since 4.6 |
 | SSIL      | Screen-space indirect lighting           | Forward+ only            |
 | SSR       | Screen-space reflections                 | Forward+ only            |
@@ -109,6 +109,8 @@ Configure these on the Environment resource — no shader code needed:
 Godot 4.6 blends glow into the scene **before tonemapping** for the Additive, Screen and Replace modes (Mix already was; Soft Light is still blended after). The default `glow_blend_mode` also changed from Soft Light to **Screen**, with `glow_intensity` dropping from `0.8` to `0.3` and new `glow_levels` defaults ([GH-110671](https://github.com/godotengine/godot/pull/110671)). Blending on HDR values makes bright emissive surfaces bloom more naturally.
 
 **Upgrade impact:** Projects upgrading from 4.5 to 4.6 may notice a visible change in glow appearance. If your glow looks more intense or differently colored after upgrading, re-tune `glow_blend_mode` (set it back to Soft Light for the old look), `glow_intensity`, the `glow_levels/*` values, and `glow_hdr_threshold` on your Environment resource. On the Mobile renderer the glow effect was rewritten and looks different regardless.
+
+**Compatibility renderer:** glow is a separate, simpler implementation. `glow_levels/*`, `glow_normalized`, `glow_strength`, `glow_blend_mode`, `glow_mix`, `glow_map` and `glow_map_strength` are not supported there and are hidden from the inspector; tune `glow_intensity`, `glow_bloom` and the `glow_hdr_*` values instead.
 
 Godot 4.6 also adds two new controls to the **AgX** tonemapper:
 

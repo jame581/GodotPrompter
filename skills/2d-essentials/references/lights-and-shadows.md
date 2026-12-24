@@ -43,14 +43,16 @@ Reference for `skills/2d-essentials/SKILL.md` — node overview, basic setup, Po
 | `Shadow > Color` | Shadow tint (default: black) |
 | `Shadow > Filter` | None (pixel-art), PCF5 (soft), PCF13 (softest, expensive) |
 | `Shadow > Filter Smooth` | Softening amount (higher = softer, may cause banding) |
-| `Shadow > Item Cull Mask` | Which LightOccluder2D nodes cast shadows |
+| `Shadow > Item Cull Mask` | Which LightOccluder2D nodes cast shadows, and which items show them |
 
 ### Light Cull Masks
 
 Both lights and occluders have cull masks:
-- **Light's Item Cull Mask** → controls which `CanvasItem` nodes receive this light
-- **Light's Shadow Item Cull Mask** → controls which `LightOccluder2D` nodes cast shadows for this light
+- **Light's Item Cull Mask** → controls which `CanvasItem` nodes receive this light, matched against their Light Mask (`DirectionalLight2D` ignores it)
+- **Light's Shadow Item Cull Mask** → matched against two masks: the occluder's Occluder Light Mask (does it cast a shadow for this light) and, for `PointLight2D`, the receiving `CanvasItem`'s Light Mask (does the item show this light's shadows)
 - **LightOccluder2D's Occluder Light Mask** → controls which lights this occluder casts shadows for
+
+If an item is lit by a `PointLight2D` but never shaded by it, check the item's own Light Mask against the light's Shadow Item Cull Mask, not only the occluder's.
 
 ### Creating Occluders
 
