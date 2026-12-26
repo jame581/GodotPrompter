@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "godot-prompter",
-      "description": "Agentic skills framework for Godot 4.x game development — 59 domain-specific skills for GDScript and C#",
+      "description": "Agentic skills framework for Godot 4.x game development — 60 domain-specific skills for GDScript and C#",
       "version": "1.18.1",
       "source": "./",
       "author": {

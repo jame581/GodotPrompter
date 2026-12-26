@@ -462,4 +462,4 @@ Use this checklist after scaffolding a new project to verify everything is in pl
 - [ ] For C# projects: all node scripts use `partial class`
 - [ ] Initial commit on `main` branch before adding game content
 - [ ] The project's agent instructions file (`CLAUDE.md`, or `AGENTS.md` / `GEMINI.md` if that is what the repo maintains) contains a `## GodotPrompter` section with the skill invocation rule — a skill for a new system, the project's code for an existing one (see `godot-prompter:godot-brainstorming` for content)
-- [ ] CI pipeline (optional but recommended): runs `godot --headless --check-only --script <file>` on each GDScript file (`--check-only` does nothing without `--script`)
+- [ ] CI pipeline (optional but recommended): runs `godot --headless --import`, then `godot --headless --check-only --script <file>` on each GDScript file. Without `--script` the flag is ignored and the project runs. Scripts that name an autoload fail this check (`Identifier not found`), so cover those by running the project or its tests headless

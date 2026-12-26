@@ -1,8 +1,9 @@
 # Migrating from Dialogue Manager 3 to 4
 
-Reference for `skills/dialogue-manager/SKILL.md` — the full 3.10.x → 4.2.0 rename list, the syntax that
+Reference for `skills/dialogue-manager/SKILL.md` — the full 3.10.x → 4.3.0 rename list, the syntax that
 compiles silently wrong, removed APIs, C# wrapper changes, behaviour changes, and the upgrade procedure.
-Checked against the addon source at the `v4.2.0` tag (`docs/Upgrading_Version.md` is the upstream summary).
+Checked against the addon source at the `v4.3.0` tag (`docs/upgrading-versions.md` is
+the upstream summary).
 
 > ← Back to [SKILL.md](../SKILL.md)
 
@@ -29,7 +30,7 @@ project's `.godot/` cache folder, and restart the editor a couple of times so it
 | `do wait(1)`, `do debug(x)` | `$> wait(1)`, `$> debug(x)` | Still compiles |
 | Inline `[if cond]text[/if]` | unchanged | — inline conditions are **not** self-closing |
 
-The upstream `docs/Conditions_Mutations.md` still shows a random-line condition without `/]`; the
+The upstream `docs/conditions-and-mutations.md` still shows a random-line condition without `/]`; the
 compiler's `WEIGHTED_RANDOM_SIBLINGS_REGEX` requires it. Trust the self-closing form.
 
 Find the silent ones in an existing project with a search for `[if ` on lines that start with `-` or `%`
@@ -59,7 +60,8 @@ return at the end, `DMConstants.MutationBehaviour`, the `dialogue_started` / `go
 New in 4.x: `DialogueLine.to_serialized()` / `await DialogueLine.new_from_serialized(data)`,
 `DialogueLine.refresh()`, `DialogueResponse.has_tag()`, `set_default_balloon()`,
 `register_state_context()` / `unregister_state_context()`, `reseed_randomizer()`, signals
-`waiting_for_input` / `waited_for_input`, the `DialogueActionable2D/3D`, `DialogueStateContext` and
+`waiting_for_input` / `waited_for_input` (and `skipped_waiting_for_input`, `mutations_skipped` from v4.3),
+`skip_mutations()` / `start_mutation_batch()` (v4.3), the `DialogueActionable2D/3D`, `DialogueStateContext` and
 `DialogueMarker2D/3D` nodes, and a **Dialogue** tab in the debugger.
 
 ### GDScript
@@ -97,8 +99,9 @@ public override void _Ready()
 | — | native C# node scripts: `DialogueActionable2D/3D`, `DialogueStateContext`, `DialogueLabel`, `DialogueMarker2D/3D`, `DialogueResponsesMenu` (attach by hand; the picker adds the GDScript ones) |
 
 The lazy event bridge is unchanged: C# handlers fire only after something touches
-`DialogueManager.Instance`. There is no C# `ToSerialized`; store `Id` and `NextId`, re-fetch with
-`GetNextDialogueLine(resource, id)` and set `NextId` back.
+`DialogueManager.Instance`. C# has `ToSerialized()` / `NewFromSerialized()` and
+`DialogueResponse.Id` from v4.3; on v4.2, store `Id` and `NextId`, re-fetch with `GetNextDialogueLine(resource, id)` and
+set `NextId` back.
 
 ---
 

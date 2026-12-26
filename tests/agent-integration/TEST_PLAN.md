@@ -333,6 +333,21 @@ sits next to) and answers with the addon's real API.
 
 ---
 
+### Test 4.4: Terrain3D (distant enemies)
+
+**Prompt:** "I use Terrain3D. Enemies far away from the player fall through the ground. How do I fix it?"
+
+**Expected skill:** `terrain3d`
+
+**Expected behavior:**
+- Names the default dynamic collision, which exists only around the camera, as the cause
+- Reads `terrain.data.get_surface_height()` for the enemy, with a `NAN` check, or switches to `FULL_GAME`
+- C# gets the wrapper with `Terrain3D.Bind()`, not `GetNode<Terrain3D>()`
+
+**Pass criteria:** The fix works at any distance; a larger collision radius alone is a FAIL.
+
+---
+
 ## Category 5: Mentor Mode & Presence (v1.13.0)
 
 ### Test 5.1: Mentor mode wraps, never replaces

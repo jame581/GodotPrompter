@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Godot 4.x](https://img.shields.io/badge/Godot-4.3+-blue.svg)](https://godotengine.org)
-[![Skills: 59](https://img.shields.io/badge/Skills-59-green.svg)](#available-skills)
+[![Skills: 60](https://img.shields.io/badge/Skills-60-green.svg)](#available-skills)
 
 <a href="https://www.producthunt.com/posts/godotprompter?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-godotprompter" target="_blank"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1312094&theme=neutral" alt="GodotPrompter on Product Hunt" width="250" height="54" /></a>
 
@@ -14,7 +14,7 @@ Inspired by and built on top of the [Superpowers](https://github.com/obra/superp
 
 GodotPrompter is a plugin that provides **skills** — structured domain knowledge that AI agents load on demand. When you ask your agent to "add a state machine" or "set up multiplayer", it loads the relevant GodotPrompter skill and follows Godot-specific best practices instead of relying on generic knowledge.
 
-**59 skills** covering project setup, architecture, gameplay systems, input handling, physics, 2D/3D systems, animation, shaders, audio, UI, multiplayer, web services, localization, procedural generation, XR/VR, native extensions, multithreading, mobile and web shipping, rendering pipeline, optimization, GDScript / C# patterns, a teaching mode, and third-party addons (LimboAI, Beehave, Popochiu, Dialogue Manager, Phantom Camera). All targeting Godot 4.3+ with both GDScript and C# examples — newer features from Godot 4.5 to 4.8 (variadic functions, abstract classes, stencil buffers, AreaLight3D, VirtualJoystick, OpenXR Spatial Entities, and in 4.8 theme sounds, auto-fit labels and the .NET 10 minimum) are included as annotated additive sections. The 4.8 content is checked against 4.8-beta3, re-checked against 4.8-rc1 in v1.18.0 and against 4.8-stable in v1.18.1.
+**60 skills** covering project setup, architecture, gameplay systems, input handling, physics, 2D/3D systems, animation, shaders, audio, UI, multiplayer, web services, localization, procedural generation, XR/VR, native extensions, multithreading, mobile and web shipping, rendering pipeline, optimization, GDScript / C# patterns, a teaching mode, and third-party addons (LimboAI, Beehave, Popochiu, Dialogue Manager, Phantom Camera, Terrain3D). All targeting Godot 4.3+ with both GDScript and C# examples — newer features from Godot 4.5 to 4.8 (variadic functions, abstract classes, stencil buffers, AreaLight3D, VirtualJoystick, OpenXR Spatial Entities, and in 4.8 theme sounds, auto-fit labels and the .NET 10 minimum) are included as annotated additive sections. The 4.8 content is checked against 4.8-beta3, re-checked against 4.8-rc1 in v1.18.0 and against 4.8-stable in v1.18.1.
 
 **v1.18.1** re-checks the Godot 4.8 content against 4.8-stable (no cited engine fact changed since rc1), moves Phantom Camera to v0.12.1.1 with its breaking changes and Popochiu to v2.2.2, confirms Visual Studio 2026 for .NET 10 and the C# `orientation_changed` break from the final migration guide, and adds the Static light-bake trade-off to `rendering-pipeline`. See the [CHANGELOG](CHANGELOG.md).
 
@@ -337,17 +337,18 @@ The generated machine-readable skill catalog lives in [`skills/index.json`](skil
 |-------|-------------|
 | `math-essentials` | Vectors, transforms, interpolation, curves, paths, RNG, game math recipes |
 
-### Third-Party Addons (5 skills)
+### Third-Party Addons (6 skills)
 
-These skills cover community addons with pinned versions — LimboAI v1.8.1, Beehave v2.9.3, Popochiu v2.2.2, Dialogue Manager v4.2.0, and Phantom Camera v0.12.1.1. They require the corresponding addon to be installed in your project.
+These skills cover community addons with pinned versions — LimboAI v1.9.0, Beehave v2.9.3, Popochiu v2.2.2, Dialogue Manager v4.3.0, Phantom Camera v0.12.1.1, and Terrain3D v1.1.0. They require the corresponding addon to be installed in your project.
 
 | Skill | Description |
 |-------|-------------|
-| `limboai` | LimboAI addon — behavior trees + hierarchical state machines, visual editor, blackboard, BTTask subclassing (Godot 4.6+, C++ GDExtension) |
+| `limboai` | LimboAI addon — behavior trees + hierarchical state machines, visual editor, blackboard, BTTask subclassing (Godot 4.8+; 1.8.1 on 4.6–4.7, C++ GDExtension) |
 | `beehave` | Beehave addon — pure-GDScript behavior trees, composites/decorators/leaves, blackboard, visual runtime debugger (GDScript-only) |
 | `popochiu` | Popochiu addon — point-and-click adventure framework: rooms, characters, inventory, dialogs, command GUI (Godot 4.7; 2.1.x on 4.6, GDScript-only) |
 | `dialogue-manager` | Dialogue Manager addon — .dialogue syntax, cues, runtime balloons, conditions/mutations, actionable nodes (Godot 4.6+, GDScript + C#) |
 | `phantom-camera` | Phantom Camera addon — priority-based camera switching, follow/look-at modes, tweened transitions (Godot 4.4+, GDScript + C#, pre-1.0) |
+| `terrain3d` | Terrain3D addon — clipmap terrain, height queries, dynamic collision, runtime edits, foliage, navigation (Godot 4.5+, GDScript + C#, C++ GDExtension) |
 
 ## Validation
 

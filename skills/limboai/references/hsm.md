@@ -117,6 +117,11 @@ private void InitHsm()
 
 A `LimboHSM` that is a **direct child of another `LimboHSM`** is a sub-state: the parent drives it. A `LimboHSM` under a plain `LimboState` (or any non-HSM parent) is its own root — you call `initialize()` and `set_active(true)` on it yourself (works from v1.8.1; v1.8.0 failed with "initialize() must be called on the root HSM").
 
+**Changed in v1.9.0 (Godot 4.8):**
+
+- A nested HSM may dispatch an event from its own `_enter()` that immediately leaves it. On v1.8.x that went wrong, because the HSM still entered its initial state afterwards; there, dispatch from the first `_update()` instead.
+- Deactivating an HSM (`set_active(false)`, or leaving a nested one) now also emits `active_state_changed`, with `current == null`. Null-check `current` in handlers that read its name.
+
 ### GDScript
 
 ```gdscript
