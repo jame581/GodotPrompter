@@ -10,6 +10,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - **`using-godot-prompter` implementation phase** now says to load a domain skill for plan tasks that
   build a new system, matching the skill's own "When Not to Load a Skill" rules.
+- **`limboai`** now covers LimboAI v1.9.0, the first release for Godot 4.8 (4.6–4.7 stay on v1.8.1), with its two
+  HSM behaviour changes.
+- **`dialogue-manager`** now covers Dialogue Manager v4.3.0: the renamed actionable properties, auto-start options,
+  C# line serialization, `\` line joins, and a new `references/skippable-mutations.md`.
+- **`phantom-camera`, `popochiu`, `beehave`** re-checked on 2026-12-26: no newer release.
 
 ### Fixed
 

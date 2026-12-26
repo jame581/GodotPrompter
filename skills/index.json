@@ -317,9 +317,10 @@
         "localization",
         "popochiu"
       ],
-      "addon": "Dialogue Manager · version `v4.2.0` · Godot 4.6+ (built for 4.7; Godot 4.4–4.5 → v3.10, 4.3 → v3.3, see §7) · MIT · source: https://github.com/nathanhoad/godot_dialogue_manager · GDScript with official C# support.",
+      "addon": "Dialogue Manager · version `v4.3.0` · Godot 4.6+ (Godot 4.4–4.5 → v3.10, 4.3 → v3.3, see §7) · MIT · source: https://github.com/nathanhoad/godot_dialogue_manager · GDScript with official C# support.",
       "references": [
-        "skills/dialogue-manager/references/migrating-from-3.md"
+        "skills/dialogue-manager/references/migrating-from-3.md",
+        "skills/dialogue-manager/references/skippable-mutations.md"
       ],
       "source": "skills/dialogue-manager/SKILL.md"
     },
@@ -666,7 +667,7 @@
         "state-machine",
         "godot-brainstorming"
       ],
-      "addon": "LimboAI · version `v1.8.1` · Godot 4.6+ (GDExtension) · MIT · source: https://github.com/limbonaut/limboai · written in C++ (GDExtension; engine-module build also available). GDExtension exposes GDScript; **C# requires the module build** (not GDExtension in v1.8.1), and the v1.8.1 module build targets **Godot 4.7** (4.7.2-stable builds).",
+      "addon": "LimboAI · version `v1.9.0` · **Godot 4.8+** (on 4.6–4.7 use `v1.8.1`) · MIT · source: https://github.com/limbonaut/limboai · written in C++ (GDExtension; engine-module build also available). GDExtension exposes GDScript; **C# requires the module build** (upstream only confirms C# with the module).",
       "references": [
         "skills/limboai/references/hsm.md"
       ],

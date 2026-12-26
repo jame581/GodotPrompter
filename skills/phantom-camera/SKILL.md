@@ -9,7 +9,7 @@ description: Use when using the Phantom Camera addon — PhantomCamera2D/3D with
 
 > **Addon:** Phantom Camera · version `v0.12.1.1` · Godot 4.4+ · MIT · source: https://github.com/ramokz/phantom-camera · nodes are GDScript, plus an official C# wrapper API (`namespace PhantomCamera`) shipped as source `.cs` files in the addon. **Pre-1.0:** minor versions may break API.
 
-> **Godot 4.8:** issue [#694](https://github.com/ramokz/phantom-camera/issues/694) (the plugin not loading on 4.8-beta1) was closed on 2026-11-21 as fixed in v0.12; the README still lists Godot 4.4+ with no 4.8 statement (checked 2026-12-10).
+> **Godot 4.8:** issue [#694](https://github.com/ramokz/phantom-camera/issues/694) (the plugin not loading on 4.8-beta1) was closed on 2026-11-21 as fixed in v0.12; the README still lists Godot 4.4+ with no 4.8 statement (checked 2026-12-26).
 >
 > **Breaking in v0.12:** `dead_zone_width`/`dead_zone_height` are now `Vector2` (left/right and top/bottom, each `0`–`1`) instead of `float`; `THIRD_PERSON` uses a `ShapeCast3D` instead of a `SpringArm3D` child; `append_look_at_target()` became `append_look_at_targets()`.
 
