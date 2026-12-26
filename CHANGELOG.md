@@ -11,7 +11,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **`terrain3d`** skill for the Terrain3D v1.1.0 addon: setup, height and texture queries, dynamic collision,
   generated terrain, and pitfalls, with `references/` for runtime edits, saving, foliage and navigation. GDScript
   and C#, run in Godot 4.8 with the real addon. Skill count is now 60.
-- **`skill-21-terrain3d`** eval case (not run yet).
+- **`skill-21-terrain3d`** eval case.
 
 ### Changed
 

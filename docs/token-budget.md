@@ -102,7 +102,7 @@ Columns:
 | skill | inventory-system | 8837 | 8.6 | 2209 | 2037 | 1830 | ✓ under budget |
 | reference | dialogue-system/ui-presentation.md | 8585 | 8.4 | 2146 | 1968 | 1725 | — |
 | reference | ai-navigation/chase-attack.md | 8531 | 8.3 | 2133 | 2189 | 1934 | — |
-| reference | terrain3d/importing-and-bulk-edits.md | 8439 | 8.2 | 2110 | 2493 | 2152 | — |
+| reference | terrain3d/importing-and-bulk-edits.md | 8523 | 8.3 | 2131 | 2518 | 2179 | — |
 | reference | 3d-essentials/environment-and-post.md | 8383 | 8.2 | 2096 | 2310 | 2112 | — |
 | reference | inventory-system/core-classes.md | 8365 | 8.2 | 2091 | 2171 | 1952 | — |
 | reference | dialogue-system/dialogue-manager.md | 8194 | 8.0 | 2049 | 2116 | 1809 | — |

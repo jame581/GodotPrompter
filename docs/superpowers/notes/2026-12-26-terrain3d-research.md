@@ -9,6 +9,7 @@ of the release binaries on Godot 4.8-stable, Linux, headless. Upstream does not 
 | `get_height()` ignores holes; `get_surface_height()` returns `NAN` in holes and outside regions | `src/terrain_3d_data.cpp`; run: hole vertex gave 80.0 and `nan` |
 | Dynamic collision exists only near the target | run: raycast at 10 m hit, at 280 m missed; moving `collision_target` moved it |
 | `update_maps()` does not refresh dynamic collision; `collision.update(Vector2i.MAX, true)` does | `Terrain3DCollision::update` returns early unless rebuilding; run: ray stayed at 52.05, then 80.0 |
+| `collision.update()` gained a leading `region_location` argument in 1.1, so the 1.0 form `update(true)` is an error | `D_METHOD("update", ...)` in tags `v1.0.2-stable` and `v1.1.0-stable`; run: GDScript parse error |
 | `import_images()` computes `pixel * scale + offset` | run: 0.5 with scale 100, offset 10 gave 60. The class reference and import page disagree with each other |
 | `update_maps(TYPE_HEIGHT, false)` does not recalculate the height range | `Terrain3DData::update_maps`; run: range unchanged until `data.calc_height_range()` |
 | `collision_mode` is ignored before the node has its sub-objects | `src/terrain_3d.h`, inline setter tests `_collision` |
@@ -29,4 +30,4 @@ from this project; recheck on the next Terrain3D release.
 - No visual check in the editor, and no real GPU. Foliage and textures were checked as data only.
 - With Godot Physics, a vertical ray exactly through a grid vertex can miss in the full mode; Jolt hits. This is
   not in the skill.
-- The `skill-21-terrain3d` eval has not been run.
+- Results of the `skill-21-terrain3d` eval are in `evals/SKILLS.md`.

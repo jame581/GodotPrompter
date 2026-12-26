@@ -18,7 +18,8 @@ Writing a height changes the CPU copy only. Four more steps make it real:
 1. Recalculate the height range of the region, then of `data`. Culling uses it, so ground raised above the old
    range can disappear from view.
 2. Mark the region `edited` and call `update_maps()` with `all_regions = false`, which uploads only edited regions.
-3. Call `collision.update(Vector2i.MAX, true)`. Without `true`, dynamic collision keeps the old shapes until the
+3. Call `collision.update(Vector2i.MAX, true)`. The 1.0 form `update(true)` is an error in 1.1, which added the
+   region argument. Without `true`, dynamic collision keeps the old shapes until the
    target moves to another grid cell.
 4. Call `instancer.update_transforms(aabb)` if foliage grows there, so it follows the new height.
 

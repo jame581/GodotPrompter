@@ -418,3 +418,23 @@ Run by Jan on Windows, Claude Code 2.1.358, with the v1.18.1 command above.
   also 0.00, retag to `ceiling`.
 
 Cost $1.35.
+
+## v1.19.0 runs of skill-21 (new), skill-05 and skill-08 — 2026-12-26
+
+Run by Jan on Windows, Claude Code 2.1.358, same command
+(`results/2026-12-26T10-10-42-717Z`, `…10-18-32-429Z`, `…10-24-05-027Z`).
+
+| Case | Skill | With | Without | Δ | Skill fired | Tag | Notes |
+|---|---|---|---|---|---|---|---|
+| skill-21-terrain3d | `terrain3d` | 1.00 | 1.00 | 0.00 | 3/3 | discriminating | first run; **the grader was too loose**, see below |
+| skill-05-limboai | `limboai` | 1.00 | 1.00 | 0.00 | 3/3 | discriminating | nothing; same as the earlier ceiling runs |
+| skill-08-dialogue-manager | `dialogue-manager` | 1.00 | 0.89 | +0.11 | 3/3 | discriminating | `dm-4x-api` 3/3 vs **0/3**; the bare model now passes `dm-response-condition` |
+
+- **skill-21:** all three without-arm answers rebuild collision with `collision.update(true)`, in GDScript and through
+  `Call("update", true)` in C#. That is the Terrain3D 1.0 signature. In 1.1 the GDScript does not parse
+  (`Cannot pass a value of type "bool" as "Vector2i"`). All three with-arm answers use `update(Vector2i.MAX, true)`.
+  `t3d-crater-update` accepted any `true`, so it passed code that cannot run. The grader now requires the 1.1 form.
+  That edit has **not** been re-run.
+- The bare model already knows the other three points (default dynamic collision, `NAN`, reaching the node from C#).
+
+Cost $5.96 ($2.23 + $1.62 + $2.11).
