@@ -7,13 +7,13 @@ description: Use when implementing procedural generation — noise-based terrain
 
 All examples target Godot 4.3+ with no deprecated APIs. GDScript is shown first, then C#.
 
-> **Related skills:** **2d-essentials** for TileMapLayer usage, **3d-essentials** for 3D terrain meshes, **math-essentials** for vectors and transforms, **godot-optimization** for chunk loading and performance.
+> **Related skills:** **2d-essentials** for TileMapLayer usage, **3d-essentials** for 3D terrain meshes, **terrain3d** for generated heightmap terrain with the Terrain3D addon, **math-essentials** for vectors and transforms, **godot-optimization** for chunk loading and performance.
 
 ---
 
 ## 1. Seeded Randomness
 
-Always use seeds for reproducible generation. This enables shareable seeds, replay, and deterministic testing.
+Always use seeds for reproducible generation. This enables shareable seeds, replay, and deterministic testing. The generator's algorithm is an implementation detail that a Godot update may change, so save the generated result (or use your own generator) when a seed must survive an engine upgrade.
 
 ### GDScript
 

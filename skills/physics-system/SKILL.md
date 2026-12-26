@@ -181,7 +181,7 @@ Godot 4.5+ adds `apply_central_impulse()` / `apply_central_force()` for `RigidBo
 
 ## 12. Troubleshooting Physics Issues
 
-Symptom → causes & fixes quick table covering tunneling, wobbly stacks, scaled shapes, tile collision bumps, unstable cylinders, the physics spiral of death, and float-precision issues far from origin.
+Symptom → causes & fixes quick table covering tunneling, wobbly stacks, scaled shapes, tile collision bumps, unstable cylinders, the physics spiral of death, hidden bodies that still collide, and float-precision issues far from origin.
 
 > See [references/troubleshooting.md](references/troubleshooting.md) for the full table.
 

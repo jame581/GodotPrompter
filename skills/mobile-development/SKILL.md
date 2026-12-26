@@ -33,9 +33,14 @@ A **custom Gradle build** (*Project → Install Android Build Template...*; 4.8:
 
 Real `Node` notification constants: `NOTIFICATION_APPLICATION_PAUSED` (2015), `NOTIFICATION_APPLICATION_RESUMED` (2014), `NOTIFICATION_APPLICATION_FOCUS_IN`/`_OUT` (2016/2017), `NOTIFICATION_WM_GO_BACK_REQUEST` (1007, Android Back). **There is no `WM_CLOSE_REQUEST` on mobile.** Autosave on PAUSED; **iOS gives ~5 s** after pause to finish work before it kills the app.
 
+Android Back quits the app by default, even when you handle `NOTIFICATION_WM_GO_BACK_REQUEST`. Set `SceneTree.quit_on_go_back = false` (or the project setting `application/config/quit_on_go_back`) before showing your own dialog or closing a menu.
+
 ### GDScript
 
 ```gdscript
+func _ready() -> void:
+    get_tree().quit_on_go_back = false # Otherwise Back quits the app anyway.
+
 func _notification(what: int) -> void:
     match what:
         NOTIFICATION_APPLICATION_PAUSED:
@@ -49,6 +54,11 @@ func _notification(what: int) -> void:
 The docs only show `NotificationWMCloseRequest` verbatim; these PascalCase names follow the same convention.
 
 ```csharp
+public override void _Ready()
+{
+    GetTree().QuitOnGoBack = false; // Otherwise Back quits the app anyway.
+}
+
 public override void _Notification(int what)
 {
     switch ((long)what)
@@ -281,6 +291,7 @@ C# Android/iOS export is **Godot 4.2+ but experimental**. **Android C# export re
 - [ ] Release keystore (Android) / provisioning + Team ID (iOS) configured
 - [ ] AAB for Play uploads; Gradle build installed if using v2 plugins or IAP
 - [ ] Autosave wired to `NOTIFICATION_APPLICATION_PAUSED` (iOS ~5 s budget respected)
+- [ ] `quit_on_go_back` disabled if the game handles Android Back itself
 - [ ] Required permissions enabled in the preset AND requested at runtime
 - [ ] JavaClassWrapper usage labeled Godot 4.4+; fallbacks for 4.3 if needed
 - [ ] UI anchored inside `get_display_safe_area()`; notch/cutout handled

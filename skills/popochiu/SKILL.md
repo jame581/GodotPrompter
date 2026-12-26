@@ -9,7 +9,7 @@ description: Use when using the Popochiu addon — point-and-click adventure fra
 
 > **Addon:** Popochiu · version `v2.2.2` · Godot 4.7 (use 2.1.x on 4.6) · MIT · source: https://github.com/carenalgas/popochiu · pure GDScript (no C# API — GDScript-only skill).
 
-> **Godot 4.8:** not yet confirmed by the addon. The README still says 2.2.1 targets Godot 4.7; v2.2.2 (2026-12-08) is a fix release with no migrations and no 4.8 statement (checked 2026-12-10).
+> **Godot 4.8:** not yet confirmed by the addon. The README still says 2.2.1 targets Godot 4.7; v2.2.2 (2026-12-08) is a fix release with no migrations and no 4.8 statement (checked 2026-12-26).
 
 ---
 

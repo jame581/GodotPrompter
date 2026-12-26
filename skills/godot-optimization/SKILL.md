@@ -189,3 +189,4 @@ Work through this list before shipping or when investigating a performance compl
 - [ ] Bullets, hit effects, particles, and other frequently spawned objects use a pool.
 - [ ] Pool initial size is large enough to avoid runtime growth during normal gameplay.
 - [ ] Pooled objects reset all state on reactivation (position, velocity, signals).
+- [ ] Idle pooled objects cannot collide: a hidden body stays in the physics simulation.

@@ -41,7 +41,10 @@ public override void _UnhandledInput(InputEvent @event)
 
 Enable in **Project > Project Settings > Input Devices > Pointing > Emulate Touch From Mouse**. This lets you test touch input on desktop with mouse clicks.
 
-The reverse (**Emulate Mouse From Touch**) is enabled by default — touchscreen taps generate mouse events so UI controls work on mobile without changes.
+The reverse (**Emulate Mouse From Touch**) is enabled by default — touchscreen taps generate mouse events so UI controls work on mobile without changes, with two limits:
+
+- **Only the first finger is emulated.** While one finger is held down (on a joystick, for example), a second finger produces no mouse events. From Godot 4.7, `BaseButton` nodes (`Button`, `CheckBox`, `TextureButton`…) also follow touches by index, so several can be pressed at once. On 4.6 and earlier, and for other mouse-driven controls such as sliders, handle `InputEventScreenTouch` in `_gui_input()` or use `TouchScreenButton`.
+- **The emulated mouse event is separate.** Calling `set_input_as_handled()` on an `InputEventScreenTouch` does not stop the mouse event generated from the same finger, so a swipe that starts on a button can still press it.
 
 > **Godot 4.8+:** `InputEventScreenTouch.long_press` (default `false`) is `true` when the touch is a long press (Android and iOS only). It replaces the deprecated `input_devices/pointing/android/enable_long_press_as_right_click` setting, which turned long presses into right-click events that some controls ignore. Test `event.long_press` (C#: `touch.LongPress`) inside the `InputEventScreenTouch` branch above.
 

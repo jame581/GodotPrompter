@@ -7,9 +7,11 @@ description: Use when using the Dialogue Manager addon — .dialogue files with 
 
 > **Related skills:** **dialogue-system** for hand-rolled dialogue data structures, **localization** for translating lines, **popochiu** for full adventure-game workflows.
 
-> **Addon:** Dialogue Manager · version `v4.2.0` · Godot 4.6+ (built for 4.7; Godot 4.4–4.5 → v3.10, 4.3 → v3.3, see §7) · MIT · source: https://github.com/nathanhoad/godot_dialogue_manager · GDScript with official C# support.
+> **Addon:** Dialogue Manager · version `v4.3.0` · Godot 4.6+ (Godot 4.4–4.5 → v3.10, 4.3 → v3.3, see §7) · MIT · source: https://github.com/nathanhoad/godot_dialogue_manager · GDScript with official C# support.
 
-> **Godot 4.8:** not yet confirmed by the addon. v4.2.0 is released "for Godot 4.7", and no open issue mentions 4.8 (checked 2026-11-12; `main` has no 4.8 change as of 2026-12-10).
+> **Godot 4.8:** v4.3.0 (2026-12-19) is developed on Godot 4.8; the stated minimum is still 4.6 (checked 2026-12-26).
+>
+> **Breaking in v4.3:** on the actionable nodes, `dialogue_balloon` is now the `PackedScene` to open (the running balloon moved to `last_used_dialogue_balloon`), and the static `start_dialogue` callable is gone (see §5).
 
 ---
 
@@ -41,7 +43,7 @@ templates for free. If you need dialogue as strongly-typed Resources you fully o
 name="Dialogue Manager"
 description="A powerful branching dialogue system"
 author="Nathan Hoad"
-version="4.2.0"
+version="4.3.0"
 script="plugin.gd"
 ```
 
@@ -60,7 +62,8 @@ Lines are `Character: text` or bare `text` (narrator). Godot's RichTextLabel BBC
 **Cues and jumps** — `~ name` marks a **cue** (3.x called it a "title"); `=> name` jumps to it;
 `=> END` ends the flow; `=> END!` force-ends past pending jump-and-returns; `=>< name` jumps and returns
 here once that branch hits `END`. `import "res://other.dialogue" as other` then `=>< other/cue`.
-Do not indent the line directly after a cue.
+Do not indent the line directly after a cue. Lines indented under a dialogue line are joined to it with a
+newline; end a line with `\` to join the next with a space instead (v4.3+).
 
 ```
 ~ start
@@ -112,6 +115,9 @@ if SomeGlobal.has_met_nathan == false
 	Nathan: Hi, I'm Nathan.
 	$> SomeGlobal.has_met_nathan = true
 ```
+
+`DialogueManager.skip_mutations()` (v4.3+) stops waiting for running mutations, e.g. for a "skip" button; make your
+own mutation methods skippable with [references/skippable-mutations.md](references/skippable-mutations.md).
 
 Built-ins: `$> wait(1.0)`, `$> debug(...)`. Signals: `$> SomeGlobal.some_signal.emit("arg")`.
 
@@ -217,7 +223,9 @@ Path), `create_resource_from_text(text)`. C#: `ShowDialogueBalloonScene`, `ShowE
 `DialogueActionable2D` / `DialogueActionable3D` (an `Area2D` / `Area3D`; the upstream docs shorten them to
 `Actionable2D`) hold `dialogue_resource` + `dialogue_cue`. `action()` opens the balloon, passing
 `{actionable = self}` and the node's `owner` as extra game states; `dialogue_ended` fires when that resource
-ends. The picker adds the GDScript nodes — attach the C# scripts by hand to get the C# classes.
+ends. Since v4.3: `action_when_scene_starts` and `action_when_body_enters` (any body, so set the collision mask)
+start it without code, `dialogue_balloon` picks a balloon scene, and custom start logic goes in an overridden
+`_action()` (GDScript). The picker adds the GDScript nodes — attach the C# scripts by hand to get the C# classes.
 
 ### GDScript
 
@@ -247,6 +255,10 @@ public override void _UnhandledInput(InputEvent @event)
 
 Both languages scan the shared `dialogue_actionables` group; the GDScript `get_nearest_actionable_to()` uses a
 typed loop, so it errors in a mixed project where C# actionables are in that group too.
+
+> ⚠️ **C# nodes in v4.3.0:** with `DialogueBalloon` set, `Action()` opens that balloon **and** the default one (a missing
+> `else` in `_Action()`). Leave it empty and set **Balloon Path** instead. `_Action()` is not `virtual`, so for custom
+> logic leave `DialogueResource` empty and handle the `Actioned` signal.
 
 ---
 
@@ -297,17 +309,15 @@ public override void _Ready()
     DialogueManager.PassedCue += (string cue) => GD.Print($"cue {cue}");
 }
 
-// No C# serializer: store Id and NextId, then re-fetch the line by Id.
-public async Task<DialogueLine> LoadLine(Resource resource, string id, string nextId)
-{
-    var line = await DialogueManager.GetNextDialogueLine(resource, id);
-    if (line != null) line.NextId = nextId;
-    return line;
-}
+// v4.3+. On v4.2, store Id and NextId, re-fetch the line by Id and set NextId back.
+public string SaveLine(DialogueLine line) => line.ToSerialized();
+
+public async Task<DialogueLine> LoadLine(string data) => await DialogueLine.NewFromSerialized(data);
 ```
 
 `mutated(mutation)` / `Mutated` fires before a non-assignment mutation runs (calls, emits, `wait`) — not
-assignments. Also new: `waiting_for_input` / `waited_for_input`.
+assignments. `waiting_for_input` is followed by `waited_for_input`, or by `skipped_waiting_for_input` (v4.3+) when skipped:
+hide a "press to continue" prompt on both.
 
 > ⚠️ The C# events are bridged to the Godot signals lazily, on the **first access to
 > `DialogueManager.Instance`**. A project that subscribes from C# but drives dialogue from GDScript never
@@ -326,14 +336,8 @@ Generation**, or **Project → Tools → Dialogue → Simple CSV export…**. Lo
 
 ## 7. Migrating from 3.x
 
-| 3.x | 4.x |
-|---|---|
-| "title", `passed_title`, `titles`/`get_titles()`, C# `PassedTitle` | "cue", `passed_cue`, `cues`/`get_cues()`, C# `PassedCue` (`~ name` unchanged) |
-| `- Text [if cond]`, `% [if cond] Line` | `- Text [if cond /]`, `% [if cond /] Line` |
-| `set x = 1`, `do f()`, `[do f()]`, `[do! f()]` | `$> x = 1`, `$> f()`, `[$> f()]`, `[$>> f()]` |
-| `translation_key` / C# `TranslationKey` | `static_id` / C# `StaticId` |
-| `DialogueManager.translation_source`, Dialogue-tab CSV import/export | removed — Template Generation / Simple CSV export |
-| Godot 4.3+ | Godot 4.6+ |
+"Titles" became "cues" (`passed_title` → `passed_cue`, `~ name` unchanged), `translation_key` became `static_id`,
+`set` / `do` became `$>`, `translation_source` is gone, and Godot 4.6+ is required.
 
 A 3.x response condition `[if cond]` still compiles in 4.x with **no error**: the response is always
 allowed and `[if cond]` shows up in its text. Upgrade checklist and the full rename list:

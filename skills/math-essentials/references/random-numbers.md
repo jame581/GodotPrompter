@@ -29,7 +29,7 @@ For deterministic, reproducible randomness (procedural generation, replays).
 
 ```gdscript
 var rng := RandomNumberGenerator.new()
-rng.seed = 12345  # same seed = same sequence every time
+rng.seed = 12345  # same seed = same sequence on the same Godot version
 
 var value: float = rng.randf_range(0.0, 100.0)
 var roll: int = rng.randi_range(1, 20)
@@ -44,6 +44,8 @@ float value = rng.RandfRange(0.0f, 100.0f);
 int roll = rng.RandiRange(1, 20);
 float normal = rng.Randfn(0.0f, 1.0f);
 ```
+
+The algorithm (currently PCG32) is an implementation detail that a Godot update may change. When a seed must give the same result across versions (saved worlds, shared level codes), save the generated result or use your own generator.
 
 ### Weighted Random Selection
 

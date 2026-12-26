@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "generatedBy": "scripts/generate-skill-index.mjs",
   "summary": {
-    "skillCount": 59,
+    "skillCount": 60,
     "agentCount": 9
   },
   "skills": [
@@ -39,7 +39,8 @@
         "camera-system",
         "shader-basics",
         "godot-optimization",
-        "animation-system"
+        "animation-system",
+        "terrain3d"
       ],
       "addon": null,
       "references": [
@@ -103,6 +104,7 @@
         "math-essentials",
         "limboai",
         "beehave",
+        "terrain3d",
         "limboai",
         "beehave"
       ],
@@ -317,9 +319,10 @@
         "localization",
         "popochiu"
       ],
-      "addon": "Dialogue Manager · version `v4.2.0` · Godot 4.6+ (built for 4.7; Godot 4.4–4.5 → v3.10, 4.3 → v3.3, see §7) · MIT · source: https://github.com/nathanhoad/godot_dialogue_manager · GDScript with official C# support.",
+      "addon": "Dialogue Manager · version `v4.3.0` · Godot 4.6+ (Godot 4.4–4.5 → v3.10, 4.3 → v3.3, see §7) · MIT · source: https://github.com/nathanhoad/godot_dialogue_manager · GDScript with official C# support.",
       "references": [
-        "skills/dialogue-manager/references/migrating-from-3.md"
+        "skills/dialogue-manager/references/migrating-from-3.md",
+        "skills/dialogue-manager/references/skippable-mutations.md"
       ],
       "source": "skills/dialogue-manager/SKILL.md"
     },
@@ -666,7 +669,7 @@
         "state-machine",
         "godot-brainstorming"
       ],
-      "addon": "LimboAI · version `v1.8.1` · Godot 4.6+ (GDExtension) · MIT · source: https://github.com/limbonaut/limboai · written in C++ (GDExtension; engine-module build also available). GDExtension exposes GDScript; **C# requires the module build** (not GDExtension in v1.8.1), and the v1.8.1 module build targets **Godot 4.7** (4.7.2-stable builds).",
+      "addon": "LimboAI · version `v1.9.0` · **Godot 4.8+** (on 4.6–4.7 use `v1.8.1`) · MIT · source: https://github.com/limbonaut/limboai · written in C++ (GDExtension; engine-module build also available). GDExtension exposes GDScript; **C# requires the module build** (upstream only confirms C# with the module).",
       "references": [
         "skills/limboai/references/hsm.md"
       ],
@@ -891,6 +894,7 @@
       "relatedSkills": [
         "2d-essentials",
         "3d-essentials",
+        "terrain3d",
         "math-essentials",
         "godot-optimization"
       ],
@@ -1039,6 +1043,24 @@
         "skills/state-machine/references/hierarchical-and-parallel.md"
       ],
       "source": "skills/state-machine/SKILL.md"
+    },
+    {
+      "name": "terrain3d",
+      "title": "Terrain3D",
+      "description": "Use when using the Terrain3D addon — sculpted clipmap terrain, height and texture queries, dynamic collision, code-generated or runtime-edited terrain, foliage instancing, and navigation baking",
+      "relatedSkills": [
+        "3d-essentials",
+        "procedural-generation",
+        "ai-navigation",
+        "physics-system",
+        "godot-optimization"
+      ],
+      "addon": "Terrain3D · version `v1.1.0-stable` (2026-11-02) · Godot 4.5+ · MIT · source: https://github.com/TokisanGames/Terrain3D · C++ GDExtension with prebuilt binaries, plus C# bindings (`namespace TokisanGames`) shipped as `.cs` files in the addon.",
+      "references": [
+        "skills/terrain3d/references/foliage-and-navigation.md",
+        "skills/terrain3d/references/importing-and-bulk-edits.md"
+      ],
+      "source": "skills/terrain3d/SKILL.md"
     },
     {
       "name": "tween-animation",

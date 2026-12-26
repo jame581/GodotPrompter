@@ -64,7 +64,7 @@ Workflow plugins decide *how*; GodotPrompter decides *what*. Both apply.
 | GDScript / C# idioms | `gdscript-patterns`, `gdscript-advanced`, `csharp-godot`, `csharp-signals` |
 | Test, debug, profile, review | `godot-testing`, `godot-debugging`, `godot-optimization`, `godot-code-review` |
 | Setup, design, export | `godot-project-setup`, `godot-grill`, `godot-brainstorming`, `export-pipeline`, `web-export` |
-| Addons (if installed) | `limboai`, `beehave`, `popochiu`, `dialogue-manager`, `phantom-camera` |
+| Addons (if installed) | `limboai`, `beehave`, `popochiu`, `dialogue-manager`, `phantom-camera`, `terrain3d` |
 
 **Red flags (new systems) — you are rationalizing:**
 
@@ -98,7 +98,7 @@ Load `godot-prompter:godot-grill` first when design decisions are open — it se
 - Creating an implementation plan with ordered tasks
 
 ### 2. Implementation Phase
-For each task in the plan, load the relevant domain skill:
+For each task in the plan that builds a new system, load the relevant domain skill:
 - Building a player? Load `godot-prompter:player-controller` and `godot-prompter:state-machine`
 - Adding an inventory the project does not have yet? Load `godot-prompter:inventory-system`
 - Need save/load? Load `godot-prompter:save-load`

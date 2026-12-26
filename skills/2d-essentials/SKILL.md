@@ -204,6 +204,8 @@ For pixel-art games, enable pixel snapping to prevent subpixel jitter:
 - **Vertices:** Project Settings → Rendering → 2D → Snapping → `Snap 2D Vertices to Pixel`
 - **Controls:** Project Settings → GUI → General → `Snap Controls to Pixels`
 
+Vertex snapping rounds every vertex to the nearest pixel on its own. A `draw_line`/`draw_polyline` with a width ≥ 0 is drawn as a quad, so a 1 px slanted line can collapse to zero area and vanish at some positions. Draw thin diagonals as whole-pixel rects or polygons when vertex snapping is on.
+
 ---
 
 ## 10. Implementation Checklist
