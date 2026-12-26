@@ -403,3 +403,18 @@ Run by Jan on branch `release/v1.18.1`, same command as above, one case at a tim
 | skill-17-rendering-pipeline | `rendering-pipeline` | 0.75 | 0.42 | **+0.33** | 3/3 | discriminating | `fsr-forward-plus-only` with 2/3 (one unanimous FAIL) vs **0/3**; `upscaling-code-correct` one with-arm split FAIL (PASS FAIL FAIL) and one without-arm FAIL. The failing `fsr-forward-plus-only` answer says FSR 2 is Forward+ only and falls back to bilinear / MetalFX, but renames the menu entries by scale instead of saying to hide FSR on Mobile, and never names FSR 1 or Compatibility. Was 1.00 / 0.42 (+0.58). The v1.18.1 edit to this skill (Static bake trade-off) is in another section |
 
 None of the losses is on text this branch changed. Cost $9.10 ($1.97 + $1.72 + $1.30 + $2.74 + $1.37).
+
+## v1.19.0 re-run of skill-17 — 2026-12-26 (started 10:30:56Z)
+
+Run by Jan on Windows, Claude Code 2.1.358, with the v1.18.1 command above.
+
+| Case | Skill | With | Without | Δ | Skill fired | Tag | Notes |
+|---|---|---|---|---|---|---|---|
+| skill-17-rendering-pipeline | `rendering-pipeline` | 1.00 | 1.00 | 0.00 | 3/3 | discriminating | every LLM grader unanimous in both arms |
+
+- The +0.33 dip in the v1.18.1 run did not repeat: the with arm is back at 1.00.
+- The **bare model** now passes `fsr-forward-plus-only` 3/3, after 0/3 in the v1.18.1 run. It says unaided that FSR 1
+  and 2 need Forward+ and offers bilinear presets. The tag stays `discriminating` on this single run; if the next one is
+  also 0.00, retag to `ceiling`.
+
+Cost $1.35.
