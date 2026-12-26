@@ -4,7 +4,10 @@ All notable changes to GodotPrompter will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [1.19.0] - 2026-12-26
+
+Adds a skill for the Terrain3D addon, moves the addon skills to their latest releases, and lands five community
+fixes.
 
 ### Added
 
@@ -33,7 +36,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **`--check-only`** in the `godot-project-setup` checklist (#51) now comes with `--script`, without which it is
   ignored, and says that scripts using an autoload fail this check.
 - **OpenCode pin example** in `.opencode/INSTALL.md` pointed at v1.16.0, which does not load on OpenCode
-  2.x (#38); it now names v1.18.1.
+  2.x (#38); it now names v1.19.0.
 - **Addon versions** in `README.md` match the skills again: Popochiu v2.2.2, Phantom Camera v0.12.1.1.
 
 ## [1.18.1] - 2026-12-11
