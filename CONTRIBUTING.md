@@ -220,6 +220,7 @@ When publishing a new version (e.g., v1.8.1):
    gh pr create --title "Release v1.8.1" --base master    # needs Validate skills and hooks, Hook tests (Windows), scan green
    # merge the PR, then tag the merge commit on master:
    git switch master && git pull
+   grep '"version"' package.json    # must show 1.8.1; if not, the release PR is not merged yet
    git tag -a v1.8.1 -m "v1.8.1 — description of changes"
    git push origin v1.8.1
    ```
