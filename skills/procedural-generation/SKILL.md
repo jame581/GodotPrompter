@@ -13,7 +13,7 @@ All examples target Godot 4.3+ with no deprecated APIs. GDScript is shown first,
 
 ## 1. Seeded Randomness
 
-Always use seeds for reproducible generation. This enables shareable seeds, replay, and deterministic testing.
+Always use seeds for reproducible generation. This enables shareable seeds, replay, and deterministic testing. The generator's algorithm is an implementation detail that a Godot update may change, so save the generated result (or use your own generator) when a seed must survive an engine upgrade.
 
 ### GDScript
 
