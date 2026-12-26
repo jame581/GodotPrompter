@@ -451,3 +451,12 @@ After these runs, an independent review reworded three skill-21 graders: `t3d-cr
 and allows the `FULL`-mode forms, `t3d-nan-check` accepts a comparison that is false for NaN, and
 `t3d-csharp-bindings` names `Bind(GetNode(path))`. The skill's C# examples changed with it (`NodePath` export). The case
 has **not** been re-run since.
+
+## v1.19.0 skill-21 re-run after the independent review — 2026-12-26 (started 17:47Z)
+
+| Case | Skill | With | Without | Δ | Skill fired | Tag | Notes |
+|---|---|---|---|---|---|---|---|
+| skill-21-terrain3d | `terrain3d` | 1.00 | 0.71 | **+0.29** | 3/3 | discriminating | reworded graders, revised skill; all votes unanimous; `t3d-crater-update` 3/3 vs **0/3**, again on the 1.0 form `update(true)` |
+
+All three with-arm answers carry the reviewed fixes: the `NodePath` export with `Bind(GetNode(TerrainPath))`, and crater
+positions at the cell middle. Cost $2.18.
