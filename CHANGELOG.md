@@ -22,8 +22,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **`dialogue-manager`** now covers Dialogue Manager v4.3.0: the renamed actionable properties, auto-start options,
   C# line serialization, `\` line joins, and a new `references/skippable-mutations.md`.
 - **`phantom-camera`, `popochiu`, `beehave`** re-checked on 2026-12-26: no newer release.
+- **Engine notes from the community** (@rhardouin, #49–#53): 2D vertex snapping and occluder visibility, hidden bodies
+  that still collide, shader hitches on Compatibility, 2D light limits, touch emulation limits, Android Back, seeds
+  across engine versions, 2D shadow masks, Compatibility glow, and physics queries off the main thread.
 
 ### Fixed
+
+- **Object pool** in `godot-optimization` (#52): new idle instances are parked before they enter the tree, so they no
+  longer collide at the origin.
+- **`--check-only`** in the `godot-project-setup` checklist (#51) now comes with `--script`, without which it does nothing.
 
 - **OpenCode pin example** in `.opencode/INSTALL.md` pointed at v1.16.0, which does not load on OpenCode
   2.x (#38); it now names v1.18.1.

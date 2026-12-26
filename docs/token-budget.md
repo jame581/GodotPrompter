@@ -35,22 +35,22 @@ Columns:
 | skill | multiplayer-basics | 15536 | 15.2 | 3884 | 4350 | 3798 | ✓ under budget |
 | skill | csharp-godot | 15249 | 14.9 | 3812 | 4349 | 3950 | ✓ under budget |
 | skill | audio-system | 15166 | 14.8 | 3792 | 4102 | 3692 | ✓ under budget |
+| skill | mobile-development | 15044 | 14.7 | 3761 | 4151 | 3688 | ✓ under budget |
 | skill | godot-code-review | 14981 | 14.6 | 3745 | 4125 | 3656 | ✓ under budget |
+| skill | rendering-pipeline | 14928 | 14.6 | 3732 | 4166 | 3834 | ✓ under budget |
 | skill | state-machine | 14920 | 14.6 | 3730 | 4011 | 3474 | ✓ under budget |
 | skill | addon-development | 14861 | 14.5 | 3715 | 3955 | 3533 | ✓ under budget |
 | skill | export-pipeline | 14763 | 14.4 | 3691 | 4039 | 3539 | ✓ under budget |
 | skill | assets-pipeline | 14749 | 14.4 | 3687 | 4051 | 3649 | ✓ under budget |
 | skill | 3d-essentials | 14714 | 14.4 | 3679 | 4029 | 3627 | ✓ under budget |
+| skill | input-handling | 14703 | 14.4 | 3676 | 3980 | 3487 | ✓ under budget |
 | skill | web-export | 14701 | 14.4 | 3675 | 3923 | 3556 | ✓ under budget |
 | skill | animation-system | 14608 | 14.3 | 3652 | 3956 | 3543 | ✓ under budget |
-| skill | input-handling | 14587 | 14.2 | 3647 | 3952 | 3459 | ✓ under budget |
-| skill | physics-system | 14572 | 14.2 | 3643 | 4034 | 3681 | ✓ under budget |
-| skill | mobile-development | 14510 | 14.2 | 3628 | 3996 | 3563 | ✓ under budget |
+| skill | physics-system | 14606 | 14.3 | 3652 | 4040 | 3687 | ✓ under budget |
 | skill | gdscript-patterns | 14506 | 14.2 | 3627 | 4018 | 3643 | ✓ under budget |
+| skill | godot-project-setup | 14478 | 14.1 | 3620 | 4226 | 3682 | ✓ under budget |
 | skill | ai-navigation | 14456 | 14.1 | 3614 | 3809 | 3467 | ✓ under budget |
 | skill | godot-ui | 14429 | 14.1 | 3607 | 4057 | 3637 | ✓ under budget |
-| skill | rendering-pipeline | 14429 | 14.1 | 3607 | 4038 | 3707 | ✓ under budget |
-| skill | godot-project-setup | 14409 | 14.1 | 3602 | 4208 | 3666 | ✓ under budget |
 | skill | terrain3d | 14326 | 14.0 | 3582 | 4152 | 3695 | ✓ under budget |
 | reference | addon-development/inspector-plugins.md | 14224 | 13.9 | 3556 | 3817 | 3354 | — |
 | skill | tween-animation | 14201 | 13.9 | 3550 | 4167 | 3571 | ✓ under budget |
@@ -71,7 +71,7 @@ Columns:
 | skill | resource-pattern | 12771 | 12.5 | 3193 | 3428 | 3095 | ✓ under budget |
 | reference | godot-ui/ui-patterns.md | 12767 | 12.5 | 3192 | 3604 | 3104 | — |
 | skill | godot-debugging | 12572 | 12.3 | 3143 | 3219 | 2907 | ✓ under budget |
-| skill | godot-optimization | 12317 | 12.0 | 3079 | 3192 | 2897 | ✓ under budget |
+| skill | godot-optimization | 12406 | 12.1 | 3102 | 3212 | 2915 | ✓ under budget |
 | skill | ability-system | 12174 | 11.9 | 3044 | 3113 | 2795 | ✓ under budget |
 | skill | dedicated-server | 12079 | 11.8 | 3020 | 3072 | 2748 | ✓ under budget |
 | skill | xr-development | 12008 | 11.7 | 3002 | 3306 | 3026 | ✓ under budget |
@@ -80,20 +80,20 @@ Columns:
 | skill | hud-system | 11798 | 11.5 | 2950 | 3245 | 2841 | ✓ under budget |
 | skill | beehave | 11729 | 11.5 | 2932 | 3183 | 2934 | ✓ under budget |
 | skill | dependency-injection | 11577 | 11.3 | 2894 | 2922 | 2578 | ✓ under budget |
+| reference | godot-optimization/memory-management.md | 11507 | 11.2 | 2877 | 3064 | 2750 | — |
 | skill | camera-system | 11444 | 11.2 | 2861 | 3280 | 3007 | ✓ under budget |
+| skill | multithreading | 11335 | 11.1 | 2834 | 3104 | 2671 | ✓ under budget |
 | skill | dialogue-system | 11158 | 10.9 | 2790 | 2625 | 2296 | ✓ under budget |
 | skill | gdextension | 11122 | 10.9 | 2781 | 3201 | 2736 | ✓ under budget |
-| skill | multithreading | 11103 | 10.8 | 2776 | 3038 | 2615 | ✓ under budget |
 | reference | ability-system/ui-binding.md | 10994 | 10.7 | 2749 | 3051 | 2745 | — |
 | skill | csharp-signals | 10880 | 10.6 | 2720 | 2763 | 2524 | ✓ under budget |
-| reference | godot-optimization/memory-management.md | 10789 | 10.5 | 2697 | 2888 | 2582 | — |
 | skill | scene-organization | 10784 | 10.5 | 2696 | 2811 | 2526 | ✓ under budget |
 | reference | 3d-essentials/materials-and-lighting-recipes.md | 10646 | 10.4 | 2662 | 3112 | 2772 | — |
 | skill | godot-grill | 10178 | 9.9 | 2545 | 2554 | 2441 | ✓ under budget |
 | skill | godot-testing | 9936 | 9.7 | 2484 | 2488 | 2180 | ✓ under budget |
 | skill | responsive-ui | 9902 | 9.7 | 2476 | 2648 | 2397 | ✓ under budget |
+| skill | 2d-essentials | 9870 | 9.6 | 2468 | 2711 | 2507 | ✓ under budget |
 | reference | addon-development/dock-panels.md | 9829 | 9.6 | 2457 | 2936 | 2602 | — |
-| skill | 2d-essentials | 9571 | 9.3 | 2393 | 2635 | 2435 | ✓ under budget |
 | reference | dedicated-server/lobby-management.md | 9462 | 9.2 | 2366 | 2477 | 2143 | — |
 | reference | godot-optimization/cpu-bottlenecks.md | 9335 | 9.1 | 2334 | 2594 | 2283 | — |
 | reference | web-services/downloads-and-uploads.md | 9301 | 9.1 | 2325 | 2653 | 2246 | — |
@@ -103,9 +103,9 @@ Columns:
 | reference | dialogue-system/ui-presentation.md | 8585 | 8.4 | 2146 | 1968 | 1725 | — |
 | reference | ai-navigation/chase-attack.md | 8531 | 8.3 | 2133 | 2189 | 1934 | — |
 | reference | terrain3d/importing-and-bulk-edits.md | 8439 | 8.2 | 2110 | 2493 | 2152 | — |
+| reference | 3d-essentials/environment-and-post.md | 8383 | 8.2 | 2096 | 2310 | 2112 | — |
 | reference | inventory-system/core-classes.md | 8365 | 8.2 | 2091 | 2171 | 1952 | — |
 | reference | dialogue-system/dialogue-manager.md | 8194 | 8.0 | 2049 | 2116 | 1809 | — |
-| reference | 3d-essentials/environment-and-post.md | 8051 | 7.9 | 2013 | 2206 | 2024 | — |
 | reference | multiplayer-sync/client-prediction.md | 7932 | 7.7 | 1983 | 1996 | 1840 | — |
 | reference | addon-development/gizmos-deep-dive.md | 7673 | 7.5 | 1918 | 2420 | 2144 | — |
 | reference | godot-optimization/draw-calls.md | 7585 | 7.4 | 1896 | 2062 | 1820 | — |
@@ -148,10 +148,10 @@ Columns:
 | agent | godot-animator | 5498 | 5.4 | 1375 | 1399 | 1314 | — |
 | reference | godot-optimization/physics-tuning.md | 5479 | 5.4 | 1370 | 1585 | 1451 | — |
 | reference | web-export/javascript-bridge.md | 5453 | 5.3 | 1363 | 1523 | 1295 | — |
+| skill | procedural-generation | 5414 | 5.3 | 1354 | 1458 | 1321 | ✓ under budget |
 | agent | godot-game-architect | 5310 | 5.2 | 1328 | 1354 | 1252 | — |
 | reference | popochiu/pipeline.md | 5303 | 5.2 | 1326 | 1550 | 1400 | — |
 | reference | state-machine/hierarchical-and-parallel.md | 5241 | 5.1 | 1310 | 1401 | 1195 | — |
-| skill | procedural-generation | 5227 | 5.1 | 1307 | 1421 | 1284 | ✓ under budget |
 | reference | dialogue-system/branching-and-conditions.md | 5205 | 5.1 | 1301 | 1493 | 1263 | — |
 | agent | godot-ui-designer | 5189 | 5.1 | 1297 | 1350 | 1245 | — |
 | reference | dedicated-server/server-config.md | 5171 | 5.0 | 1293 | 1482 | 1322 | — |
@@ -162,6 +162,7 @@ Columns:
 | reference | popochiu/dialogs.md | 4938 | 4.8 | 1235 | 1432 | 1252 | — |
 | reference | camera-system/transitions.md | 4916 | 4.8 | 1229 | 1377 | 1156 | — |
 | reference | dependency-injection/service-locator.md | 4914 | 4.8 | 1229 | 1237 | 1079 | — |
+| reference | multithreading/pitfalls.md | 4909 | 4.8 | 1227 | 1276 | 1159 | — |
 | reference | popochiu/inventory.md | 4873 | 4.8 | 1218 | 1433 | 1226 | — |
 | reference | particles-vfx/performance-and-pitfalls.md | 4817 | 4.7 | 1204 | 1182 | 1100 | — |
 | reference | particles-vfx/vfx-recipes.md | 4803 | 4.7 | 1201 | 1615 | 1544 | — |
@@ -169,6 +170,7 @@ Columns:
 | agent | godot-performance-profiler | 4774 | 4.7 | 1194 | 1182 | 1139 | — |
 | reference | multiplayer-sync/interpolation.md | 4688 | 4.6 | 1172 | 1227 | 1154 | — |
 | reference | procedural-generation/cellular-automata.md | 4655 | 4.5 | 1164 | 1340 | 1289 | — |
+| reference | 2d-essentials/lights-and-shadows.md | 4607 | 4.5 | 1152 | 1334 | 1223 | — |
 | reference | godot-brainstorming/example-chest.md | 4578 | 4.5 | 1145 | 1323 | 1179 | — |
 | reference | input-handling/mouse.md | 4510 | 4.4 | 1128 | 1225 | 1033 | — |
 | reference | web-export/hosting.md | 4493 | 4.4 | 1123 | 1251 | 1129 | — |
@@ -181,12 +183,12 @@ Columns:
 | reference | dedicated-server/deployment.md | 4358 | 4.3 | 1090 | 1318 | 1123 | — |
 | reference | multiplayer-basics/enet-setup.md | 4358 | 4.3 | 1090 | 1183 | 1006 | — |
 | reference | dependency-injection/testing-with-di.md | 4345 | 4.2 | 1086 | 1225 | 1090 | — |
+| reference | input-handling/touch.md | 4303 | 4.2 | 1076 | 1184 | 1060 | — |
 | reference | camera-system/split-screen.md | 4300 | 4.2 | 1075 | 1248 | 1116 | — |
 | reference | godot-debugging/systematic-method.md | 4296 | 4.2 | 1074 | 1197 | 1074 | — |
 | reference | 3d-essentials/global-illumination.md | 4283 | 4.2 | 1071 | 1173 | 1073 | — |
 | reference | inventory-system/equipment.md | 4282 | 4.2 | 1071 | 1122 | 996 | — |
 | reference | hud-system/notifications.md | 4272 | 4.2 | 1068 | 1219 | 1044 | — |
-| reference | multithreading/pitfalls.md | 4254 | 4.2 | 1064 | 1087 | 986 | — |
 | reference | multiplayer-basics/player-join-flow.md | 4197 | 4.1 | 1049 | 1238 | 1037 | — |
 | reference | xr-development/grabbing-objects.md | 4197 | 4.1 | 1049 | 1109 | 1005 | — |
 | reference | event-bus/typed-signals.md | 4175 | 4.1 | 1044 | 1202 | 1002 | — |
@@ -195,7 +197,6 @@ Columns:
 | reference | xr-development/spatial-entities.md | 4080 | 4.0 | 1020 | 1028 | 941 | — |
 | reference | event-bus/anti-patterns.md | 4079 | 4.0 | 1020 | 1095 | 924 | — |
 | reference | popochiu/gui.md | 4012 | 3.9 | 1003 | 1168 | 991 | — |
-| reference | 2d-essentials/lights-and-shadows.md | 4006 | 3.9 | 1002 | 1171 | 1068 | — |
 | reference | resource-pattern/collections.md | 3966 | 3.9 | 992 | 1047 | 906 | — |
 | reference | procedural-generation/noise-generation.md | 3958 | 3.9 | 990 | 1250 | 1161 | — |
 | reference | localization/rtl-support.md | 3916 | 3.8 | 979 | 1052 | 928 | — |
@@ -210,7 +211,6 @@ Columns:
 | agent | godot-code-reviewer | 3642 | 3.6 | 911 | 1046 | 933 | — |
 | reference | audio-system/audio-settings.md | 3635 | 3.5 | 909 | 1054 | 919 | — |
 | reference | multiplayer-basics/disconnect-handling.md | 3626 | 3.5 | 907 | 1000 | 839 | — |
-| reference | input-handling/touch.md | 3625 | 3.5 | 906 | 1015 | 896 | — |
 | reference | save-load/configfile.md | 3554 | 3.5 | 889 | 1053 | 872 | — |
 | reference | camera-system/camera-zones.md | 3506 | 3.4 | 877 | 1062 | 919 | — |
 | reference | shader-basics/stencil-buffer.md | 3496 | 3.4 | 874 | 987 | 877 | — |
@@ -226,6 +226,7 @@ Columns:
 | reference | godot-debugging/scene-tree-debugging.md | 3276 | 3.2 | 819 | 912 | 796 | — |
 | reference | xr-development/controllers-and-input.md | 3271 | 3.2 | 818 | 926 | 820 | — |
 | reference | csharp-signals/disconnecting.md | 3221 | 3.1 | 805 | 817 | 750 | — |
+| reference | math-essentials/random-numbers.md | 3218 | 3.1 | 805 | 978 | 928 | — |
 | reference | web-services/websocket-client.md | 3151 | 3.1 | 788 | 801 | 672 | — |
 | reference | export-pipeline/distribution-itch-steam.md | 3149 | 3.1 | 787 | 922 | 804 | — |
 | reference | 2d-essentials/custom-drawing.md | 3119 | 3.0 | 780 | 971 | 868 | — |
@@ -235,7 +236,6 @@ Columns:
 | reference | animation-system/sprite-animation.md | 3020 | 2.9 | 755 | 830 | 736 | — |
 | reference | godot-ui/focus-and-navigation.md | 3005 | 2.9 | 751 | 883 | 732 | — |
 | reference | ai-navigation/patrol-patterns.md | 2992 | 2.9 | 748 | 877 | 754 | — |
-| reference | math-essentials/random-numbers.md | 2967 | 2.9 | 742 | 924 | 876 | — |
 | reference | responsive-ui/adaptive-layouts.md | 2888 | 2.8 | 722 | 828 | 724 | — |
 | reference | 2d-essentials/parallax.md | 2854 | 2.8 | 714 | 878 | 804 | — |
 | reference | gdscript-advanced/tool-script-recipes.md | 2853 | 2.8 | 713 | 812 | 734 | — |
@@ -299,13 +299,13 @@ Columns:
 | reference | tween-animation/property-tweener-modifiers.md | 1632 | 1.6 | 408 | 591 | 510 | — |
 | reference | input-handling/input-buffering.md | 1614 | 1.6 | 404 | 454 | 412 | — |
 | reference | using-godot-prompter/antigravity-tools.md | 1607 | 1.6 | 402 | 453 | 409 | — |
+| reference | physics-system/troubleshooting.md | 1554 | 1.5 | 389 | 431 | 398 | — |
 | reference | 3d-essentials/godot-4.7-additions.md | 1517 | 1.5 | 379 | 466 | 402 | — |
 | reference | export-pipeline/windows-resource-editing.md | 1505 | 1.5 | 376 | 398 | 358 | — |
 | reference | input-handling/event-propagation.md | 1453 | 1.4 | 363 | 403 | 353 | — |
 | reference | ai-navigation/async-baking.md | 1436 | 1.4 | 359 | 442 | 379 | — |
 | reference | assets-pipeline/animation-import.md | 1381 | 1.3 | 345 | 351 | 314 | — |
 | reference | xr-development/passthrough.md | 1322 | 1.3 | 331 | 366 | 317 | — |
-| reference | physics-system/troubleshooting.md | 1285 | 1.3 | 321 | 365 | 338 | — |
 | reference | mobile-development/crash-debugging.md | 1280 | 1.3 | 320 | 342 | 306 | — |
 | reference | animation-system/retargeting.md | 1207 | 1.2 | 302 | 321 | 301 | — |
 | reference | localization/locale-formatting.md | 1205 | 1.2 | 301 | 330 | 298 | — |
