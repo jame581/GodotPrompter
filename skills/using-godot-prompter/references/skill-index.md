@@ -84,6 +84,7 @@ Reference for `skills/using-godot-prompter/SKILL.md` — every GodotPrompter ski
 - `popochiu` — Popochiu point-and-click adventure framework
 - `dialogue-manager` — Dialogue Manager branching dialogue
 - `phantom-camera` — Phantom Camera dynamic cameras
+- `terrain3d` — Terrain3D heightmap terrain, runtime edits, foliage
 
 ## Agents
 

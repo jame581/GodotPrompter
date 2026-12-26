@@ -1,7 +1,7 @@
 {
   "name": "godot-prompter",
   "displayName": "GodotPrompter",
-  "description": "Agentic skills framework for Godot 4.x — 59 domain-specific skills for GDScript and C#",
+  "description": "Agentic skills framework for Godot 4.x — 60 domain-specific skills for GDScript and C#",
   "version": "1.18.1",
   "author": {
     "name": "Jan Mesarc"

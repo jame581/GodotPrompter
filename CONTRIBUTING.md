@@ -74,7 +74,7 @@ Finish with `node scripts/validate-skills.mjs` and `npm test`.
 ## Third-Party Addon Skills
 
 Skills that document a community addon (`limboai`, `beehave`, `popochiu`, `dialogue-manager`,
-`phantom-camera`) follow extra rules, because they describe code we don't control:
+`phantom-camera`, `terrain3d`) follow extra rules, because they describe code we don't control:
 
 1. **Pin the version** in a header line under the Related-skills line, with the addon's own minimum Godot
    version — which may be higher than the repo's 4.3+ baseline:
@@ -93,7 +93,7 @@ Skills that document a community addon (`limboai`, `beehave`, `popochiu`, `dialo
 
 3. **Decide C# parity by what the addon actually ships** — not by assumption. If it has an official C#
    API, the skill needs a C# block in every GDScript-bearing section (`dialogue-manager`,
-   `phantom-camera`). If it's genuinely GDScript-only, add it to `GDSCRIPT_ONLY_BY_DESIGN` in
+   `phantom-camera`, `terrain3d`). If it's genuinely GDScript-only, add it to `GDSCRIPT_ONLY_BY_DESIGN` in
    `scripts/validate-skills.mjs` so its sections emit intentional `csharp-parity-accepted` warnings
    instead of parity debt (`beehave`, `popochiu`). **Check for `.cs`/`.csproj` files in the addon before
    deciding** — v1.12.0 shipped `phantom-camera` as "GDScript-only" on a false assumption and had to
