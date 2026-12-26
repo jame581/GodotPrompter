@@ -438,3 +438,11 @@ Run by Jan on Windows, Claude Code 2.1.358, same command
 - The bare model already knows the other three points (default dynamic collision, `NAN`, reaching the node from C#).
 
 Cost $5.96 ($2.23 + $1.62 + $2.11).
+
+## v1.19.0 skill-21 re-run with the tightened grader — 2026-12-26 (`results/2026-12-26T11-57-04-948Z`)
+
+| Case | Skill | With | Without | Δ | Skill fired | Tag | Notes |
+|---|---|---|---|---|---|---|---|
+| skill-21-terrain3d | `terrain3d` | 1.00 | 0.71 | **+0.29** | 3/3 | discriminating | `t3d-crater-update` 3/3 vs **0/3**, all votes unanimous: every without-arm answer uses the 1.0 form `update(true)` in both languages |
+
+Cost $2.23.
