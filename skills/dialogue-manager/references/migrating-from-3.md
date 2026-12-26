@@ -2,7 +2,7 @@
 
 Reference for `skills/dialogue-manager/SKILL.md` — the full 3.10.x → 4.3.0 rename list, the syntax that
 compiles silently wrong, removed APIs, C# wrapper changes, behaviour changes, and the upgrade procedure.
-Checked against the addon source at the `v4.2.0` tag, with the v4.3.0 changes added (`docs/upgrading-versions.md` is
+Checked against the addon source at the `v4.3.0` tag (`docs/upgrading-versions.md` is
 the upstream summary).
 
 > ← Back to [SKILL.md](../SKILL.md)

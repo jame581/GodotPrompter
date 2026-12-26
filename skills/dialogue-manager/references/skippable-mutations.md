@@ -20,7 +20,9 @@ its end before the dialogue moves on.
 
 ## 2. Write a skippable mutation
 
-Called from dialogue as `$> walk_to(Vector2(400, 120))` (C#: `$> WalkTo(Vector2(400, 120))`).
+Called from dialogue as `$> walk_to(Vector2(400, 120))` (C#: `$> WalkTo(Vector2(400, 120))`). It
+assumes the character's `_physics_process()` already moves it along the navigation agent's path; without that,
+`navigation_finished` never comes and the line waits until it is skipped.
 
 ### GDScript
 

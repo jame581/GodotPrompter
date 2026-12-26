@@ -34,10 +34,11 @@ Columns:
 | reference | ability-system/stat-modifiers.md | 15572 | 15.2 | 3893 | 4268 | 3759 | — |
 | skill | multiplayer-basics | 15536 | 15.2 | 3884 | 4350 | 3798 | ✓ under budget |
 | skill | csharp-godot | 15249 | 14.9 | 3812 | 4349 | 3950 | ✓ under budget |
+| skill | terrain3d | 15219 | 14.9 | 3805 | 4386 | 3923 | ✓ under budget |
 | skill | audio-system | 15166 | 14.8 | 3792 | 4102 | 3692 | ✓ under budget |
 | skill | mobile-development | 15044 | 14.7 | 3761 | 4151 | 3688 | ✓ under budget |
 | skill | godot-code-review | 14981 | 14.6 | 3745 | 4125 | 3656 | ✓ under budget |
-| skill | rendering-pipeline | 14928 | 14.6 | 3732 | 4166 | 3834 | ✓ under budget |
+| skill | rendering-pipeline | 14960 | 14.6 | 3740 | 4176 | 3845 | ✓ under budget |
 | skill | state-machine | 14920 | 14.6 | 3730 | 4011 | 3474 | ✓ under budget |
 | skill | addon-development | 14861 | 14.5 | 3715 | 3955 | 3533 | ✓ under budget |
 | skill | export-pipeline | 14763 | 14.4 | 3691 | 4039 | 3539 | ✓ under budget |
@@ -45,13 +46,12 @@ Columns:
 | skill | 3d-essentials | 14714 | 14.4 | 3679 | 4029 | 3627 | ✓ under budget |
 | skill | input-handling | 14703 | 14.4 | 3676 | 3980 | 3487 | ✓ under budget |
 | skill | web-export | 14701 | 14.4 | 3675 | 3923 | 3556 | ✓ under budget |
+| skill | godot-project-setup | 14657 | 14.3 | 3664 | 4265 | 3722 | ✓ under budget |
 | skill | animation-system | 14608 | 14.3 | 3652 | 3956 | 3543 | ✓ under budget |
 | skill | physics-system | 14606 | 14.3 | 3652 | 4040 | 3687 | ✓ under budget |
 | skill | gdscript-patterns | 14506 | 14.2 | 3627 | 4018 | 3643 | ✓ under budget |
-| skill | godot-project-setup | 14478 | 14.1 | 3620 | 4226 | 3682 | ✓ under budget |
 | skill | ai-navigation | 14456 | 14.1 | 3614 | 3809 | 3467 | ✓ under budget |
 | skill | godot-ui | 14429 | 14.1 | 3607 | 4057 | 3637 | ✓ under budget |
-| skill | terrain3d | 14326 | 14.0 | 3582 | 4152 | 3695 | ✓ under budget |
 | reference | addon-development/inspector-plugins.md | 14224 | 13.9 | 3556 | 3817 | 3354 | — |
 | skill | tween-animation | 14201 | 13.9 | 3550 | 4167 | 3571 | ✓ under budget |
 | skill | gdscript-advanced | 14142 | 13.8 | 3536 | 3806 | 3442 | ✓ under budget |
@@ -97,12 +97,12 @@ Columns:
 | reference | dedicated-server/lobby-management.md | 9462 | 9.2 | 2366 | 2477 | 2143 | — |
 | reference | godot-optimization/cpu-bottlenecks.md | 9335 | 9.1 | 2334 | 2594 | 2283 | — |
 | reference | web-services/downloads-and-uploads.md | 9301 | 9.1 | 2325 | 2653 | 2246 | — |
+| reference | terrain3d/importing-and-bulk-edits.md | 9160 | 8.9 | 2290 | 2682 | 2336 | — |
 | skill | using-godot-prompter | 9121 | 8.9 | 2280 | 2512 | 2245 | ✓ under budget |
 | reference | rendering-pipeline/graphics-settings.md | 8945 | 8.7 | 2236 | 2720 | 2539 | — |
 | skill | inventory-system | 8837 | 8.6 | 2209 | 2037 | 1830 | ✓ under budget |
 | reference | dialogue-system/ui-presentation.md | 8585 | 8.4 | 2146 | 1968 | 1725 | — |
 | reference | ai-navigation/chase-attack.md | 8531 | 8.3 | 2133 | 2189 | 1934 | — |
-| reference | terrain3d/importing-and-bulk-edits.md | 8523 | 8.3 | 2131 | 2518 | 2179 | — |
 | reference | 3d-essentials/environment-and-post.md | 8383 | 8.2 | 2096 | 2310 | 2112 | — |
 | reference | inventory-system/core-classes.md | 8365 | 8.2 | 2091 | 2171 | 1952 | — |
 | reference | dialogue-system/dialogue-manager.md | 8194 | 8.0 | 2049 | 2116 | 1809 | — |
@@ -121,7 +121,7 @@ Columns:
 | reference | input-handling/gamepad.md | 6598 | 6.4 | 1650 | 1972 | 1748 | — |
 | reference | procedural-generation/bsp-dungeons.md | 6542 | 6.4 | 1636 | 2079 | 1779 | — |
 | reference | camera-system/camera3d-patterns.md | 6471 | 6.3 | 1618 | 1801 | 1636 | — |
-| reference | dialogue-manager/migrating-from-3.md | 6470 | 6.3 | 1618 | 1993 | 1793 | — |
+| reference | dialogue-manager/migrating-from-3.md | 6439 | 6.3 | 1610 | 1982 | 1782 | — |
 | reference | dedicated-server/match-flow.md | 6433 | 6.3 | 1608 | 1602 | 1404 | — |
 | reference | player-controller/common-movement-recipes.md | 6395 | 6.2 | 1599 | 1767 | 1634 | — |
 | reference | mobile-development/plugins.md | 6327 | 6.2 | 1582 | 1707 | 1520 | — |
@@ -134,6 +134,7 @@ Columns:
 | reference | physics-system/rigidbody-recipes.md | 6026 | 5.9 | 1507 | 1751 | 1546 | — |
 | agent | godot-tools-engineer | 5997 | 5.9 | 1499 | 1619 | 1484 | — |
 | reference | beehave/custom-nodes.md | 5872 | 5.7 | 1468 | 1618 | 1435 | — |
+| reference | terrain3d/foliage-and-navigation.md | 5846 | 5.7 | 1462 | 1745 | 1500 | — |
 | reference | xr-development/godot-4-5-features.md | 5842 | 5.7 | 1461 | 1590 | 1429 | — |
 | agent | godot-csharp-engineer | 5823 | 5.7 | 1456 | 1607 | 1479 | — |
 | reference | tween-animation/common-recipes.md | 5726 | 5.6 | 1432 | 2013 | 1657 | — |
@@ -143,7 +144,6 @@ Columns:
 | reference | using-godot-prompter/skill-index.md | 5585 | 5.5 | 1396 | 1543 | 1414 | — |
 | reference | hud-system/interaction-prompts.md | 5569 | 5.4 | 1392 | 1512 | 1339 | — |
 | agent | godot-game-dev | 5535 | 5.4 | 1384 | 1526 | 1397 | — |
-| reference | terrain3d/foliage-and-navigation.md | 5528 | 5.4 | 1382 | 1661 | 1433 | — |
 | reference | multiplayer-sync/lag-compensation.md | 5517 | 5.4 | 1379 | 1509 | 1332 | — |
 | agent | godot-animator | 5498 | 5.4 | 1375 | 1399 | 1314 | — |
 | reference | godot-optimization/physics-tuning.md | 5479 | 5.4 | 1370 | 1585 | 1451 | — |
@@ -169,8 +169,8 @@ Columns:
 | reference | responsive-ui/mobile.md | 4775 | 4.7 | 1194 | 1345 | 1097 | — |
 | agent | godot-performance-profiler | 4774 | 4.7 | 1194 | 1182 | 1139 | — |
 | reference | multiplayer-sync/interpolation.md | 4688 | 4.6 | 1172 | 1227 | 1154 | — |
+| reference | 2d-essentials/lights-and-shadows.md | 4683 | 4.6 | 1171 | 1366 | 1259 | — |
 | reference | procedural-generation/cellular-automata.md | 4655 | 4.5 | 1164 | 1340 | 1289 | — |
-| reference | 2d-essentials/lights-and-shadows.md | 4607 | 4.5 | 1152 | 1334 | 1223 | — |
 | reference | godot-brainstorming/example-chest.md | 4578 | 4.5 | 1145 | 1323 | 1179 | — |
 | reference | input-handling/mouse.md | 4510 | 4.4 | 1128 | 1225 | 1033 | — |
 | reference | web-export/hosting.md | 4493 | 4.4 | 1123 | 1251 | 1129 | — |
@@ -223,6 +223,7 @@ Columns:
 | reference | physics-system/softbody-recipes.md | 3376 | 3.3 | 844 | 912 | 822 | — |
 | reference | using-godot-prompter/installation.md | 3328 | 3.3 | 832 | 939 | 839 | — |
 | reference | animation-system/common-recipes.md | 3302 | 3.2 | 826 | 911 | 819 | — |
+| reference | dialogue-manager/skippable-mutations.md | 3296 | 3.2 | 824 | 927 | 801 | — |
 | reference | godot-debugging/scene-tree-debugging.md | 3276 | 3.2 | 819 | 912 | 796 | — |
 | reference | xr-development/controllers-and-input.md | 3271 | 3.2 | 818 | 926 | 820 | — |
 | reference | csharp-signals/disconnecting.md | 3221 | 3.1 | 805 | 817 | 750 | — |
@@ -230,7 +231,6 @@ Columns:
 | reference | web-services/websocket-client.md | 3151 | 3.1 | 788 | 801 | 672 | — |
 | reference | export-pipeline/distribution-itch-steam.md | 3149 | 3.1 | 787 | 922 | 804 | — |
 | reference | 2d-essentials/custom-drawing.md | 3119 | 3.0 | 780 | 971 | 868 | — |
-| reference | dialogue-manager/skippable-mutations.md | 3108 | 3.0 | 777 | 885 | 763 | — |
 | reference | shader-basics/visual-shaders.md | 3094 | 3.0 | 774 | 825 | 758 | — |
 | reference | dependency-injection/autoloads.md | 3069 | 3.0 | 767 | 804 | 718 | — |
 | reference | animation-system/sprite-animation.md | 3020 | 2.9 | 755 | 830 | 736 | — |
@@ -299,7 +299,7 @@ Columns:
 | reference | tween-animation/property-tweener-modifiers.md | 1632 | 1.6 | 408 | 591 | 510 | — |
 | reference | input-handling/input-buffering.md | 1614 | 1.6 | 404 | 454 | 412 | — |
 | reference | using-godot-prompter/antigravity-tools.md | 1607 | 1.6 | 402 | 453 | 409 | — |
-| reference | physics-system/troubleshooting.md | 1554 | 1.5 | 389 | 431 | 398 | — |
+| reference | physics-system/troubleshooting.md | 1604 | 1.6 | 401 | 443 | 409 | — |
 | reference | 3d-essentials/godot-4.7-additions.md | 1517 | 1.5 | 379 | 466 | 402 | — |
 | reference | export-pipeline/windows-resource-editing.md | 1505 | 1.5 | 376 | 398 | 358 | — |
 | reference | input-handling/event-propagation.md | 1453 | 1.4 | 363 | 403 | 353 | — |

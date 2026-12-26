@@ -32,7 +32,7 @@ experimental. On mobile, lower the material's `Max Regions` and use PNG textures
 
 ## 2. Install & setup
 
-1. AssetLib → "Terrain3D" (TokisanGames), or copy `addons/terrain_3d` from the release zip.
+1. AssetLib (**Asset Store** on 4.7+) → "Terrain3D" (TokisanGames), or copy `addons/terrain_3d` from the release zip.
 2. Enable it in **Project → Project Settings → Plugins** (**Project Settings → Addons → Plugins** on 4.8).
 3. Add a `Terrain3D` node and set **Data Directory** to an empty folder. Use one folder per terrain map.
 4. Save **Material** and **Assets** as `.tres` files so other scenes can share them.
@@ -42,9 +42,9 @@ experimental. On mobile, lower the material's `Max Regions` and use PNG textures
 leaves removed files behind.
 
 **C#:** the bindings compile with your project once the addon folder is present. A node from a scene is a plain
-`Node3D` to C#, so `GetNode<Terrain3D>()` does not work. Use `Terrain3D.Bind(node)` for a scene node and
-`Terrain3D.Instantiate()` for a new one. `Bind` attaches a wrapper script to the node, so call it once and keep
-the result.
+`Node3D` to C#, so `GetNode<Terrain3D>()` throws. Use `Terrain3D.Bind(GetNode(path))` for a scene node and
+`Terrain3D.Instantiate()` for a new one. The first `Bind` attaches a script to the node, which **invalidates every
+C# reference already held to it**. So export a `NodePath`, not a `Node3D`, and fetch the node when you bind.
 
 ---
 
@@ -123,12 +123,12 @@ using TokisanGames;
 
 public partial class TerrainQuery : Node
 {
-    [Export] public Node3D TerrainNode { get; set; }
+    [Export] public NodePath TerrainPath { get; set; }
     [Export] public Godot.Collections.Array<AudioStream> FootstepSounds { get; set; } = new();
 
     private Terrain3D _terrain;
 
-    public override void _Ready() => _terrain = Terrain3D.Bind(TerrainNode);
+    public override void _Ready() => _terrain = Terrain3D.Bind(GetNode(TerrainPath));
 
     /// <summary>Returns pos moved to the ground, or pos unchanged where there is no surface.</summary>
     public Vector3 SnapToGround(Vector3 pos)
@@ -152,7 +152,8 @@ public partial class TerrainQuery : Node
 ```
 
 For a mouse pick without physics, use `terrain.get_intersection(from, direction)`. On a miss its components are
-about `3.4e38`, so reject any result with `x > 3.4e38`.
+about `3.4e38`, so reject any result with `x > 3.4e38`. It steps 1 m at a time, up to 4000 m, and can land up to
+about 2 m under the surface, so set the result's `y` with `get_surface_height()`.
 
 ---
 
@@ -207,12 +208,12 @@ using TokisanGames;
 
 public partial class TerrainEnemy : CharacterBody3D
 {
-    [Export] public Node3D TerrainNode { get; set; }
+    [Export] public NodePath TerrainPath { get; set; }
     [Export] public float Speed { get; set; } = 3.0f;
 
     private Terrain3D _terrain;
 
-    public override void _Ready() => _terrain = Terrain3D.Bind(TerrainNode);
+    public override void _Ready() => _terrain = Terrain3D.Bind(GetNode(TerrainPath));
 
     /// <summary>Moves an enemy that may be outside the dynamic collision radius.</summary>
     public override void _PhysicsProcess(double delta)
@@ -234,7 +235,8 @@ public partial class TerrainEnemy : CharacterBody3D
 }
 ```
 
-This assumes the origin is at the character's feet. Characters that go through holes into caves must skip it
+This assumes the origin is at the character's feet. Far from the camera `is_on_floor()` stays `false`, so jump and
+animation logic needs its own grounded flag there. Characters that go through holes into caves must skip it
 while underground.
 
 ---
@@ -244,8 +246,9 @@ while underground.
 Terrain3D centres its LOD and dynamic collision on the active camera. Set it yourself when the camera is created
 late, is in a `SubViewport`, or the console says `Cannot find clipmap target or active camera`:
 
-- `terrain.set_camera(camera)`: LOD and collision follow this camera.
-- `terrain.clipmap_target`: LOD follows this node, for a camera far from the action.
+- `terrain.clipmap_target = camera`: LOD and collision follow this node. Use this one **after that error**.
+- `terrain.set_camera(camera)`: switches to another camera. After the error it is not enough in v1.1.0, because the
+  terrain has stopped its own processing; also call `terrain.set_physics_process(true)`.
 - `terrain.collision_target`: collision follows this node, such as the player in a top-down game.
 
 ---
@@ -313,7 +316,8 @@ public partial class TerrainBuilder : Node3D
 }
 ```
 
-`terrain.data.save_directory("user://world1")` writes one `.res` per region. To load or switch maps on a node
+`terrain.data.save_directory("user://world1")` writes one `.res` per region into a
+folder that must already exist (`DirAccess.make_dir_recursive_absolute()`). To load or switch maps on a node
 already in the tree, call `terrain.data.load_directory("user://world1")`. Saving writes only `modified` regions, so
 saving a player's edits needs the overlay pattern in `references/importing-and-bulk-edits.md`.
 
@@ -339,6 +343,8 @@ code, and baking navigation in the editor or at runtime.
 | Node disappears or its position is `nan` | An unchecked `NAN` from a height query |
 | `No active region found` | Writing outside a region. Call `data.add_region_blankp(pos)` first |
 | Crash (signal 8) when assigning `data_directory` | v1.1.0 divides by zero if the node is in the tree, collision is on, and the folder has region files. Set it before `add_child()`, or use `data.load_directory()` |
+| No collision or LOD updates after a late camera | See section 7: set `clipmap_target` |
+| C# terrain or its exported node is suddenly `null` or disposed | Another script called `Bind()`. Export a `NodePath`, see section 2 |
 | Terrain is white after adding a texture | Its size or format differs from the others |
 | Enemies path under or around the terrain | The navmesh was baked with `NavigationRegion3D`'s own button, which skips Terrain3D |
 | macOS blocks the library | `xattr -dr com.apple.quarantine addons/terrain_3d` |
@@ -355,4 +361,4 @@ code, and baking navigation in the editor or at runtime.
 - [ ] The camera is set explicitly when it is created late or in a `SubViewport`
 - [ ] Runtime edits call both `update_maps()` and `collision.update()`
 - [ ] The navmesh is baked with the Terrain3D menu or `generate_nav_mesh_source_geometry()`
-- [ ] C# uses `Terrain3D.Bind()` / `Terrain3D.Instantiate()`, never `GetNode<Terrain3D>()`
+- [ ] C# uses `Terrain3D.Bind(GetNode(path))` / `Terrain3D.Instantiate()`, and exports the terrain as a `NodePath`

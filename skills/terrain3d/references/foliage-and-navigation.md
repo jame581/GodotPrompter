@@ -25,7 +25,8 @@ func scatter_rocks(area: Rect2, count: int, seed_value: int) -> void:
 	var asset := Terrain3DMeshAsset.new()
 	asset.name = "Rock"
 	asset.scene_file = rock_scene
-	terrain.assets.set_mesh_asset(0, asset)
+	var mesh_id: int = terrain.assets.get_mesh_count()  # a used id would replace that mesh
+	terrain.assets.set_mesh_asset(mesh_id, asset)
 
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_value
@@ -38,7 +39,7 @@ func scatter_rocks(area: Rect2, count: int, seed_value: int) -> void:
 		if is_nan(pos.y) or terrain.data.get_normal(pos).y < 0.8:
 			continue  # hole, outside a region, or too steep
 		transforms.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU), pos))
-	terrain.instancer.add_transforms(0, transforms)
+	terrain.instancer.add_transforms(mesh_id, transforms)
 ```
 
 ### C#
@@ -49,19 +50,20 @@ using TokisanGames;
 
 public partial class RockScatter : Node3D
 {
-    [Export] public Node3D TerrainNode { get; set; }
+    [Export] public NodePath TerrainPath { get; set; }
     [Export] public PackedScene RockScene { get; set; }
 
     private Terrain3D _terrain;
 
-    public override void _Ready() => _terrain = Terrain3D.Bind(TerrainNode);
+    public override void _Ready() => _terrain = Terrain3D.Bind(GetNode(TerrainPath));
 
     public void ScatterRocks(Rect2 area, int count, ulong seed)
     {
         Terrain3DMeshAsset asset = Terrain3DMeshAsset.Instantiate();
         asset.Name = "Rock";
         asset.SceneFile = RockScene;
-        _terrain.Assets.SetMeshAsset(0, asset);
+        int meshId = (int)_terrain.Assets.GetMeshCount(); // a used id would replace that mesh
+        _terrain.Assets.SetMeshAsset(meshId, asset);
 
         var rng = new RandomNumberGenerator { Seed = seed };
         var transforms = new Godot.Collections.Array();
@@ -75,12 +77,13 @@ public partial class RockScatter : Node3D
                 continue; // hole, outside a region, or too steep
             transforms.Add(new Transform3D(new Basis(Vector3.Up, rng.Randf() * Mathf.Tau), pos));
         }
-        _terrain.Instancer.AddTransforms(0, transforms);
+        _terrain.Instancer.AddTransforms(meshId, transforms);
     }
 }
 ```
 
-`instancer.clear_by_mesh(0)` removes every instance of an asset.
+Each call registers a new mesh asset, so keep the id if you scatter more than once.
+`instancer.clear_by_mesh(mesh_id)` removes every instance of an asset.
 
 ## Bake navigation in the editor
 
@@ -129,12 +132,12 @@ using TokisanGames;
 
 public partial class TerrainNavBaker : NavigationRegion3D
 {
-    [Export] public Node3D TerrainNode { get; set; }
+    [Export] public NodePath TerrainPath { get; set; }
     [Export] public Vector3 BakeSize { get; set; } = new(128.0f, 512.0f, 128.0f);
 
     private Terrain3D _terrain;
 
-    public override void _Ready() => _terrain = Terrain3D.Bind(TerrainNode);
+    public override void _Ready() => _terrain = Terrain3D.Bind(GetNode(TerrainPath));
 
     public void BakeAround(Vector3 center)
     {

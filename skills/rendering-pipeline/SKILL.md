@@ -66,7 +66,7 @@ Decide where light comes from before placing lights. Baked light is nearly free 
 | Mobile | 8 omni + 8 spot lights per mesh | — split large meshes so lights don't compete |
 | Compatibility | 8 omni + 8 spot lights per object; 32 renderable lights per type (omni, spot) per frame | `rendering/limits/opengl/max_lights_per_object`, `max_renderable_lights` |
 
-These are 3D limits. 2D lights (`PointLight2D`, `DirectionalLight2D`) have fixed ones, with no setting, on every renderer: a canvas item receives at most 15 `PointLight2D`s (`MAX_LIGHTS_PER_ITEM` = 16, the loop stops one short; `DirectionalLight2D` does not count toward it), and one canvas render draws at most 256 lights of both kinds together, or 64 on Compatibility when the GPU's uniform buffer is under 64 KiB.
+These are 3D limits. 2D lights (`PointLight2D`, `DirectionalLight2D`) have fixed ones, with no setting, on every renderer: a canvas item receives at most 15 `PointLight2D`s (`MAX_LIGHTS_PER_ITEM` = 16, the loop stops one short; `DirectionalLight2D` does not count toward it), and one canvas render draws at most 256 lights of both kinds together, or 64 on Compatibility (before 4.5, on every renderer) when the GPU's uniform buffer is under 64 KiB.
 
 Rules that hold everywhere:
 

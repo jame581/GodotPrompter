@@ -30,8 +30,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - **Object pool** in `godot-optimization` (#52): new idle instances are parked before they enter the tree, so they no
   longer collide at the origin.
-- **`--check-only`** in the `godot-project-setup` checklist (#51) now comes with `--script`, without which it does nothing.
-
+- **`--check-only`** in the `godot-project-setup` checklist (#51) now comes with `--script`, without which it is
+  ignored, and says that scripts using an autoload fail this check.
 - **OpenCode pin example** in `.opencode/INSTALL.md` pointed at v1.16.0, which does not load on OpenCode
   2.x (#38); it now names v1.18.1.
 - **Addon versions** in `README.md` match the skills again: Popochiu v2.2.2, Phantom Camera v0.12.1.1.

@@ -14,6 +14,9 @@ of the release binaries on Godot 4.8-stable, Linux, headless. Upstream does not 
 | `update_maps(TYPE_HEIGHT, false)` does not recalculate the height range | `Terrain3DData::update_maps`; run: range unchanged until `data.calc_height_range()` |
 | `collision_mode` is ignored before the node has its sub-objects | `src/terrain_3d.h`, inline setter tests `_collision` |
 | Assigning `data_directory` in the tree crashes (signal 8) | see below |
+| `Bind()` invalidates other C# references to the node | `SetScript` in `csharp/Terrain3D.cs`; run: two scripts exporting the same `Node3D` left the second with `null` |
+| `set_camera()` does not recover from the missing-camera error | `_grab_camera()` stops physics processing and `set_camera()` restarts it only when a clipmap target is set (`src/terrain_3d.cpp`); `clipmap_target` recovers |
+| Positions exactly on a vertex can round to the neighbour | `world_to_vgrid()` floors `pos / spacing`; run: wrong vertices at spacing 0.3, 0.7, 1.1 |
 | `save_directory()` writes only `modified` regions | `Terrain3DRegion::save` returns `ERR_SKIP`; run: 1 of 2 regions written |
 | C# needs `Bind()`; `GetNode<Terrain3D>()` throws `InvalidCastException` | run in Godot 4.8 .NET |
 

@@ -446,3 +446,8 @@ Cost $5.96 ($2.23 + $1.62 + $2.11).
 | skill-21-terrain3d | `terrain3d` | 1.00 | 0.71 | **+0.29** | 3/3 | discriminating | `t3d-crater-update` 3/3 vs **0/3**, all votes unanimous: every without-arm answer uses the 1.0 form `update(true)` in both languages |
 
 Cost $2.23.
+
+After these runs, an independent review reworded three skill-21 graders: `t3d-crater-update` now names the `edited` flag
+and allows the `FULL`-mode forms, `t3d-nan-check` accepts a comparison that is false for NaN, and
+`t3d-csharp-bindings` names `Bind(GetNode(path))`. The skill's C# examples changed with it (`NodePath` export). The case
+has **not** been re-run since.

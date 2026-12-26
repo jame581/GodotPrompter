@@ -38,7 +38,8 @@ func dig_crater(center: Vector3, radius: float, depth: float) -> void:
 	while x <= center.x + radius:
 		var z: float = snappedf(center.z - radius, step)
 		while z <= center.z + radius:
-			var pos := Vector3(x, 0.0, z)
+			# Aim at the cell middle: a position exactly on a vertex can round to its neighbour.
+			var pos := Vector3(x + step * 0.5, 0.0, z + step * 0.5)
 			var distance: float = Vector2(x - center.x, z - center.z).length()
 			var region: Terrain3DRegion = terrain.data.get_regionp(pos)
 			if region and distance < radius:
@@ -70,11 +71,11 @@ using TokisanGames;
 
 public partial class CraterDigger : Node3D
 {
-    [Export] public Node3D TerrainNode { get; set; }
+    [Export] public NodePath TerrainPath { get; set; }
 
     private Terrain3D _terrain;
 
-    public override void _Ready() => _terrain = Terrain3D.Bind(TerrainNode);
+    public override void _Ready() => _terrain = Terrain3D.Bind(GetNode(TerrainPath));
 
     public void DigCrater(Vector3 center, float radius, float depth)
     {
@@ -84,7 +85,8 @@ public partial class CraterDigger : Node3D
         {
             for (float z = Mathf.Snapped(center.Z - radius, step); z <= center.Z + radius; z += step)
             {
-                var pos = new Vector3(x, 0.0f, z);
+                // Aim at the cell middle: a position exactly on a vertex can round to its neighbour.
+                var pos = new Vector3(x + step * 0.5f, 0.0f, z + step * 0.5f);
                 float distance = new Vector2(x - center.X, z - center.Z).Length();
                 Terrain3DRegion region = _terrain.Data.GetRegionp(pos);
                 if (region is null || distance >= radius)
@@ -112,8 +114,10 @@ public partial class CraterDigger : Node3D
 }
 ```
 
-In the `FULL` modes, `collision.update(..., true)` rebuilds every region, which can stall a large map. Use
-`collision.update(region_location, false)` for each changed region instead.
+In the `FULL` modes, `collision.update(..., true)` recreates every region's shape, which can stall a large map.
+Call `collision.update()` there instead: it refreshes all regions without rebuilding the body. To refresh a single
+region, use `collision.update(region_location, false)`, and do the same for its neighbours at -X, -Z and -X-Z when
+the edit touches the border, because their shapes share those vertices.
 
 ## Edit thousands of vertices
 
@@ -154,11 +158,11 @@ using TokisanGames;
 
 public partial class RegionRaiser : Node3D
 {
-    [Export] public Node3D TerrainNode { get; set; }
+    [Export] public NodePath TerrainPath { get; set; }
 
     private Terrain3D _terrain;
 
-    public override void _Ready() => _terrain = Terrain3D.Bind(TerrainNode);
+    public override void _Ready() => _terrain = Terrain3D.Bind(GetNode(TerrainPath));
 
     public void RaiseRegion(Vector3 pos, float amount)
     {
@@ -222,11 +226,11 @@ public partial class TerrainSave : Node3D
 {
     private const string SaveDir = "user://terrain";
 
-    [Export] public Node3D TerrainNode { get; set; }
+    [Export] public NodePath TerrainPath { get; set; }
 
     private Terrain3D _terrain;
 
-    public override void _Ready() => _terrain = Terrain3D.Bind(TerrainNode);
+    public override void _Ready() => _terrain = Terrain3D.Bind(GetNode(TerrainPath));
 
     public void SaveChanges()
     {
@@ -248,4 +252,5 @@ public partial class TerrainSave : Node3D
 ```
 
 A loaded region is no longer marked `modified`. If you save to a **new** folder after loading, set
-`region.modified = true` on the regions you need there, or copy the old files too.
+`region.modified = true` on the regions you need there, or copy the old files too. `load_changes()` visits only
+shipped regions; if the game adds regions with `add_region_blankp()`, list the save folder instead.
