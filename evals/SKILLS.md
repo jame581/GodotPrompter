@@ -403,3 +403,51 @@ Run by Jan on branch `release/v1.18.1`, same command as above, one case at a tim
 | skill-17-rendering-pipeline | `rendering-pipeline` | 0.75 | 0.42 | **+0.33** | 3/3 | discriminating | `fsr-forward-plus-only` with 2/3 (one unanimous FAIL) vs **0/3**; `upscaling-code-correct` one with-arm split FAIL (PASS FAIL FAIL) and one without-arm FAIL. The failing `fsr-forward-plus-only` answer says FSR 2 is Forward+ only and falls back to bilinear / MetalFX, but renames the menu entries by scale instead of saying to hide FSR on Mobile, and never names FSR 1 or Compatibility. Was 1.00 / 0.42 (+0.58). The v1.18.1 edit to this skill (Static bake trade-off) is in another section |
 
 None of the losses is on text this branch changed. Cost $9.10 ($1.97 + $1.72 + $1.30 + $2.74 + $1.37).
+
+## v1.19.0 re-run of skill-17 — 2026-12-26 (started 10:30:56Z)
+
+Run by Jan on Windows, Claude Code 2.1.358, with the v1.18.1 command above.
+
+| Case | Skill | With | Without | Δ | Skill fired | Tag | Notes |
+|---|---|---|---|---|---|---|---|
+| skill-17-rendering-pipeline | `rendering-pipeline` | 1.00 | 1.00 | 0.00 | 3/3 | discriminating | every LLM grader unanimous in both arms |
+
+- The +0.33 dip in the v1.18.1 run did not repeat: the with arm is back at 1.00.
+- The **bare model** now passes `fsr-forward-plus-only` 3/3, after 0/3 in the v1.18.1 run. It says unaided that FSR 1
+  and 2 need Forward+ and offers bilinear presets. The tag stays `discriminating` on this single run; if the next one is
+  also 0.00, retag to `ceiling`.
+
+Cost $1.35.
+
+## v1.19.0 runs of skill-21 (new), skill-05 and skill-08 — 2026-12-26
+
+Run by Jan on Windows, Claude Code 2.1.358, same command
+(`results/2026-12-26T10-10-42-717Z`, `…10-18-32-429Z`, `…10-24-05-027Z`).
+
+| Case | Skill | With | Without | Δ | Skill fired | Tag | Notes |
+|---|---|---|---|---|---|---|---|
+| skill-21-terrain3d | `terrain3d` | 1.00 | 1.00 | 0.00 | 3/3 | discriminating | first run; **the grader was too loose**, see below |
+| skill-05-limboai | `limboai` | 1.00 | 1.00 | 0.00 | 3/3 | discriminating | nothing; same as the earlier ceiling runs |
+| skill-08-dialogue-manager | `dialogue-manager` | 1.00 | 0.89 | +0.11 | 3/3 | discriminating | `dm-4x-api` 3/3 vs **0/3**; the bare model now passes `dm-response-condition` |
+
+- **skill-21:** all three without-arm answers rebuild collision with `collision.update(true)`, in GDScript and through
+  `Call("update", true)` in C#. That is the Terrain3D 1.0 signature. In 1.1 the GDScript does not parse
+  (`Cannot pass a value of type "bool" as "Vector2i"`). All three with-arm answers use `update(Vector2i.MAX, true)`.
+  `t3d-crater-update` accepted any `true`, so it passed code that cannot run. The grader now requires the 1.1 form.
+  That edit has **not** been re-run.
+- The bare model already knows the other three points (default dynamic collision, `NAN`, reaching the node from C#).
+
+Cost $5.96 ($2.23 + $1.62 + $2.11).
+
+## v1.19.0 skill-21 re-run with the tightened grader — 2026-12-26 (`results/2026-12-26T11-57-04-948Z`)
+
+| Case | Skill | With | Without | Δ | Skill fired | Tag | Notes |
+|---|---|---|---|---|---|---|---|
+| skill-21-terrain3d | `terrain3d` | 1.00 | 0.71 | **+0.29** | 3/3 | discriminating | `t3d-crater-update` 3/3 vs **0/3**, all votes unanimous: every without-arm answer uses the 1.0 form `update(true)` in both languages |
+
+Cost $2.23.
+
+After these runs, an independent review reworded three skill-21 graders: `t3d-crater-update` now names the `edited` flag
+and allows the `FULL`-mode forms, `t3d-nan-check` accepts a comparison that is false for NaN, and
+`t3d-csharp-bindings` names `Bind(GetNode(path))`. The skill's C# examples changed with it (`NodePath` export). The case
+has **not** been re-run since.

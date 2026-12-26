@@ -7,9 +7,9 @@ description: Use when using the LimboAI addon — behavior trees and hierarchica
 
 > **Related skills:** **ai-navigation** for movement the tasks drive, **state-machine** for core-engine FSM (when you don't need an addon), **godot-brainstorming** for choosing an AI approach.
 
-> **Addon:** LimboAI · version `v1.8.1` · Godot 4.6+ (GDExtension) · MIT · source: https://github.com/limbonaut/limboai · written in C++ (GDExtension; engine-module build also available). GDExtension exposes GDScript; **C# requires the module build** (not GDExtension in v1.8.1), and the v1.8.1 module build targets **Godot 4.7** (4.7.2-stable builds).
+> **Addon:** LimboAI · version `v1.9.0` · **Godot 4.8+** (on 4.6–4.7 use `v1.8.1`) · MIT · source: https://github.com/limbonaut/limboai · written in C++ (GDExtension; engine-module build also available). GDExtension exposes GDScript; **C# requires the module build** (upstream only confirms C# with the module).
 
-> **Godot 4.8:** not in a release yet. Issue [#477](https://github.com/limbonaut/limboai/issues/477) reports that v1.8 does not work with 4.8's new dock system and leaves the editor unusable; PR [#474](https://github.com/limbonaut/limboai/pull/474) "Support Godot 4.8" (migrates to the `EditorDock` system) was merged to `master` on 2026-11-29 with 4.8 CI builds, but the latest tag is still v1.8.1. Keep LimboAI projects on 4.7 until a release states 4.8 support (checked 2026-12-10).
+> **Pick the version by engine:** v1.9.0 (2026-12-11) is the first release for Godot 4.8 and its GDExtension does not load on 4.7 or older (`compatibility_minimum` is 4.8). v1.8.x leaves the 4.8 editor unusable ([#477](https://github.com/limbonaut/limboai/issues/477)), so upgrade the addon together with the engine. The task, blackboard and HSM APIs below are the same in both (checked 2026-12-26).
 
 ---
 
@@ -21,7 +21,7 @@ description: Use when using the LimboAI addon — behavior trees and hierarchica
 | **Beehave** (GDScript addon) | Lightweight BT, GDScript-only projects |
 | **LimboAI** | BT **and** HSM together, visual editor, C++ performance, C# support (module build) |
 
-Choose LimboAI when you need a behavior tree with a polished visual debugger, want to combine it with a hierarchical state machine (`BTState` bridges them), or need C++ task execution speed. Note: LimboAI v1.8.x requires **Godot 4.6+**. On 4.4–4.5 the matching lines are 1.4.x–1.6.x, and on 4.3 it is 1.2.0–1.3.x; this skill covers neither. For a simpler GDScript-only behavior tree, Beehave is a lighter alternative. For plain state machines without a BT, use the built-in `state-machine` skill instead.
+Choose LimboAI when you need a behavior tree with a polished visual debugger, want to combine it with a hierarchical state machine (`BTState` bridges them), or need C++ task execution speed. Note: v1.9.x requires **Godot 4.8+** and v1.8.x covers **4.6 and 4.7**. On 4.4–4.5 the matching lines are 1.4.x–1.6.x, and on 4.3 it is 1.2.0–1.3.x; this skill covers neither. For a simpler GDScript-only behavior tree, Beehave is a lighter alternative. For plain state machines without a BT, use the built-in `state-machine` skill instead.
 
 ---
 
@@ -37,7 +37,7 @@ Choose LimboAI when you need a behavior tree with a polished visual debugger, wa
 ```ini
 [configuration]
 entry_symbol = "limboai_init"
-compatibility_minimum = "4.2"
+compatibility_minimum = "4.8"   ; v1.9.0
 
 [libraries]
 windows.debug.x86_64   = "res://addons/limboai/bin/liblimboai.windows.editor.x86_64.dll"
@@ -49,11 +49,11 @@ macos.release          = "res://addons/limboai/bin/liblimboai.macos.template_rel
 # ... (additional platform entries for linux arm64/rv64, android, iOS, web)
 ```
 
-**GDExtension limitations:** the LimboAI task palette shows no documentation tooltips (module-only in v1.8.1). The `BBParam` property editor was ported to GDExtension in 2025, although the docs still list it as missing. C# needs the module build (below).
+**GDExtension limitations:** the LimboAI task palette shows no documentation tooltips (module-only). The `BBParam` property editor was ported to GDExtension in 2025, although the docs still list it as missing. C# needs the module build (below).
 
 ### Module version (C# or full editor integration)
 
-Download pre-compiled editor + export templates from [GitHub Releases](https://github.com/limbonaut/limboai/releases). Requires the custom engine for export. v1.8.1 module builds are based on **Godot 4.7** (4.7.2-stable) (GDExtension supports 4.6+). The module build ships a NuGet package for C#:
+Download pre-compiled editor + export templates from [GitHub Releases](https://github.com/limbonaut/limboai/releases). Requires the custom engine for export. The module build *is* the engine: v1.9.0 is **Godot 4.8-stable**, v1.8.1 is **Godot 4.7** (4.7.2-stable). The module build ships a NuGet package for C#:
 
 ```ini
 # Add local NuGet source to your project:

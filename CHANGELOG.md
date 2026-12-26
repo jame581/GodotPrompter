@@ -6,13 +6,32 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- **`terrain3d`** skill for the Terrain3D v1.1.0 addon: setup, height and texture queries, dynamic collision,
+  generated terrain, and pitfalls, with `references/` for runtime edits, saving, foliage and navigation. GDScript
+  and C#, run in Godot 4.8 with the real addon. Skill count is now 60.
+- **`skill-21-terrain3d`** eval case.
+
 ### Changed
 
 - **`using-godot-prompter` implementation phase** now says to load a domain skill for plan tasks that
   build a new system, matching the skill's own "When Not to Load a Skill" rules.
+- **`limboai`** now covers LimboAI v1.9.0, the first release for Godot 4.8 (4.6–4.7 stay on v1.8.1), with its two
+  HSM behaviour changes.
+- **`dialogue-manager`** now covers Dialogue Manager v4.3.0: the renamed actionable properties, auto-start options,
+  C# line serialization, `\` line joins, and a new `references/skippable-mutations.md`.
+- **`phantom-camera`, `popochiu`, `beehave`** re-checked on 2026-12-26: no newer release.
+- **Engine notes from the community** (@rhardouin, #49–#53): 2D vertex snapping and occluder visibility, hidden bodies
+  that still collide, shader hitches on Compatibility, 2D light limits, touch emulation limits, Android Back, seeds
+  across engine versions, 2D shadow masks, Compatibility glow, and physics queries off the main thread.
 
 ### Fixed
 
+- **Object pool** in `godot-optimization` (#52): new idle instances are parked before they enter the tree, so they no
+  longer collide at the origin.
+- **`--check-only`** in the `godot-project-setup` checklist (#51) now comes with `--script`, without which it is
+  ignored, and says that scripts using an autoload fail this check.
 - **OpenCode pin example** in `.opencode/INSTALL.md` pointed at v1.16.0, which does not load on OpenCode
   2.x (#38); it now names v1.18.1.
 - **Addon versions** in `README.md` match the skills again: Popochiu v2.2.2, Phantom Camera v0.12.1.1.
