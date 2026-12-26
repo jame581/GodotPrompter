@@ -132,6 +132,8 @@ Always prefer `queue_free()` for nodes created during gameplay. `free()` inside 
 
 Calling `instantiate()` and `queue_free()` repeatedly for short-lived objects (bullets, hit effects, particles) is expensive because each cycle allocates and deallocates memory and re-runs `_ready()`. A pool pre-allocates a fixed set of instances and recycles them.
 
+Neither `visible = false` nor `set_physics_process(false)` takes a body or area out of the physics simulation: an idle instance still collides wherever it stands. The pools below therefore park idle instances off-screen, including the ones they have just created. Parked instances share one spot, so keep the pooled scene's own collision layer out of its mask, or they detect each other there.
+
 ### GDScript Pool
 
 ```gdscript
@@ -164,21 +166,24 @@ func release(instance: Node) -> void:
     instance.visible = false
     instance.set_process(false)
     instance.set_physics_process(false)
-    # Move off-screen so it does not interfere with queries
-    if instance is Node2D:
-        (instance as Node2D).global_position = Vector2(-10_000, -10_000)
-    elif instance is Node3D:
-        (instance as Node3D).global_position = Vector3(-10_000, -10_000, -10_000)
+    _move_off_screen(instance)
 
 # --- private ---
+
+## A hidden body still collides, so keep idle instances away from the playfield.
+func _move_off_screen(instance: Node) -> void:
+    # The pool is a plain Node, so its children's local position is also their global one.
+    if instance is Node2D:
+        (instance as Node2D).position = Vector2(-10_000, -10_000)
+    elif instance is Node3D:
+        (instance as Node3D).position = Vector3(-10_000, -10_000, -10_000)
 
 func _grow(count: int) -> void:
     for i in count:
         var instance := scene.instantiate()
+        _move_off_screen(instance)  # before add_child(), or its body appears at the origin
         add_child(instance)
-        instance.visible = false
-        instance.set_process(false)
-        instance.set_physics_process(false)
+        release(instance)
         _pool.append(instance)
 
 func _activate(instance: Node) -> void:
@@ -249,19 +254,19 @@ public partial class ObjectPool : Node
     /// <summary>Returns an instance to the pool.</summary>
     public void Release(Node instance)
     {
-        if (instance is CanvasItem ci)
-        {
-            ci.Visible = false;
-            if (instance is Node2D n2d)
-                n2d.GlobalPosition = new Vector2(-10_000f, -10_000f);
-        }
-        else if (instance is Node3D n3d)
-        {
-            n3d.Visible = false;
-            n3d.GlobalPosition = new Vector3(-10_000f, -10_000f, -10_000f);
-        }
+        if (instance is CanvasItem ci) ci.Visible = false;
+        else if (instance is Node3D n3d) n3d.Visible = false;
         instance.SetProcess(false);
         instance.SetPhysicsProcess(false);
+        MoveOffScreen(instance);
+    }
+
+    /// <summary>A hidden body still collides, so keep idle instances away from the playfield.</summary>
+    private static void MoveOffScreen(Node instance)
+    {
+        // The pool is a plain Node, so its children's local position is also their global one.
+        if (instance is Node2D n2d) n2d.Position = new Vector2(-10_000f, -10_000f);
+        else if (instance is Node3D n3d) n3d.Position = new Vector3(-10_000f, -10_000f, -10_000f);
     }
 
     private void Grow(int count)
@@ -269,11 +274,9 @@ public partial class ObjectPool : Node
         for (int i = 0; i < count; i++)
         {
             var instance = Scene.Instantiate();
+            MoveOffScreen(instance); // before AddChild(), or its body appears at the origin
             AddChild(instance);
-            if (instance is CanvasItem ci) ci.Visible = false;
-            else if (instance is Node3D n3d) n3d.Visible = false;
-            instance.SetProcess(false);
-            instance.SetPhysicsProcess(false);
+            Release(instance);
             _pool.Add(instance);
         }
     }
