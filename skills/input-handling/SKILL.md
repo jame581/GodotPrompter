@@ -181,7 +181,7 @@ public override void _PhysicsProcess(double delta)
 | `Input.get_action_strength()` | `float` | Analog pressure (0.0–1.0) |
 | `Input.get_axis()` | `float` | Single axis (-1.0 to 1.0) |
 | `Input.get_vector()` | `Vector2` | 2D direction, length capped at 1 |
-| `event.is_action_pressed()` | `bool` | Check in `_unhandled_input` callback |
+| `event.is_action_pressed()` | `bool` | Check in `_unhandled_input` callback; repeats on analog axes (Section 9) |
 | `event.is_action_released()` | `bool` | Check in `_unhandled_input` callback |
 
 > **`Input.is_action_just_pressed()` in `_physics_process()` reports a press on the next physics tick**, even if the key was already released — a low tick rate does not drop taps, but several presses inside one tick count once. When each press matters, catch it in `_unhandled_input()` and set a flag.
@@ -252,6 +252,7 @@ Input propagates in **reverse scene tree order** (the node lowest in the Scene d
 | Touch input doesn't work on desktop | "Emulate Touch From Mouse" is disabled | Enable in Project Settings > Input Devices > Pointing |
 | Pause menu ignores input while paused | Node `process_mode` is `INHERIT` (pauses with parent) | Set pause menu to `PROCESS_MODE_ALWAYS` |
 | Action triggers twice per press | Same action checked in both `_input` and `_unhandled_input` | Pick one callback per action |
+| One trigger pull or stick push fires an action several times | An axis sends an event for each step of its travel, and `event.is_action_pressed()` is `true` for every one past the deadzone | Add `and Input.is_action_just_pressed_by_event(action, event)` (Godot 4.5+), or poll `Input.is_action_just_pressed()` |
 | Alt+Enter toggles fullscreen twice (Godot 4.8+) | 4.8 adds the built-in `ui_toggle_fullscreen` action (Alt+Enter; Ctrl+Cmd+F on macOS), enabled by `display/window/size/enable_toggle_fullscreen_shortcut` (default `true`) in every project | Remove the duplicate binding, or turn the setting off if your game handles fullscreen itself |
 
 > ⚠️ **Changed in Godot 4.7:** Mouse and keyboard device IDs changed from `0` to `InputEvent.DEVICE_ID_MOUSE` (`32`) and `InputEvent.DEVICE_ID_KEYBOARD` (`16`), because some joypads use `0` as their device ID. Code checking `event.device == 0` to detect keyboard/mouse input silently breaks — compare against the constants or check the event type (`event is InputEventKey`) instead. See the [4.7 migration guide](https://docs.godotengine.org/en/latest/tutorials/migrating/upgrading_to_godot_4.7.html).
