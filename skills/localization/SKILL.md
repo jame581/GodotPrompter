@@ -201,7 +201,7 @@ func set_language(locale_code: String) -> void:
     # All Control nodes with translation keys update automatically
 
 # Get current locale
-var current: String = TranslationServer.get_locale()  # e.g. "en", "cs", "de"
+var current: String = TranslationServer.get_locale()  # starts as the OS locale, often with a region: "en_US"
 
 # Get available locales
 var locales: PackedStringArray = TranslationServer.get_loaded_locales()
@@ -238,12 +238,14 @@ func _ready() -> void:
     for locale in _locales:
         language_button.add_item(locale["name"])
 
-    # Set current selection
+    # Set current selection. Score instead of ==: the OS locale is often "en_US", not "en"
     var current_locale: String = TranslationServer.get_locale()
+    var best_score := 0
     for i in _locales.size():
-        if _locales[i]["code"] == current_locale:
+        var score := TranslationServer.compare_locales(_locales[i]["code"], current_locale)
+        if score > best_score:
+            best_score = score
             language_button.selected = i
-            break
 
     language_button.item_selected.connect(_on_language_selected)
 
