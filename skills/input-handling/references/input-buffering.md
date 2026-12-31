@@ -15,7 +15,8 @@ var _jump_buffer_timer: float = 0.0
 const JUMP_BUFFER_TIME: float = 0.1
 
 func _unhandled_input(event: InputEvent) -> void:
-    if event.is_action_pressed("jump"):
+    # The second check keeps a held trigger or stick from refilling the buffer
+    if event.is_action_pressed("jump") and Input.is_action_just_pressed("jump"):
         _jump_buffered = true
         _jump_buffer_timer = JUMP_BUFFER_TIME
 
@@ -37,7 +38,8 @@ private const float JumpBufferTime = 0.1f;
 
 public override void _UnhandledInput(InputEvent @event)
 {
-    if (@event.IsActionPressed("jump"))
+    // The second check keeps a held trigger or stick from refilling the buffer
+    if (@event.IsActionPressed("jump") && Input.IsActionJustPressed("jump"))
     {
         _jumpBuffered = true;
         _jumpBufferTimer = JumpBufferTime;
