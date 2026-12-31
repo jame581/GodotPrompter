@@ -4,6 +4,29 @@ All notable changes to GodotPrompter will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.19.1] - 2026-12-31
+
+A fix release: four community corrections (@rhardouin, #57–#60), each checked against the engine source, and
+jump and attack examples that no longer repeat on triggers and sticks.
+
+### Fixed
+
+- **Jump and attack examples** in `input-handling`, `state-machine`, `animation-system` and `godot-code-review` fired on
+  every motion event of a held trigger or stick. They now also check `Input.is_action_just_pressed()`, which works
+  from Godot 4.3. Run in 4.3, 4.7.2 and 4.8, and the C# versions in 4.8.
+- **`input-handling`** (#59) warns that `event.is_action_pressed()` repeats on analog axes, and names
+  `Input.is_action_just_pressed_by_event()` for Godot 4.5+.
+- **`localization`** (#60): the language menu selects the right entry when the OS locale carries a region (`de_AT`).
+- **`gdscript-advanced`** (#57): `!= null` on an object is an object-database lookup, not a pointer compare.
+- **`gdscript-patterns`** and **`godot-optimization`** (#59): `filter()` keeps the array type, and typed arrays still
+  validate the values they receive.
+- **`godot-project-setup`** (#58): on macOS with Godot 4.5+ a headless script check exits with 0 even when the script
+  does not parse; search the output for `SCRIPT ERROR` or run the check on Linux.
+
+### Changed
+
+- **Plugin scanner action** in CI updated to v1.2.821 (#46).
+
 ## [1.19.0] - 2026-12-26
 
 Adds a skill for the Terrain3D addon, moves the addon skills to their latest releases, and lands five community

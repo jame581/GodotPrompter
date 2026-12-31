@@ -16,7 +16,7 @@ GodotPrompter is a plugin that provides **skills** — structured domain knowled
 
 **60 skills** covering project setup, architecture, gameplay systems, input handling, physics, 2D/3D systems, animation, shaders, audio, UI, multiplayer, web services, localization, procedural generation, XR/VR, native extensions, multithreading, mobile and web shipping, rendering pipeline, optimization, GDScript / C# patterns, a teaching mode, and third-party addons (LimboAI, Beehave, Popochiu, Dialogue Manager, Phantom Camera, Terrain3D). All targeting Godot 4.3+ with both GDScript and C# examples — newer features from Godot 4.5 to 4.8 (variadic functions, abstract classes, stencil buffers, AreaLight3D, VirtualJoystick, OpenXR Spatial Entities, and in 4.8 theme sounds, auto-fit labels and the .NET 10 minimum) are included as annotated additive sections. The 4.8 content is checked against 4.8-beta3, re-checked against 4.8-rc1 in v1.18.0 and against 4.8-stable in v1.18.1.
 
-**v1.19.0** adds a `terrain3d` skill for the Terrain3D v1.1.0 addon, moves LimboAI to v1.9.0 (the first release for Godot 4.8) and Dialogue Manager to v4.3.0, and brings community engine notes on 2D lights and shadows, touch input, hidden-body collision and physics queries off the main thread. See the [CHANGELOG](CHANGELOG.md).
+**v1.19.1** is a fix release: jump and attack examples no longer repeat on gamepad triggers and sticks, the language menu matches regional locales such as `de_AT`, and community corrections cover null checks, typed arrays and macOS script checks in CI. **v1.19.0** added the `terrain3d` skill and moved LimboAI to v1.9.0 and Dialogue Manager to v4.3.0. See the [CHANGELOG](CHANGELOG.md).
 
 ## Quick Start
 
@@ -56,7 +56,7 @@ grok plugin enable godot-prompter
 Pin to a release:
 
 ```bash
-grok plugin install jame581/GodotPrompter@v1.19.0 --trust
+grok plugin install jame581/GodotPrompter@v1.19.1 --trust
 grok plugin enable godot-prompter
 ```
 
