@@ -175,13 +175,13 @@ public override void _Process(double delta)
 
 ### Typed Arrays
 
-Typed arrays (`Array[Node]`, `Array[int]`) skip per-element type checks and allow the VM to use more efficient access paths.
+Typed arrays (`Array[Node]`, `Array[int]`) are faster to iterate and modify than untyped ones, because the compiler knows the element type and can emit typed instructions. The type check does not disappear: `append()`, `insert()`, `has()`, `find()` and `erase()` validate the value they receive on every call, and a value of the wrong type logs an error.
 
 ```gdscript
-# Untyped — element type checked at every access
+# Untyped — the element type is unknown at compile time, so its use is resolved at runtime
 var bullets = []
 
-# Typed — no per-element type check; also self-documents intent
+# Typed — element type known at compile time; also self-documents intent
 var bullets: Array[Bullet] = []
 
 # PackedArrays are the most efficient for value types — stored as contiguous memory
