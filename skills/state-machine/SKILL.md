@@ -399,9 +399,10 @@ func physics_update(delta: float) -> String:
 
 
 func handle_input(event: InputEvent) -> String:
-	if event.is_action_pressed("jump") and entity.is_on_floor():
+	# is_action_just_pressed() stops repeats from a held trigger or stick
+	if event.is_action_pressed("jump") and Input.is_action_just_pressed("jump") and entity.is_on_floor():
 		return "Jump"
-	if event.is_action_pressed("attack"):
+	if event.is_action_pressed("attack") and Input.is_action_just_pressed("attack"):
 		return "Attack"
 	return ""
 ```

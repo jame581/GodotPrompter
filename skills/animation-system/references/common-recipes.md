@@ -44,7 +44,8 @@ func _ready() -> void:
     anim_player.animation_finished.connect(_on_animation_finished)
 
 func _unhandled_input(event: InputEvent) -> void:
-    if event.is_action_pressed("attack"):
+    # The second check keeps one trigger pull from advancing the combo by itself
+    if event.is_action_pressed("attack") and Input.is_action_just_pressed("attack"):
         if _combo_step == 0:
             _combo_step = 1
             anim_player.play("attack_1")
@@ -84,7 +85,8 @@ public partial class Player : CharacterBody2D
 
     public override void _UnhandledInput(InputEvent @event)
     {
-        if (!@event.IsActionPressed("attack"))
+        // The second check keeps one trigger pull from advancing the combo by itself
+        if (!@event.IsActionPressed("attack") || !Input.IsActionJustPressed("attack"))
             return;
 
         if (_comboStep == 0)

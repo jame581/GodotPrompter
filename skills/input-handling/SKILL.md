@@ -103,7 +103,8 @@ Use `_unhandled_input()` for one-shot actions: jump, attack, interact, pause.
 
 ```gdscript
 func _unhandled_input(event: InputEvent) -> void:
-    if event.is_action_pressed("jump"):
+    # The second check stops repeats when jump is on a trigger or stick
+    if event.is_action_pressed("jump") and Input.is_action_just_pressed("jump"):
         _jump()
         get_viewport().set_input_as_handled()  # prevent further propagation
 
@@ -120,7 +121,8 @@ func _unhandled_input(event: InputEvent) -> void:
 ```csharp
 public override void _UnhandledInput(InputEvent @event)
 {
-    if (@event.IsActionPressed("jump"))
+    // The second check stops repeats when jump is on a trigger or stick
+    if (@event.IsActionPressed("jump") && Input.IsActionJustPressed("jump"))
     {
         Jump();
         GetViewport().SetInputAsHandled();
@@ -252,7 +254,7 @@ Input propagates in **reverse scene tree order** (the node lowest in the Scene d
 | Touch input doesn't work on desktop | "Emulate Touch From Mouse" is disabled | Enable in Project Settings > Input Devices > Pointing |
 | Pause menu ignores input while paused | Node `process_mode` is `INHERIT` (pauses with parent) | Set pause menu to `PROCESS_MODE_ALWAYS` |
 | Action triggers twice per press | Same action checked in both `_input` and `_unhandled_input` | Pick one callback per action |
-| One trigger pull or stick push fires an action several times | An axis sends an event for each step of its travel, and `event.is_action_pressed()` is `true` for every one past the deadzone | Add `and Input.is_action_just_pressed_by_event(action, event)` (Godot 4.5+), or poll `Input.is_action_just_pressed()` |
+| One trigger pull or stick push fires an action several times | An axis sends an event for each step of its travel, and `event.is_action_pressed()` is `true` for every one past the deadzone | Add `and Input.is_action_just_pressed(action)`: it stays true for the whole frame of the press, so a toggle can still run twice. On Godot 4.5+ `Input.is_action_just_pressed_by_event(action, event)` matches exactly one event |
 | Alt+Enter toggles fullscreen twice (Godot 4.8+) | 4.8 adds the built-in `ui_toggle_fullscreen` action (Alt+Enter; Ctrl+Cmd+F on macOS), enabled by `display/window/size/enable_toggle_fullscreen_shortcut` (default `true`) in every project | Remove the duplicate binding, or turn the setting off if your game handles fullscreen itself |
 
 > ⚠️ **Changed in Godot 4.7:** Mouse and keyboard device IDs changed from `0` to `InputEvent.DEVICE_ID_MOUSE` (`32`) and `InputEvent.DEVICE_ID_KEYBOARD` (`16`), because some joypads use `0` as their device ID. Code checking `event.device == 0` to detect keyboard/mouse input silently breaks — compare against the constants or check the event type (`event is InputEventKey`) instead. See the [4.7 migration guide](https://docs.godotengine.org/en/latest/tutorials/migrating/upgrading_to_godot_4.7.html).
