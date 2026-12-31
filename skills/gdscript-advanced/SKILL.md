@@ -64,9 +64,9 @@ var stats: Dictionary[String, int] = {}
 stats["hp"] = 100  # type-checked; stats["hp"] is statically an int
 ```
 
-**`is_instance_valid` vs `null` check** — `is_instance_valid()` does an engine-side lookup; `!= null` is a pointer compare. Prefer `!= null` after `@onready` assignment; reserve `is_instance_valid()` for nodes that may be `queue_free`'d while a reference is held.
+**`is_instance_valid` vs `null` check** — both look the object up in the engine's object database, and a freed object compares equal to `null`, so neither is a plain pointer compare. Prefer `!= null` after `@onready` assignment; use `is_instance_valid()` for nodes that may be `queue_free`'d while a reference is held, because it states that intent.
 
-> Common pitfall: `_process` doing `if is_instance_valid(target)` for many targets every frame — each call is an object-database lookup; small per call, but it multiplies.
+> Common pitfall: `_process` doing `if is_instance_valid(target)` for many targets every frame — each call is an object-database lookup, and swapping it for `!= null` does not avoid it; small per call, but it multiplies.
 
 ## 3. Metaprogramming
 

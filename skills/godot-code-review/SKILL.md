@@ -294,7 +294,7 @@ public override void _Process(double delta)
 - [ ] All actions use Input Map names (Project > Project Settings > Input Map), not hardcoded key constants
 - [ ] `_unhandled_input()` is preferred over `_input()` to allow UI controls to consume events first
 - [ ] Continuous movement is driven by `Input.get_vector()` / `Input.is_action_pressed()` inside `_physics_process()`
-- [ ] Discrete one-shot actions (jump, shoot) are handled in `_unhandled_input()`
+- [ ] Discrete one-shot actions (jump, shoot) are handled in `_unhandled_input()`, with an `Input.is_action_just_pressed()` check so a trigger or stick does not repeat them
 
 ```gdscript
 # Continuous movement — physics process
@@ -307,7 +307,7 @@ func _physics_process(delta: float) -> void:
 
 # Discrete action — unhandled input
 func _unhandled_input(event: InputEvent) -> void:
-    if event.is_action_pressed(&"jump"):
+    if event.is_action_pressed(&"jump") and Input.is_action_just_pressed(&"jump"):
         _jump()
 ```
 
@@ -325,7 +325,7 @@ public override void _PhysicsProcess(double delta)
 // Discrete action — unhandled input
 public override void _UnhandledInput(InputEvent @event)
 {
-    if (@event.IsActionPressed("jump"))
+    if (@event.IsActionPressed("jump") && Input.IsActionJustPressed("jump"))
     {
         Jump();
     }
