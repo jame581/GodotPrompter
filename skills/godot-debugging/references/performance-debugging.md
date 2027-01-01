@@ -39,8 +39,8 @@ GD.Print($"RunExpensiveOperation took: {elapsed} µs");
 | Monitor | What to look for |
 |---|---|
 | `Time > FPS` | Below target (e.g. 60 fps) indicates frame budget overrun |
-| `Time > Process` | High value means `_process()` callbacks are expensive |
-| `Time > Physics Process` | High value means `_physics_process()` or physics sim is expensive |
+| `Time > Process` | Slowest frame of the last second, not an average. High value means `_process()` callbacks or the CPU side of rendering are expensive |
+| `Time > Physics Process` | Slowest physics step of the last second. High value means `_physics_process()` or physics sim is expensive |
 | `Raster > Total Draw Calls` | Above ~500 on mobile or ~2000 on desktop may need batching |
 | `Video > Video Mem` | Steadily growing value indicates a memory leak (unfreed textures/meshes) |
 | `Object > Objects` | Growing count across identical scenes indicates nodes are not freed |

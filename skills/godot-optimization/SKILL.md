@@ -66,12 +66,14 @@ GD.Print($"RunExpensiveOperation: {elapsed} µs");
 | Monitor | What to watch for |
 |---|---|
 | `Time > FPS` | Below target — frame budget overrun |
-| `Time > Process` | High — `_process()` callbacks are expensive |
-| `Time > Physics Process` | High — `_physics_process()` or physics sim is expensive |
+| `Time > Process` | High — slowest frame of the last second: `_process()` callbacks plus the CPU side of rendering |
+| `Time > Physics Process` | High — slowest physics step of the last second: `_physics_process()` or physics sim is expensive |
 | `Raster > Total Draw Calls` | Above ~500 (mobile) or ~2 000 (desktop) — needs batching |
 | `Video > Video Mem` | Steadily growing — unfreed textures or meshes (memory leak) |
 | `Object > Objects` | Growing across scene reloads — nodes are not being freed |
 | `Physics 3D > Active Objects` | Large count in simple scenes — bodies not sleeping |
+
+`Process` and `Physics Process` refresh once per second and hold the maximum, not an average, so one hitch raises them for a whole second. To find which frame was slow, time frames yourself with `Time.get_ticks_usec()`.
 
 ```gdscript
 # Query any monitor at runtime from code

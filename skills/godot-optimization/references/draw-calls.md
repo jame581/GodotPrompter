@@ -69,9 +69,9 @@ Godot does not merge static 3D meshes for you (`GeometryInstance3D.gi_mode` only
 
 Pack multiple sprites into a single atlas texture so all sprites sharing that atlas batch into one draw call.
 
-- In the editor: **Import > Sprite Frames** supports atlas import.
+- In the editor: select the images, choose **Import As: TextureAtlas** in the Import dock, give them all the same **Atlas File** (a `.png` path), and reimport. They are packed into that file (2D only).
 - For tilemaps, use a single TileSet with one atlas texture per tile layer.
-- For UI, pack icons into a single `AtlasTexture` or use `StyleBoxTexture` regions.
+- For UI, pack icons into one sheet and give each icon its own `AtlasTexture` (one `region` of the shared `atlas`), or use `StyleBoxTexture` regions.
 
 ### Visibility Culling
 
