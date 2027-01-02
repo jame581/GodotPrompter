@@ -61,6 +61,9 @@ Industry-standard format, preferred by translation teams and tools like Poedit, 
 **Create a POT template** (`messages.pot`):
 
 ```
+msgid ""
+msgstr ""
+
 msgid "MENU_START"
 msgstr ""
 
@@ -77,6 +80,11 @@ msgstr ""
 **Create locale files** (e.g., `cs.po` for Czech):
 
 ```
+msgid ""
+msgstr ""
+"Language: cs\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
 msgid "MENU_START"
 msgstr "Začít hru"
 
@@ -89,6 +97,8 @@ msgstr "Ukončit"
 msgid "PLAYER_HEALTH"
 msgstr "Zdraví: %d"
 ```
+
+The first entry, with an empty `msgid`, is the header. Godot refuses a `.po` file without one (`No config found in file`), and takes the locale from its `Language:` line; without that line the translation registers as `en`.
 
 ### Registering Translations
 
